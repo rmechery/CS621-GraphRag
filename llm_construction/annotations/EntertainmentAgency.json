@@ -1,0 +1,97 @@
+{
+  "db": "EntertainmentAgency",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "Engagements",
+      "src_col": "CustomerID",
+      "dst_table": "Customers",
+      "dst_col": "CustomerID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "customer who booked; ids 10001+"
+    },
+    {
+      "src_table": "Engagements",
+      "src_col": "AgentID",
+      "dst_table": "Agents",
+      "dst_col": "AgentID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "booking agent; ids 1-9"
+    },
+    {
+      "src_table": "Engagements",
+      "src_col": "EntertainerID",
+      "dst_table": "Entertainers",
+      "dst_col": "EntertainerID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "booked entertainer; ids 1001+"
+    },
+    {
+      "src_table": "Entertainer_Members",
+      "src_col": "EntertainerID",
+      "dst_table": "Entertainers",
+      "dst_col": "EntertainerID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: entertainer group"
+    },
+    {
+      "src_table": "Entertainer_Members",
+      "src_col": "MemberID",
+      "dst_table": "Members",
+      "dst_col": "MemberID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: member; ids 101+"
+    },
+    {
+      "src_table": "Entertainer_Styles",
+      "src_col": "EntertainerID",
+      "dst_table": "Entertainers",
+      "dst_col": "EntertainerID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: entertainer"
+    },
+    {
+      "src_table": "Entertainer_Styles",
+      "src_col": "StyleID",
+      "dst_table": "Musical_Styles",
+      "dst_col": "StyleID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: style"
+    },
+    {
+      "src_table": "Musical_Preferences",
+      "src_col": "CustomerID",
+      "dst_table": "Customers",
+      "dst_col": "CustomerID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: customer"
+    },
+    {
+      "src_table": "Musical_Preferences",
+      "src_col": "StyleID",
+      "dst_table": "Musical_Styles",
+      "dst_col": "StyleID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: style"
+    }
+  ],
+  "notes": "SQL Queries for Mere Mortals entertainment-agency schema. ztblDays, ztblMonths, ztblSkipLabels and ztblWeeks are calendar/utility tables with no FK relationships (they are joined on date ranges, not keys)."
+}

@@ -49,3 +49,33 @@ def mean_path_len(g: nx.Graph, tables: Iterable[str]) -> float | None:
         except nx.NetworkXNoPath:
             pass
     return mean(lens) if lens else None
+
+
+# ---- edge quality (E1) -------------------------------------------------------------------------
+def table_pairs(fks) -> set[frozenset[str]]:
+    """Undirected table pairs, lower-cased. Self-references are dropped: the table graph has no self-loops."""
+    return {frozenset((f.src_table.lower(), f.dst_table.lower())) for f in fks
+            if f.src_table.lower() != f.dst_table.lower()}
+
+
+def column_pairs(fks) -> set[frozenset[tuple[str, str]]]:
+    """Undirected column pairs {(table, col), (table, col)}, lower-cased, self-references dropped."""
+    return {frozenset(((f.src_table.lower(), f.src_col.lower()), (f.dst_table.lower(), f.dst_col.lower())))
+            for f in fks if f.src_table.lower() != f.dst_table.lower()}
+
+
+def near_precision(pred: set[frozenset[str]], gold: set[frozenset[str]], hops: int = 2) -> float:
+    """Lenient table-level precision: a predicted pair counts if its tables are within `hops` edges in the
+    gold graph (e.g. two fact tables that both reference the same dimension)."""
+    if not pred:
+        return 0.0
+    g = nx.Graph()
+    g.add_edges_from(tuple(p) for p in gold)
+    ok = 0
+    for a, b in (tuple(p) for p in pred):
+        if a in g and b in g:
+            try:
+                ok += nx.shortest_path_length(g, a, b) <= hops
+            except nx.NetworkXNoPath:
+                pass
+    return ok / len(pred)

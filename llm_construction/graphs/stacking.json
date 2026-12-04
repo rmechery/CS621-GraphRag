@@ -1,0 +1,302 @@
+{
+  "db": "stacking",
+  "construction": "llm",
+  "stats": {
+    "nodes": 10,
+    "edges": 14,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "eda",
+      "kind": "table",
+      "columns": [
+        "name",
+        "version",
+        "feature",
+        "type",
+        "range",
+        "drop_user",
+        "drop_correlation",
+        "target"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "feature_importance",
+      "kind": "table",
+      "columns": [
+        "name",
+        "version",
+        "step",
+        "feature",
+        "importance"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "model",
+      "kind": "table",
+      "columns": [
+        "name",
+        "version",
+        "step",
+        "L1_model"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "model_importance",
+      "kind": "table",
+      "columns": [
+        "name",
+        "version",
+        "step",
+        "model",
+        "importance"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "model_score",
+      "kind": "table",
+      "columns": [
+        "name",
+        "version",
+        "step",
+        "model",
+        "train_score",
+        "test_score"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "problem",
+      "kind": "table",
+      "columns": [
+        "name",
+        "path",
+        "type",
+        "target"
+      ],
+      "primary_key": [
+        "name"
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "table",
+      "columns": [
+        "name",
+        "version",
+        "correlation",
+        "nb_model",
+        "nb_feature",
+        "score",
+        "test_size",
+        "resampling"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "solution_ext",
+      "kind": "view",
+      "columns": [
+        "name",
+        "version",
+        "L1_model"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "stack_ok",
+      "kind": "view",
+      "columns": [
+        "name",
+        "version",
+        "step",
+        "L1_model",
+        "status"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "stack_ok_score",
+      "kind": "view",
+      "columns": [
+        "name",
+        "version",
+        "score_1",
+        "score_2",
+        "score_3"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "eda",
+      "target": "problem",
+      "on": [
+        "eda.name = problem.name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "eda",
+      "target": "solution",
+      "on": [
+        "eda.name = solution.name",
+        "eda.version = solution.version"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "feature_importance",
+      "target": "model",
+      "on": [
+        "feature_importance.name = model.name",
+        "feature_importance.version = model.version",
+        "feature_importance.step = model.step"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "feature_importance",
+      "target": "problem",
+      "on": [
+        "feature_importance.name = problem.name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "model",
+      "target": "model_importance",
+      "on": [
+        "model_importance.name = model.name",
+        "model_importance.version = model.version",
+        "model_importance.step = model.step"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "model",
+      "target": "model_score",
+      "on": [
+        "model_score.name = model.name",
+        "model_score.version = model.version",
+        "model_score.step = model.step"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "model",
+      "target": "problem",
+      "on": [
+        "model.name = problem.name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "model",
+      "target": "solution",
+      "on": [
+        "model.name = solution.name",
+        "model.version = solution.version"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "model_importance",
+      "target": "problem",
+      "on": [
+        "model_importance.name = problem.name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "model_score",
+      "target": "problem",
+      "on": [
+        "model_score.name = problem.name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "problem",
+      "target": "solution",
+      "on": [
+        "solution.name = problem.name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "problem",
+      "target": "solution_ext",
+      "on": [
+        "solution_ext.name = problem.name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "problem",
+      "target": "stack_ok",
+      "on": [
+        "stack_ok.name = problem.name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "problem",
+      "target": "stack_ok_score",
+      "on": [
+        "stack_ok_score.name = problem.name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "self_references": [],
+  "notes": "ML experiment log keyed by problem name, version and step. Only problem has a declared key; the composite edges to solution and model are inferred from the naming and row counts and are medium/low. model_score.model and model_importance.model are estimator codes ('DTCG', 'Stack') with no owning table. eda.feature / feature_importance.feature have no owner either. View version/step columns are not listed separately."
+}

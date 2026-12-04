@@ -1,0 +1,297 @@
+{
+  "db": "Pagila",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "address",
+      "src_col": "city_id",
+      "dst_table": "city",
+      "dst_col": "city_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Sakila: address in a city"
+    },
+    {
+      "src_table": "city",
+      "src_col": "country_id",
+      "dst_table": "country",
+      "dst_col": "country_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "city in a country"
+    },
+    {
+      "src_table": "customer",
+      "src_col": "store_id",
+      "dst_table": "store",
+      "dst_col": "store_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "home store"
+    },
+    {
+      "src_table": "customer",
+      "src_col": "address_id",
+      "dst_table": "address",
+      "dst_col": "address_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "customer address"
+    },
+    {
+      "src_table": "film",
+      "src_col": "language_id",
+      "dst_table": "language",
+      "dst_col": "language_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "film language"
+    },
+    {
+      "src_table": "film",
+      "src_col": "original_language_id",
+      "dst_table": "language",
+      "dst_col": "language_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "original language; nullable (empty in samples)"
+    },
+    {
+      "src_table": "film_actor",
+      "src_col": "actor_id",
+      "dst_table": "actor",
+      "dst_col": "actor_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: actor"
+    },
+    {
+      "src_table": "film_actor",
+      "src_col": "film_id",
+      "dst_table": "film",
+      "dst_col": "film_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: film"
+    },
+    {
+      "src_table": "film_category",
+      "src_col": "film_id",
+      "dst_table": "film",
+      "dst_col": "film_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: film"
+    },
+    {
+      "src_table": "film_category",
+      "src_col": "category_id",
+      "dst_table": "category",
+      "dst_col": "category_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: category"
+    },
+    {
+      "src_table": "film_text",
+      "src_col": "film_id",
+      "dst_table": "film",
+      "dst_col": "film_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "film_text mirrors film (MySQL full-text table); empty here and not an FK in Sakila"
+    },
+    {
+      "src_table": "inventory",
+      "src_col": "film_id",
+      "dst_table": "film",
+      "dst_col": "film_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "copy of a film"
+    },
+    {
+      "src_table": "inventory",
+      "src_col": "store_id",
+      "dst_table": "store",
+      "dst_col": "store_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "copy held at a store"
+    },
+    {
+      "src_table": "payment",
+      "src_col": "customer_id",
+      "dst_table": "customer",
+      "dst_col": "customer_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "paying customer"
+    },
+    {
+      "src_table": "payment",
+      "src_col": "staff_id",
+      "dst_table": "staff",
+      "dst_col": "staff_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "staff who took payment"
+    },
+    {
+      "src_table": "payment",
+      "src_col": "rental_id",
+      "dst_table": "rental",
+      "dst_col": "rental_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "rental paid for"
+    },
+    {
+      "src_table": "rental",
+      "src_col": "inventory_id",
+      "dst_table": "inventory",
+      "dst_col": "inventory_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "rented copy"
+    },
+    {
+      "src_table": "rental",
+      "src_col": "customer_id",
+      "dst_table": "customer",
+      "dst_col": "customer_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "renting customer"
+    },
+    {
+      "src_table": "rental",
+      "src_col": "staff_id",
+      "dst_table": "staff",
+      "dst_col": "staff_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "staff who processed rental"
+    },
+    {
+      "src_table": "staff",
+      "src_col": "address_id",
+      "dst_table": "address",
+      "dst_col": "address_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "staff address"
+    },
+    {
+      "src_table": "staff",
+      "src_col": "store_id",
+      "dst_table": "store",
+      "dst_col": "store_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "staff's store"
+    },
+    {
+      "src_table": "store",
+      "src_col": "manager_staff_id",
+      "dst_table": "staff",
+      "dst_col": "staff_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "store manager"
+    },
+    {
+      "src_table": "store",
+      "src_col": "address_id",
+      "dst_table": "address",
+      "dst_col": "address_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "store address"
+    },
+    {
+      "src_table": "customer_list",
+      "src_col": "ID",
+      "dst_table": "customer",
+      "dst_col": "customer_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes cu.customer_id through as ID"
+    },
+    {
+      "src_table": "customer_list",
+      "src_col": "SID",
+      "dst_table": "store",
+      "dst_col": "store_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes cu.store_id through as SID"
+    },
+    {
+      "src_table": "film_list",
+      "src_col": "FID",
+      "dst_table": "film",
+      "dst_col": "film_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes film.film_id through as FID (one row per film-actor, so not unique)"
+    },
+    {
+      "src_table": "staff_list",
+      "src_col": "ID",
+      "dst_table": "staff",
+      "dst_col": "staff_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes s.staff_id through as ID"
+    },
+    {
+      "src_table": "staff_list",
+      "src_col": "SID",
+      "dst_table": "store",
+      "dst_col": "store_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes s.store_id through as SID"
+    },
+    {
+      "src_table": "sales_by_store",
+      "src_col": "store_id",
+      "dst_table": "store",
+      "dst_col": "store_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes s.store_id through (grouped by store)"
+    }
+  ],
+  "notes": "Pagila/Sakila. film_text is an empty full-text mirror of film (low). View columns that pass a key through are listed: SID columns are real FKs; ID/FID/store_id columns pass the owner's own PK through, listed at medium. sales_by_film_category has no key columns (category name only)."
+}

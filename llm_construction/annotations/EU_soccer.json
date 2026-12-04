@@ -1,0 +1,327 @@
+{
+  "db": "EU_soccer",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "League",
+      "src_col": "country_id",
+      "dst_table": "Country",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "League.country_id equals Country.id (1, 1729, 4769)"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "country_id",
+      "dst_table": "Country",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "country of the match"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "league_id",
+      "dst_table": "League",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins league_id to league.id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_team_api_id",
+      "dst_table": "Team",
+      "dst_col": "team_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins to team.team_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_team_api_id",
+      "dst_table": "Team",
+      "dst_col": "team_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins to team.team_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_1",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_2",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_3",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_4",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_5",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_6",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_7",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_8",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_9",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_10",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "home_player_11",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_1",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_2",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_3",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_4",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_5",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_6",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_7",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_8",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_9",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_10",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Match",
+      "src_col": "away_player_11",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match_view joins this column to player.player_api_id"
+    },
+    {
+      "src_table": "Player_Attributes",
+      "src_col": "player_api_id",
+      "dst_table": "Player",
+      "dst_col": "player_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "player_api_id is unique in Player; samples match"
+    },
+    {
+      "src_table": "Player_Attributes",
+      "src_col": "player_fifa_api_id",
+      "dst_table": "Player",
+      "dst_col": "player_fifa_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "alternate FIFA id; unique in Player in practice. Redundant with player_api_id"
+    },
+    {
+      "src_table": "Team_Attributes",
+      "src_col": "team_api_id",
+      "dst_table": "Team",
+      "dst_col": "team_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "team_api_id is unique in Team"
+    },
+    {
+      "src_table": "Team_Attributes",
+      "src_col": "team_fifa_api_id",
+      "dst_table": "Team",
+      "dst_col": "team_fifa_api_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "alternate FIFA id; redundant with team_api_id"
+    },
+    {
+      "src_table": "match_view",
+      "src_col": "id",
+      "dst_table": "Match",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes Match.id through unchanged (one row per match)"
+    }
+  ],
+  "notes": "Kaggle European Soccer database. Match.home/away_player_X1..Y11 are pitch coordinates (not FKs); home/away_player_1..11 are player_api_ids, as the match_view definition shows. match_view.match_api_id is also Match.match_api_id passed through; only id was listed. The other view columns are names, not keys. Match.goal/card/etc. are XML blobs."
+}

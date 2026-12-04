@@ -1,0 +1,117 @@
+{
+  "db": "chinook",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "albums",
+      "src_col": "ArtistId",
+      "dst_table": "artists",
+      "dst_col": "ArtistId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "album artist"
+    },
+    {
+      "src_table": "customers",
+      "src_col": "SupportRepId",
+      "dst_table": "employees",
+      "dst_col": "EmployeeId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "support rep is an employee (ids 3-5)"
+    },
+    {
+      "src_table": "employees",
+      "src_col": "ReportsTo",
+      "dst_table": "employees",
+      "dst_col": "EmployeeId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "self-reference to manager"
+    },
+    {
+      "src_table": "invoice_items",
+      "src_col": "InvoiceId",
+      "dst_table": "invoices",
+      "dst_col": "InvoiceId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "line of an invoice"
+    },
+    {
+      "src_table": "invoice_items",
+      "src_col": "TrackId",
+      "dst_table": "tracks",
+      "dst_col": "TrackId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "purchased track"
+    },
+    {
+      "src_table": "invoices",
+      "src_col": "CustomerId",
+      "dst_table": "customers",
+      "dst_col": "CustomerId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "billed customer"
+    },
+    {
+      "src_table": "playlist_track",
+      "src_col": "PlaylistId",
+      "dst_table": "playlists",
+      "dst_col": "PlaylistId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: playlist"
+    },
+    {
+      "src_table": "playlist_track",
+      "src_col": "TrackId",
+      "dst_table": "tracks",
+      "dst_col": "TrackId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: track"
+    },
+    {
+      "src_table": "tracks",
+      "src_col": "AlbumId",
+      "dst_table": "albums",
+      "dst_col": "AlbumId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "track's album"
+    },
+    {
+      "src_table": "tracks",
+      "src_col": "MediaTypeId",
+      "dst_table": "media_types",
+      "dst_col": "MediaTypeId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "media type"
+    },
+    {
+      "src_table": "tracks",
+      "src_col": "GenreId",
+      "dst_table": "genres",
+      "dst_col": "GenreId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "genre"
+    }
+  ],
+  "notes": "Standard Chinook schema; all 11 FKs of the original."
+}

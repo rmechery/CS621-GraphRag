@@ -1,0 +1,311 @@
+{
+  "db": "EntertainmentAgency",
+  "construction": "llm",
+  "stats": {
+    "nodes": 13,
+    "edges": 9,
+    "isolated": 4
+  },
+  "nodes": [
+    {
+      "id": "Agents",
+      "kind": "table",
+      "columns": [
+        "AgentID",
+        "AgtFirstName",
+        "AgtLastName",
+        "AgtStreetAddress",
+        "AgtCity",
+        "AgtState",
+        "AgtZipCode",
+        "AgtPhoneNumber",
+        "DateHired",
+        "Salary",
+        "CommissionRate"
+      ],
+      "primary_key": [
+        "AgentID"
+      ]
+    },
+    {
+      "id": "Customers",
+      "kind": "table",
+      "columns": [
+        "CustomerID",
+        "CustFirstName",
+        "CustLastName",
+        "CustStreetAddress",
+        "CustCity",
+        "CustState",
+        "CustZipCode",
+        "CustPhoneNumber"
+      ],
+      "primary_key": [
+        "CustomerID"
+      ]
+    },
+    {
+      "id": "Engagements",
+      "kind": "table",
+      "columns": [
+        "EngagementNumber",
+        "StartDate",
+        "EndDate",
+        "StartTime",
+        "StopTime",
+        "ContractPrice",
+        "CustomerID",
+        "AgentID",
+        "EntertainerID"
+      ],
+      "primary_key": [
+        "EngagementNumber"
+      ]
+    },
+    {
+      "id": "Entertainer_Members",
+      "kind": "table",
+      "columns": [
+        "EntertainerID",
+        "MemberID",
+        "Status"
+      ],
+      "primary_key": [
+        "EntertainerID",
+        "MemberID"
+      ]
+    },
+    {
+      "id": "Entertainer_Styles",
+      "kind": "table",
+      "columns": [
+        "EntertainerID",
+        "StyleID",
+        "StyleStrength"
+      ],
+      "primary_key": [
+        "EntertainerID",
+        "StyleID"
+      ]
+    },
+    {
+      "id": "Entertainers",
+      "kind": "table",
+      "columns": [
+        "EntertainerID",
+        "EntStageName",
+        "EntSSN",
+        "EntStreetAddress",
+        "EntCity",
+        "EntState",
+        "EntZipCode",
+        "EntPhoneNumber",
+        "EntWebPage",
+        "EntEMailAddress",
+        "DateEntered"
+      ],
+      "primary_key": [
+        "EntertainerID"
+      ]
+    },
+    {
+      "id": "Members",
+      "kind": "table",
+      "columns": [
+        "MemberID",
+        "MbrFirstName",
+        "MbrLastName",
+        "MbrPhoneNumber",
+        "Gender"
+      ],
+      "primary_key": [
+        "MemberID"
+      ]
+    },
+    {
+      "id": "Musical_Preferences",
+      "kind": "table",
+      "columns": [
+        "CustomerID",
+        "StyleID",
+        "PreferenceSeq"
+      ],
+      "primary_key": [
+        "CustomerID",
+        "StyleID"
+      ]
+    },
+    {
+      "id": "Musical_Styles",
+      "kind": "table",
+      "columns": [
+        "StyleID",
+        "StyleName"
+      ],
+      "primary_key": [
+        "StyleID"
+      ]
+    },
+    {
+      "id": "ztblDays",
+      "kind": "table",
+      "columns": [
+        "DateField"
+      ],
+      "primary_key": [
+        "DateField"
+      ]
+    },
+    {
+      "id": "ztblMonths",
+      "kind": "table",
+      "columns": [
+        "MonthYear",
+        "YearNumber",
+        "MonthNumber",
+        "MonthStart",
+        "MonthEnd",
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "primary_key": [
+        "YearNumber",
+        "MonthNumber"
+      ]
+    },
+    {
+      "id": "ztblSkipLabels",
+      "kind": "table",
+      "columns": [
+        "LabelCount"
+      ],
+      "primary_key": [
+        "LabelCount"
+      ]
+    },
+    {
+      "id": "ztblWeeks",
+      "kind": "table",
+      "columns": [
+        "WeekStart",
+        "WeekEnd"
+      ],
+      "primary_key": [
+        "WeekStart"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "Agents",
+      "target": "Engagements",
+      "on": [
+        "Engagements.AgentID = Agents.AgentID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Customers",
+      "target": "Engagements",
+      "on": [
+        "Engagements.CustomerID = Customers.CustomerID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Customers",
+      "target": "Musical_Preferences",
+      "on": [
+        "Musical_Preferences.CustomerID = Customers.CustomerID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Engagements",
+      "target": "Entertainers",
+      "on": [
+        "Engagements.EntertainerID = Entertainers.EntertainerID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Entertainer_Members",
+      "target": "Entertainers",
+      "on": [
+        "Entertainer_Members.EntertainerID = Entertainers.EntertainerID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Entertainer_Members",
+      "target": "Members",
+      "on": [
+        "Entertainer_Members.MemberID = Members.MemberID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Entertainer_Styles",
+      "target": "Entertainers",
+      "on": [
+        "Entertainer_Styles.EntertainerID = Entertainers.EntertainerID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Entertainer_Styles",
+      "target": "Musical_Styles",
+      "on": [
+        "Entertainer_Styles.StyleID = Musical_Styles.StyleID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Musical_Preferences",
+      "target": "Musical_Styles",
+      "on": [
+        "Musical_Preferences.StyleID = Musical_Styles.StyleID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "SQL Queries for Mere Mortals entertainment-agency schema. ztblDays, ztblMonths, ztblSkipLabels and ztblWeeks are calendar/utility tables with no FK relationships (they are joined on date ranges, not keys)."
+}

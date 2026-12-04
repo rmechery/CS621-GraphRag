@@ -1,0 +1,67 @@
+{
+  "db": "delivery_center",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "deliveries",
+      "src_col": "delivery_order_id",
+      "dst_table": "orders",
+      "dst_col": "delivery_order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "delivery records keyed to the order's delivery_order_id (one per order; equals order_id in samples)"
+    },
+    {
+      "src_table": "deliveries",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "driver who made the delivery; nullable"
+    },
+    {
+      "src_table": "orders",
+      "src_col": "store_id",
+      "dst_table": "stores",
+      "dst_col": "store_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "store that received the order"
+    },
+    {
+      "src_table": "orders",
+      "src_col": "channel_id",
+      "dst_table": "channels",
+      "dst_col": "channel_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "sales channel"
+    },
+    {
+      "src_table": "payments",
+      "src_col": "payment_order_id",
+      "dst_table": "orders",
+      "dst_col": "payment_order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "payments keyed to the order's payment_order_id (unique per order; equals order_id in samples)"
+    },
+    {
+      "src_table": "stores",
+      "src_col": "hub_id",
+      "dst_table": "hubs",
+      "dst_col": "hub_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "store's hub"
+    }
+  ],
+  "notes": "Kaggle Delivery Center (Brazil) dataset. orders.payment_order_id and orders.delivery_order_id equal order_id in the samples; payments/deliveries were pointed at the matching orders columns (the reviewer may prefer order_id as dst_col if the values are always identical)."
+}

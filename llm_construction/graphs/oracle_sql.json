@@ -1,0 +1,1145 @@
+{
+  "db": "oracle_sql",
+  "construction": "llm",
+  "stats": {
+    "nodes": 48,
+    "edges": 48,
+    "isolated": 8
+  },
+  "nodes": [
+    {
+      "id": "breweries",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "brewery_products",
+      "kind": "view",
+      "columns": [
+        "brewery_id",
+        "brewery_name",
+        "product_id",
+        "product_name"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "channels_dim",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name",
+        "shortcut"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "conway_gen_zero",
+      "kind": "table",
+      "columns": [
+        "x",
+        "y",
+        "alive"
+      ],
+      "primary_key": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "customer_favorites",
+      "kind": "table",
+      "columns": [
+        "customer_id",
+        "favorite_list"
+      ],
+      "primary_key": [
+        "customer_id"
+      ]
+    },
+    {
+      "id": "customer_order_products",
+      "kind": "view",
+      "columns": [
+        "customer_id",
+        "customer_name",
+        "ordered",
+        "product_id",
+        "product_name",
+        "qty"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "customer_order_products_obj",
+      "kind": "view",
+      "columns": [
+        "customer_id",
+        "customer_name",
+        "product_coll"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "customer_reviews",
+      "kind": "table",
+      "columns": [
+        "customer_id",
+        "review_list"
+      ],
+      "primary_key": [
+        "customer_id"
+      ]
+    },
+    {
+      "id": "customers",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "emp_hire_periods",
+      "kind": "table",
+      "columns": [
+        "emp_id",
+        "start_",
+        "end_",
+        "title"
+      ],
+      "primary_key": [
+        "emp_id",
+        "start_"
+      ]
+    },
+    {
+      "id": "employees",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name",
+        "title",
+        "supervisor_id"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "favorite_coll_type",
+      "kind": "table",
+      "columns": [
+        "id"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "gender_dim",
+      "kind": "table",
+      "columns": [
+        "letter",
+        "name"
+      ],
+      "primary_key": [
+        "letter"
+      ]
+    },
+    {
+      "id": "id_name_coll_entries",
+      "kind": "table",
+      "columns": [
+        "collection_id",
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "collection_id",
+        "id"
+      ]
+    },
+    {
+      "id": "id_name_coll_type",
+      "kind": "table",
+      "columns": [
+        "collection_id"
+      ],
+      "primary_key": [
+        "collection_id"
+      ]
+    },
+    {
+      "id": "id_name_type",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "inventory",
+      "kind": "table",
+      "columns": [
+        "id",
+        "location_id",
+        "product_id",
+        "purchase_id",
+        "qty"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "inventory_totals",
+      "kind": "view",
+      "columns": [
+        "product_id",
+        "qty"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "inventory_with_dims",
+      "kind": "view",
+      "columns": [
+        "id",
+        "product_id",
+        "product_name",
+        "purchase_id",
+        "purchased",
+        "location_id",
+        "warehouse",
+        "aisle",
+        "position",
+        "qty"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "locations",
+      "kind": "table",
+      "columns": [
+        "id",
+        "warehouse",
+        "aisle",
+        "position"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "monthly_budget",
+      "kind": "table",
+      "columns": [
+        "product_id",
+        "mth",
+        "qty"
+      ],
+      "primary_key": [
+        "product_id",
+        "mth"
+      ]
+    },
+    {
+      "id": "monthly_orders",
+      "kind": "view",
+      "columns": [
+        "product_id",
+        "mth",
+        "qty"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "monthly_sales",
+      "kind": "table",
+      "columns": [
+        "product_id",
+        "mth",
+        "qty"
+      ],
+      "primary_key": [
+        "product_id",
+        "mth"
+      ]
+    },
+    {
+      "id": "orderlines",
+      "kind": "table",
+      "columns": [
+        "id",
+        "order_id",
+        "product_id",
+        "qty",
+        "amount"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "orders",
+      "kind": "table",
+      "columns": [
+        "id",
+        "customer_id",
+        "ordered",
+        "delivery"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "packaging",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "packaging_relations",
+      "kind": "table",
+      "columns": [
+        "packaging_id",
+        "contains_id",
+        "qty"
+      ],
+      "primary_key": [
+        "packaging_id",
+        "contains_id"
+      ]
+    },
+    {
+      "id": "picking_line",
+      "kind": "table",
+      "columns": [
+        "picklist_id",
+        "line_no",
+        "location_id",
+        "order_id",
+        "product_id",
+        "qty"
+      ],
+      "primary_key": [
+        "picklist_id",
+        "line_no"
+      ]
+    },
+    {
+      "id": "picking_list",
+      "kind": "table",
+      "columns": [
+        "id",
+        "created",
+        "picker_emp_id"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "picking_log",
+      "kind": "table",
+      "columns": [
+        "picklist_id",
+        "log_time",
+        "activity",
+        "location_id",
+        "pickline_no"
+      ],
+      "primary_key": [
+        "picklist_id",
+        "log_time"
+      ]
+    },
+    {
+      "id": "product_alcohol",
+      "kind": "table",
+      "columns": [
+        "product_id",
+        "sales_volume",
+        "abv"
+      ],
+      "primary_key": [
+        "product_id"
+      ]
+    },
+    {
+      "id": "product_groups",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "product_minimums",
+      "kind": "table",
+      "columns": [
+        "product_id",
+        "qty_minimum",
+        "qty_purchase"
+      ],
+      "primary_key": [
+        "product_id"
+      ]
+    },
+    {
+      "id": "products",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name",
+        "group_id"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "purchases",
+      "kind": "table",
+      "columns": [
+        "id",
+        "purchased",
+        "brewery_id",
+        "product_id",
+        "qty",
+        "cost"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "purchases_with_dims",
+      "kind": "view",
+      "columns": [
+        "id",
+        "purchased",
+        "brewery_id",
+        "brewery_name",
+        "product_id",
+        "product_name",
+        "group_id",
+        "group_name",
+        "qty",
+        "cost"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "server_heartbeat",
+      "kind": "table",
+      "columns": [
+        "server",
+        "beat_time"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "stock",
+      "kind": "table",
+      "columns": [
+        "symbol",
+        "company"
+      ],
+      "primary_key": [
+        "symbol"
+      ]
+    },
+    {
+      "id": "ticker",
+      "kind": "table",
+      "columns": [
+        "symbol",
+        "day",
+        "price"
+      ],
+      "primary_key": [
+        "symbol",
+        "day"
+      ]
+    },
+    {
+      "id": "total_sales",
+      "kind": "view",
+      "columns": [
+        "product_id",
+        "product_name",
+        "total_qty"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "web_apps",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "web_counter_hist",
+      "kind": "table",
+      "columns": [
+        "app_id",
+        "page_no",
+        "day",
+        "counter"
+      ],
+      "primary_key": [
+        "app_id",
+        "page_no",
+        "day"
+      ]
+    },
+    {
+      "id": "web_demographics",
+      "kind": "table",
+      "columns": [
+        "day",
+        "m_tw_cnt",
+        "m_tw_qty",
+        "m_fb_cnt",
+        "m_fb_qty",
+        "f_tw_cnt",
+        "f_tw_qty",
+        "f_fb_cnt",
+        "f_fb_qty"
+      ],
+      "primary_key": [
+        "day"
+      ]
+    },
+    {
+      "id": "web_devices",
+      "kind": "table",
+      "columns": [
+        "day",
+        "pc",
+        "tablet",
+        "phone"
+      ],
+      "primary_key": [
+        "day"
+      ]
+    },
+    {
+      "id": "web_page_counter_hist",
+      "kind": "view",
+      "columns": [
+        "app_id",
+        "app_name",
+        "page_no",
+        "friendly_url",
+        "day",
+        "counter"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "web_page_visits",
+      "kind": "table",
+      "columns": [
+        "client_ip",
+        "visit_time",
+        "app_id",
+        "page_no"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "web_pages",
+      "kind": "table",
+      "columns": [
+        "app_id",
+        "page_no",
+        "friendly_url"
+      ],
+      "primary_key": [
+        "app_id",
+        "page_no"
+      ]
+    },
+    {
+      "id": "yearly_sales",
+      "kind": "view",
+      "columns": [
+        "yr",
+        "product_id",
+        "product_name",
+        "yr_qty"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "breweries",
+      "target": "brewery_products",
+      "on": [
+        "brewery_products.brewery_id = breweries.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "breweries",
+      "target": "purchases",
+      "on": [
+        "purchases.brewery_id = breweries.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "breweries",
+      "target": "purchases_with_dims",
+      "on": [
+        "purchases_with_dims.brewery_id = breweries.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "brewery_products",
+      "target": "products",
+      "on": [
+        "brewery_products.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "customer_favorites",
+      "target": "customers",
+      "on": [
+        "customer_favorites.customer_id = customers.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customer_order_products",
+      "target": "customers",
+      "on": [
+        "customer_order_products.customer_id = customers.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customer_order_products",
+      "target": "products",
+      "on": [
+        "customer_order_products.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customer_order_products_obj",
+      "target": "customers",
+      "on": [
+        "customer_order_products_obj.customer_id = customers.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "customer_reviews",
+      "target": "customers",
+      "on": [
+        "customer_reviews.customer_id = customers.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customers",
+      "target": "orders",
+      "on": [
+        "orders.customer_id = customers.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "emp_hire_periods",
+      "target": "employees",
+      "on": [
+        "emp_hire_periods.emp_id = employees.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "employees",
+      "target": "picking_list",
+      "on": [
+        "picking_list.picker_emp_id = employees.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "id_name_coll_entries",
+      "target": "id_name_coll_type",
+      "on": [
+        "id_name_coll_entries.collection_id = id_name_coll_type.collection_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "inventory",
+      "target": "inventory_with_dims",
+      "on": [
+        "inventory_with_dims.id = inventory.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "inventory",
+      "target": "locations",
+      "on": [
+        "inventory.location_id = locations.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "inventory",
+      "target": "products",
+      "on": [
+        "inventory.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "inventory",
+      "target": "purchases",
+      "on": [
+        "inventory.purchase_id = purchases.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "inventory_totals",
+      "target": "products",
+      "on": [
+        "inventory_totals.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "inventory_with_dims",
+      "target": "locations",
+      "on": [
+        "inventory_with_dims.location_id = locations.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "inventory_with_dims",
+      "target": "products",
+      "on": [
+        "inventory_with_dims.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "inventory_with_dims",
+      "target": "purchases",
+      "on": [
+        "inventory_with_dims.purchase_id = purchases.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "locations",
+      "target": "picking_line",
+      "on": [
+        "picking_line.location_id = locations.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "locations",
+      "target": "picking_log",
+      "on": [
+        "picking_log.location_id = locations.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "monthly_budget",
+      "target": "products",
+      "on": [
+        "monthly_budget.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "monthly_orders",
+      "target": "products",
+      "on": [
+        "monthly_orders.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "monthly_sales",
+      "target": "products",
+      "on": [
+        "monthly_sales.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "orderlines",
+      "target": "orders",
+      "on": [
+        "orderlines.order_id = orders.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "orderlines",
+      "target": "products",
+      "on": [
+        "orderlines.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "orders",
+      "target": "picking_line",
+      "on": [
+        "picking_line.order_id = orders.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "packaging",
+      "target": "packaging_relations",
+      "on": [
+        "packaging_relations.packaging_id = packaging.id",
+        "packaging_relations.contains_id = packaging.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "picking_line",
+      "target": "picking_list",
+      "on": [
+        "picking_line.picklist_id = picking_list.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "picking_line",
+      "target": "picking_log",
+      "on": [
+        "picking_log.picklist_id = picking_line.picklist_id",
+        "picking_log.pickline_no = picking_line.line_no"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "picking_line",
+      "target": "products",
+      "on": [
+        "picking_line.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "picking_list",
+      "target": "picking_log",
+      "on": [
+        "picking_log.picklist_id = picking_list.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "product_alcohol",
+      "target": "products",
+      "on": [
+        "product_alcohol.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "product_groups",
+      "target": "products",
+      "on": [
+        "products.group_id = product_groups.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "product_groups",
+      "target": "purchases_with_dims",
+      "on": [
+        "purchases_with_dims.group_id = product_groups.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "product_minimums",
+      "target": "products",
+      "on": [
+        "product_minimums.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "products",
+      "target": "purchases",
+      "on": [
+        "purchases.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "products",
+      "target": "purchases_with_dims",
+      "on": [
+        "purchases_with_dims.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "products",
+      "target": "total_sales",
+      "on": [
+        "total_sales.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "products",
+      "target": "yearly_sales",
+      "on": [
+        "yearly_sales.product_id = products.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "purchases",
+      "target": "purchases_with_dims",
+      "on": [
+        "purchases_with_dims.id = purchases.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "stock",
+      "target": "ticker",
+      "on": [
+        "ticker.symbol = stock.symbol"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "web_apps",
+      "target": "web_pages",
+      "on": [
+        "web_pages.app_id = web_apps.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "web_counter_hist",
+      "target": "web_pages",
+      "on": [
+        "web_counter_hist.app_id = web_pages.app_id",
+        "web_counter_hist.page_no = web_pages.page_no"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "web_page_counter_hist",
+      "target": "web_pages",
+      "on": [
+        "web_page_counter_hist.app_id = web_pages.app_id",
+        "web_page_counter_hist.page_no = web_pages.page_no"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "web_page_visits",
+      "target": "web_pages",
+      "on": [
+        "web_page_visits.app_id = web_pages.app_id",
+        "web_page_visits.page_no = web_pages.page_no"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [
+    "employees.supervisor_id = employees.id"
+  ],
+  "notes": "Sample schema from 'Practical Oracle SQL' (Good Beer Trading Co). Many independent example tables: conway_gen_zero, server_heartbeat, web_demographics, web_devices, gender_dim, channels_dim, favorite_coll_type, id_name_type have no FK columns (gender_dim/channels_dim are encoded in web_demographics column names). customer_favorites.favorite_list and customer_reviews.review_list are delimited lists of product ids, not FKs. View edges that pass the owner's own PK through (inventory_with_dims.id, purchases_with_dims.id, brewery_products.*) are medium."
+}

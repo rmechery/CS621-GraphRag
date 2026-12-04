@@ -1,0 +1,197 @@
+{
+  "db": "BowlingLeague",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "Bowler_Scores",
+      "src_col": "MatchID",
+      "dst_table": "Match_Games",
+      "dst_col": "MatchID",
+      "kind": "fk",
+      "group": "bs_mg",
+      "confidence": "high",
+      "reason": "scores per game; (MatchID, GameNumber) is the PK of Match_Games"
+    },
+    {
+      "src_table": "Bowler_Scores",
+      "src_col": "GameNumber",
+      "dst_table": "Match_Games",
+      "dst_col": "GameNumber",
+      "kind": "fk",
+      "group": "bs_mg",
+      "confidence": "high",
+      "reason": "scores per game; (MatchID, GameNumber) is the PK of Match_Games"
+    },
+    {
+      "src_table": "Bowler_Scores",
+      "src_col": "BowlerID",
+      "dst_table": "Bowlers",
+      "dst_col": "BowlerID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "BowlerID is the PK of Bowlers"
+    },
+    {
+      "src_table": "Bowler_Scores_Archive",
+      "src_col": "MatchID",
+      "dst_table": "Match_Games_Archive",
+      "dst_col": "MatchID",
+      "kind": "fk",
+      "group": "bsa_mga",
+      "confidence": "medium",
+      "reason": "archive mirror of Bowler_Scores -> Match_Games; tables are empty"
+    },
+    {
+      "src_table": "Bowler_Scores_Archive",
+      "src_col": "GameNumber",
+      "dst_table": "Match_Games_Archive",
+      "dst_col": "GameNumber",
+      "kind": "fk",
+      "group": "bsa_mga",
+      "confidence": "medium",
+      "reason": "archive mirror of Bowler_Scores -> Match_Games; tables are empty"
+    },
+    {
+      "src_table": "Bowler_Scores_Archive",
+      "src_col": "BowlerID",
+      "dst_table": "Bowlers",
+      "dst_col": "BowlerID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "archive tables are empty; no Bowlers archive exists"
+    },
+    {
+      "src_table": "Bowlers",
+      "src_col": "TeamID",
+      "dst_table": "Teams",
+      "dst_col": "TeamID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bowler's team; 10 teams"
+    },
+    {
+      "src_table": "Bowlers",
+      "src_col": "BowlerZip",
+      "dst_table": "WAZips",
+      "dst_col": "ZIP",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "WA zip codes ('98014') match WAZips.ZIP format; WAZips may be a reference list rather than an intended FK"
+    },
+    {
+      "src_table": "Match_Games",
+      "src_col": "MatchID",
+      "dst_table": "Tourney_Matches",
+      "dst_col": "MatchID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "MatchID is the PK of Tourney_Matches"
+    },
+    {
+      "src_table": "Match_Games",
+      "src_col": "WinningTeamID",
+      "dst_table": "Teams",
+      "dst_col": "TeamID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "winning team of the game"
+    },
+    {
+      "src_table": "Match_Games_Archive",
+      "src_col": "MatchID",
+      "dst_table": "Tourney_Matches_Archive",
+      "dst_col": "MatchID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "archive mirror; empty"
+    },
+    {
+      "src_table": "Match_Games_Archive",
+      "src_col": "WinningTeamID",
+      "dst_table": "Teams",
+      "dst_col": "TeamID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "archive mirror; empty"
+    },
+    {
+      "src_table": "Teams",
+      "src_col": "CaptainID",
+      "dst_table": "Bowlers",
+      "dst_col": "BowlerID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "team captain is a bowler; samples 2,5,12 in bowler range"
+    },
+    {
+      "src_table": "Tourney_Matches",
+      "src_col": "TourneyID",
+      "dst_table": "Tournaments",
+      "dst_col": "TourneyID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match belongs to a tournament"
+    },
+    {
+      "src_table": "Tourney_Matches",
+      "src_col": "OddLaneTeamID",
+      "dst_table": "Teams",
+      "dst_col": "TeamID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "team on odd lane"
+    },
+    {
+      "src_table": "Tourney_Matches",
+      "src_col": "EvenLaneTeamID",
+      "dst_table": "Teams",
+      "dst_col": "TeamID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "team on even lane"
+    },
+    {
+      "src_table": "Tourney_Matches_Archive",
+      "src_col": "TourneyID",
+      "dst_table": "Tournaments_Archive",
+      "dst_col": "TourneyID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "archive mirror; empty"
+    },
+    {
+      "src_table": "Tourney_Matches_Archive",
+      "src_col": "OddLaneTeamID",
+      "dst_table": "Teams",
+      "dst_col": "TeamID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "archive mirror; empty"
+    },
+    {
+      "src_table": "Tourney_Matches_Archive",
+      "src_col": "EvenLaneTeamID",
+      "dst_table": "Teams",
+      "dst_col": "TeamID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "archive mirror; empty"
+    }
+  ],
+  "notes": "SQL Queries for Mere Mortals bowling schema. The *_Archive tables are empty; their edges point at the matching archive table where one exists, else at the live table (Bowlers, Teams). Bowler_Scores.MatchID is covered by the composite to Match_Games rather than a direct edge to Tourney_Matches. Bowlers.BowlerZip -> WAZips is low: it is a plausible lookup but may not be declared."
+}

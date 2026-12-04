@@ -1,0 +1,203 @@
+{
+  "db": "delivery_center",
+  "construction": "llm",
+  "stats": {
+    "nodes": 7,
+    "edges": 6,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "channels",
+      "kind": "table",
+      "columns": [
+        "channel_id",
+        "channel_name",
+        "channel_type"
+      ],
+      "primary_key": [
+        "channel_id"
+      ]
+    },
+    {
+      "id": "deliveries",
+      "kind": "table",
+      "columns": [
+        "delivery_id",
+        "delivery_order_id",
+        "driver_id",
+        "delivery_distance_meters",
+        "delivery_status"
+      ],
+      "primary_key": [
+        "delivery_id"
+      ]
+    },
+    {
+      "id": "drivers",
+      "kind": "table",
+      "columns": [
+        "driver_id",
+        "driver_modal",
+        "driver_type"
+      ],
+      "primary_key": [
+        "driver_id"
+      ]
+    },
+    {
+      "id": "hubs",
+      "kind": "table",
+      "columns": [
+        "hub_id",
+        "hub_name",
+        "hub_city",
+        "hub_state",
+        "hub_latitude",
+        "hub_longitude"
+      ],
+      "primary_key": [
+        "hub_id"
+      ]
+    },
+    {
+      "id": "orders",
+      "kind": "table",
+      "columns": [
+        "order_id",
+        "store_id",
+        "channel_id",
+        "payment_order_id",
+        "delivery_order_id",
+        "order_status",
+        "order_amount",
+        "order_delivery_fee",
+        "order_delivery_cost",
+        "order_created_hour",
+        "order_created_minute",
+        "order_created_day",
+        "order_created_month",
+        "order_created_year",
+        "order_moment_created",
+        "order_moment_accepted",
+        "order_moment_ready",
+        "order_moment_collected",
+        "order_moment_in_expedition",
+        "order_moment_delivering",
+        "order_moment_delivered",
+        "order_moment_finished",
+        "order_metric_collected_time",
+        "order_metric_paused_time",
+        "order_metric_production_time",
+        "order_metric_walking_time",
+        "order_metric_expediton_speed_time",
+        "order_metric_transit_time",
+        "order_metric_cycle_time"
+      ],
+      "primary_key": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "payments",
+      "kind": "table",
+      "columns": [
+        "payment_id",
+        "payment_order_id",
+        "payment_amount",
+        "payment_fee",
+        "payment_method",
+        "payment_status"
+      ],
+      "primary_key": [
+        "payment_id"
+      ]
+    },
+    {
+      "id": "stores",
+      "kind": "table",
+      "columns": [
+        "store_id",
+        "hub_id",
+        "store_name",
+        "store_segment",
+        "store_plan_price",
+        "store_latitude",
+        "store_longitude"
+      ],
+      "primary_key": [
+        "store_id"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "channels",
+      "target": "orders",
+      "on": [
+        "orders.channel_id = channels.channel_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "deliveries",
+      "target": "drivers",
+      "on": [
+        "deliveries.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "deliveries",
+      "target": "orders",
+      "on": [
+        "deliveries.delivery_order_id = orders.delivery_order_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "hubs",
+      "target": "stores",
+      "on": [
+        "stores.hub_id = hubs.hub_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "orders",
+      "target": "payments",
+      "on": [
+        "payments.payment_order_id = orders.payment_order_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "orders",
+      "target": "stores",
+      "on": [
+        "orders.store_id = stores.store_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "Kaggle Delivery Center (Brazil) dataset. orders.payment_order_id and orders.delivery_order_id equal order_id in the samples; payments/deliveries were pointed at the matching orders columns (the reviewer may prefer order_id as dst_col if the values are always identical)."
+}

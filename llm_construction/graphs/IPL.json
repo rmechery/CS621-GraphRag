@@ -1,0 +1,332 @@
+{
+  "db": "IPL",
+  "construction": "llm",
+  "stats": {
+    "nodes": 8,
+    "edges": 15,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "ball_by_ball",
+      "kind": "table",
+      "columns": [
+        "match_id",
+        "over_id",
+        "ball_id",
+        "innings_no",
+        "team_batting",
+        "team_bowling",
+        "striker_batting_position",
+        "striker",
+        "non_striker",
+        "bowler"
+      ],
+      "primary_key": [
+        "match_id",
+        "over_id",
+        "ball_id",
+        "innings_no"
+      ]
+    },
+    {
+      "id": "batsman_scored",
+      "kind": "table",
+      "columns": [
+        "match_id",
+        "over_id",
+        "ball_id",
+        "runs_scored",
+        "innings_no"
+      ],
+      "primary_key": [
+        "match_id",
+        "over_id",
+        "ball_id",
+        "innings_no"
+      ]
+    },
+    {
+      "id": "extra_runs",
+      "kind": "table",
+      "columns": [
+        "match_id",
+        "over_id",
+        "ball_id",
+        "extra_type",
+        "extra_runs",
+        "innings_no"
+      ],
+      "primary_key": [
+        "match_id",
+        "over_id",
+        "ball_id",
+        "innings_no"
+      ]
+    },
+    {
+      "id": "match",
+      "kind": "table",
+      "columns": [
+        "match_id",
+        "team_1",
+        "team_2",
+        "match_date",
+        "season_id",
+        "venue",
+        "toss_winner",
+        "toss_decision",
+        "win_type",
+        "win_margin",
+        "outcome_type",
+        "match_winner",
+        "man_of_the_match"
+      ],
+      "primary_key": [
+        "match_id"
+      ]
+    },
+    {
+      "id": "player",
+      "kind": "table",
+      "columns": [
+        "player_id",
+        "player_name",
+        "dob",
+        "batting_hand",
+        "bowling_skill",
+        "country_name"
+      ],
+      "primary_key": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "player_match",
+      "kind": "table",
+      "columns": [
+        "match_id",
+        "player_id",
+        "role",
+        "team_id"
+      ],
+      "primary_key": [
+        "match_id",
+        "player_id"
+      ]
+    },
+    {
+      "id": "team",
+      "kind": "table",
+      "columns": [
+        "team_id",
+        "name"
+      ],
+      "primary_key": [
+        "team_id"
+      ]
+    },
+    {
+      "id": "wicket_taken",
+      "kind": "table",
+      "columns": [
+        "match_id",
+        "over_id",
+        "ball_id",
+        "player_out",
+        "kind_out",
+        "innings_no"
+      ],
+      "primary_key": [
+        "match_id",
+        "over_id",
+        "ball_id",
+        "innings_no"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "ball_by_ball",
+      "target": "batsman_scored",
+      "on": [
+        "batsman_scored.match_id = ball_by_ball.match_id",
+        "batsman_scored.over_id = ball_by_ball.over_id",
+        "batsman_scored.ball_id = ball_by_ball.ball_id",
+        "batsman_scored.innings_no = ball_by_ball.innings_no"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "ball_by_ball",
+      "target": "extra_runs",
+      "on": [
+        "extra_runs.match_id = ball_by_ball.match_id",
+        "extra_runs.over_id = ball_by_ball.over_id",
+        "extra_runs.ball_id = ball_by_ball.ball_id",
+        "extra_runs.innings_no = ball_by_ball.innings_no"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "ball_by_ball",
+      "target": "match",
+      "on": [
+        "ball_by_ball.match_id = match.match_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "ball_by_ball",
+      "target": "player",
+      "on": [
+        "ball_by_ball.striker = player.player_id",
+        "ball_by_ball.non_striker = player.player_id",
+        "ball_by_ball.bowler = player.player_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "ball_by_ball",
+      "target": "team",
+      "on": [
+        "ball_by_ball.team_batting = team.team_id",
+        "ball_by_ball.team_bowling = team.team_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "ball_by_ball",
+      "target": "wicket_taken",
+      "on": [
+        "wicket_taken.match_id = ball_by_ball.match_id",
+        "wicket_taken.over_id = ball_by_ball.over_id",
+        "wicket_taken.ball_id = ball_by_ball.ball_id",
+        "wicket_taken.innings_no = ball_by_ball.innings_no"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "batsman_scored",
+      "target": "match",
+      "on": [
+        "batsman_scored.match_id = match.match_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "extra_runs",
+      "target": "match",
+      "on": [
+        "extra_runs.match_id = match.match_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "match",
+      "target": "player",
+      "on": [
+        "match.man_of_the_match = player.player_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "match",
+      "target": "player_match",
+      "on": [
+        "player_match.match_id = match.match_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "match",
+      "target": "team",
+      "on": [
+        "match.team_1 = team.team_id",
+        "match.team_2 = team.team_id",
+        "match.toss_winner = team.team_id",
+        "match.match_winner = team.team_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "match",
+      "target": "wicket_taken",
+      "on": [
+        "wicket_taken.match_id = match.match_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "player",
+      "target": "player_match",
+      "on": [
+        "player_match.player_id = player.player_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "player",
+      "target": "wicket_taken",
+      "on": [
+        "wicket_taken.player_out = player.player_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "player_match",
+      "target": "team",
+      "on": [
+        "player_match.team_id = team.team_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "IPL ball-by-ball schema. match.season_id has no season table; venue is free text. The delivery-detail tables (batsman_scored, extra_runs, wicket_taken) share ball_by_ball's PK and are given composite FKs to it; their direct match_id -> match edges are listed at medium so the reviewer can drop them if only the composite should count."
+}

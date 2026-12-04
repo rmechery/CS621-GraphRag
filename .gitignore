@@ -1,6 +1,17 @@
 .venv/
 .env
-data/
+/data/
 __pycache__/
 .pytest_cache/
 .DS_Store
+
+# local tools used to make the LLM construction (its outputs in llm_construction/ are committed)
+scripts/make_fk_prompts.py
+scripts/check_fk_annotations.py
+scripts/build_llm_graphs.py
+llm_construction/prompts/
+
+# graph viewer (Astro)
+viewer/node_modules/
+viewer/dist/
+viewer/.astro/

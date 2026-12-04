@@ -1,0 +1,547 @@
+{
+  "db": "oracle_sql",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "customer_favorites",
+      "src_col": "customer_id",
+      "dst_table": "customers",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "one row per customer (PK = customer_id)"
+    },
+    {
+      "src_table": "customer_reviews",
+      "src_col": "customer_id",
+      "dst_table": "customers",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "one row per customer"
+    },
+    {
+      "src_table": "emp_hire_periods",
+      "src_col": "emp_id",
+      "dst_table": "employees",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "employee ids 142+"
+    },
+    {
+      "src_table": "employees",
+      "src_col": "supervisor_id",
+      "dst_table": "employees",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "self-reference to supervisor"
+    },
+    {
+      "src_table": "id_name_coll_entries",
+      "src_col": "collection_id",
+      "dst_table": "id_name_coll_type",
+      "dst_col": "collection_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "empty tables; entries belong to a collection"
+    },
+    {
+      "src_table": "inventory",
+      "src_col": "location_id",
+      "dst_table": "locations",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "warehouse location"
+    },
+    {
+      "src_table": "inventory",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "product id (4040..7950)"
+    },
+    {
+      "src_table": "inventory",
+      "src_col": "purchase_id",
+      "dst_table": "purchases",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "purchase the stock came from (601..)"
+    },
+    {
+      "src_table": "monthly_budget",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "product id (4040..7950)"
+    },
+    {
+      "src_table": "monthly_sales",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "product id (4040..7950)"
+    },
+    {
+      "src_table": "orderlines",
+      "src_col": "order_id",
+      "dst_table": "orders",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "order ids 421+"
+    },
+    {
+      "src_table": "orderlines",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "product id (4040..7950)"
+    },
+    {
+      "src_table": "orders",
+      "src_col": "customer_id",
+      "dst_table": "customers",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "customer ids 50042..."
+    },
+    {
+      "src_table": "packaging_relations",
+      "src_col": "packaging_id",
+      "dst_table": "packaging",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "outer packaging"
+    },
+    {
+      "src_table": "packaging_relations",
+      "src_col": "contains_id",
+      "dst_table": "packaging",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "contained packaging (self-relationship via bridge)"
+    },
+    {
+      "src_table": "picking_line",
+      "src_col": "picklist_id",
+      "dst_table": "picking_list",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "line of a picking list"
+    },
+    {
+      "src_table": "picking_line",
+      "src_col": "location_id",
+      "dst_table": "locations",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "pick location"
+    },
+    {
+      "src_table": "picking_line",
+      "src_col": "order_id",
+      "dst_table": "orders",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "order being picked"
+    },
+    {
+      "src_table": "picking_line",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "product id (4040..7950)"
+    },
+    {
+      "src_table": "picking_list",
+      "src_col": "picker_emp_id",
+      "dst_table": "employees",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "picker is an employee"
+    },
+    {
+      "src_table": "picking_log",
+      "src_col": "picklist_id",
+      "dst_table": "picking_line",
+      "dst_col": "picklist_id",
+      "kind": "fk",
+      "group": "plog_line",
+      "confidence": "high",
+      "reason": "log entry for a picking line; (picklist_id, line_no) is the PK of picking_line"
+    },
+    {
+      "src_table": "picking_log",
+      "src_col": "pickline_no",
+      "dst_table": "picking_line",
+      "dst_col": "line_no",
+      "kind": "fk",
+      "group": "plog_line",
+      "confidence": "high",
+      "reason": "log entry for a picking line; (picklist_id, line_no) is the PK of picking_line"
+    },
+    {
+      "src_table": "picking_log",
+      "src_col": "picklist_id",
+      "dst_table": "picking_list",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "also directly references the picking list"
+    },
+    {
+      "src_table": "picking_log",
+      "src_col": "location_id",
+      "dst_table": "locations",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "location logged"
+    },
+    {
+      "src_table": "product_alcohol",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "one row per product"
+    },
+    {
+      "src_table": "product_minimums",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "one row per product"
+    },
+    {
+      "src_table": "products",
+      "src_col": "group_id",
+      "dst_table": "product_groups",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "product group (142, 152, 202)"
+    },
+    {
+      "src_table": "purchases",
+      "src_col": "brewery_id",
+      "dst_table": "breweries",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "brewery ids 518/523/536"
+    },
+    {
+      "src_table": "purchases",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "product id (4040..7950)"
+    },
+    {
+      "src_table": "ticker",
+      "src_col": "symbol",
+      "dst_table": "stock",
+      "dst_col": "symbol",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "stock symbol"
+    },
+    {
+      "src_table": "web_counter_hist",
+      "src_col": "app_id",
+      "dst_table": "web_pages",
+      "dst_col": "app_id",
+      "kind": "fk",
+      "group": "wch_page",
+      "confidence": "high",
+      "reason": "page counter history; (app_id, page_no) is the PK of web_pages"
+    },
+    {
+      "src_table": "web_counter_hist",
+      "src_col": "page_no",
+      "dst_table": "web_pages",
+      "dst_col": "page_no",
+      "kind": "fk",
+      "group": "wch_page",
+      "confidence": "high",
+      "reason": "page counter history; (app_id, page_no) is the PK of web_pages"
+    },
+    {
+      "src_table": "web_page_visits",
+      "src_col": "app_id",
+      "dst_table": "web_pages",
+      "dst_col": "app_id",
+      "kind": "fk",
+      "group": "wpv_page",
+      "confidence": "high",
+      "reason": "page visit; (app_id, page_no) is the PK of web_pages"
+    },
+    {
+      "src_table": "web_page_visits",
+      "src_col": "page_no",
+      "dst_table": "web_pages",
+      "dst_col": "page_no",
+      "kind": "fk",
+      "group": "wpv_page",
+      "confidence": "high",
+      "reason": "page visit; (app_id, page_no) is the PK of web_pages"
+    },
+    {
+      "src_table": "web_pages",
+      "src_col": "app_id",
+      "dst_table": "web_apps",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "page of a web app (542)"
+    },
+    {
+      "src_table": "brewery_products",
+      "src_col": "brewery_id",
+      "dst_table": "breweries",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes b.id through as brewery_id"
+    },
+    {
+      "src_table": "brewery_products",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes p.id through as product_id"
+    },
+    {
+      "src_table": "customer_order_products",
+      "src_col": "customer_id",
+      "dst_table": "customers",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes c.id through"
+    },
+    {
+      "src_table": "customer_order_products",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes p.id through"
+    },
+    {
+      "src_table": "customer_order_products_obj",
+      "src_col": "customer_id",
+      "dst_table": "customers",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "passes customer_order_products.customer_id through (grouped, one row per customer)"
+    },
+    {
+      "src_table": "inventory_totals",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes i.product_id through (grouped by product)"
+    },
+    {
+      "src_table": "inventory_with_dims",
+      "src_col": "id",
+      "dst_table": "inventory",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes i.id through"
+    },
+    {
+      "src_table": "inventory_with_dims",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes i.product_id through"
+    },
+    {
+      "src_table": "inventory_with_dims",
+      "src_col": "purchase_id",
+      "dst_table": "purchases",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes i.purchase_id through"
+    },
+    {
+      "src_table": "inventory_with_dims",
+      "src_col": "location_id",
+      "dst_table": "locations",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes i.location_id through"
+    },
+    {
+      "src_table": "monthly_orders",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes ol.product_id through"
+    },
+    {
+      "src_table": "purchases_with_dims",
+      "src_col": "id",
+      "dst_table": "purchases",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes pu.id through"
+    },
+    {
+      "src_table": "purchases_with_dims",
+      "src_col": "brewery_id",
+      "dst_table": "breweries",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes pu.brewery_id through"
+    },
+    {
+      "src_table": "purchases_with_dims",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes pu.product_id through"
+    },
+    {
+      "src_table": "purchases_with_dims",
+      "src_col": "group_id",
+      "dst_table": "product_groups",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes p.group_id through"
+    },
+    {
+      "src_table": "total_sales",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes ms.product_id through (grouped by product)"
+    },
+    {
+      "src_table": "yearly_sales",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes ms.product_id through"
+    },
+    {
+      "src_table": "web_page_counter_hist",
+      "src_col": "app_id",
+      "dst_table": "web_pages",
+      "dst_col": "app_id",
+      "kind": "fk",
+      "group": "wpch_page",
+      "confidence": "medium",
+      "reason": "view passes ch.app_id/ch.page_no through"
+    },
+    {
+      "src_table": "web_page_counter_hist",
+      "src_col": "page_no",
+      "dst_table": "web_pages",
+      "dst_col": "page_no",
+      "kind": "fk",
+      "group": "wpch_page",
+      "confidence": "medium",
+      "reason": "view passes ch.app_id/ch.page_no through"
+    }
+  ],
+  "notes": "Sample schema from 'Practical Oracle SQL' (Good Beer Trading Co). Many independent example tables: conway_gen_zero, server_heartbeat, web_demographics, web_devices, gender_dim, channels_dim, favorite_coll_type, id_name_type have no FK columns (gender_dim/channels_dim are encoded in web_demographics column names). customer_favorites.favorite_list and customer_reviews.review_list are delimited lists of product ids, not FKs. View edges that pass the owner's own PK through (inventory_with_dims.id, purchases_with_dims.id, brewery_products.*) are medium."
+}

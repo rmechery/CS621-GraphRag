@@ -1,0 +1,486 @@
+{
+  "db": "complex_oracle",
+  "construction": "llm",
+  "stats": {
+    "nodes": 13,
+    "edges": 19,
+    "isolated": 1
+  },
+  "nodes": [
+    {
+      "id": "cal_month_sales_mv",
+      "kind": "view",
+      "columns": [
+        "calendar_month_desc",
+        "dollars"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "channels",
+      "kind": "table",
+      "columns": [
+        "channel_id",
+        "channel_desc",
+        "channel_class",
+        "channel_class_id",
+        "channel_total",
+        "channel_total_id"
+      ],
+      "primary_key": [
+        "channel_id"
+      ]
+    },
+    {
+      "id": "costs",
+      "kind": "table",
+      "columns": [
+        "prod_id",
+        "time_id",
+        "promo_id",
+        "channel_id",
+        "unit_cost",
+        "unit_price"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "countries",
+      "kind": "table",
+      "columns": [
+        "country_id",
+        "country_iso_code",
+        "country_name",
+        "country_subregion",
+        "country_subregion_id",
+        "country_region",
+        "country_region_id",
+        "country_total",
+        "country_total_id"
+      ],
+      "primary_key": [
+        "country_id"
+      ]
+    },
+    {
+      "id": "currency",
+      "kind": "table",
+      "columns": [
+        "country",
+        "year",
+        "month",
+        "to_us"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "customers",
+      "kind": "table",
+      "columns": [
+        "cust_id",
+        "cust_first_name",
+        "cust_last_name",
+        "cust_gender",
+        "cust_year_of_birth",
+        "cust_marital_status",
+        "cust_street_address",
+        "cust_postal_code",
+        "cust_city",
+        "cust_city_id",
+        "cust_state_province",
+        "cust_state_province_id",
+        "country_id",
+        "cust_main_phone_number",
+        "cust_income_level",
+        "cust_credit_limit",
+        "cust_email",
+        "cust_total",
+        "cust_total_id",
+        "cust_src_id",
+        "cust_eff_from",
+        "cust_eff_to",
+        "cust_valid"
+      ],
+      "primary_key": [
+        "cust_id"
+      ]
+    },
+    {
+      "id": "fweek_pscat_sales_mv",
+      "kind": "view",
+      "columns": [
+        "week_ending_day",
+        "prod_subcategory",
+        "dollars",
+        "channel_id",
+        "promo_id"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "products",
+      "kind": "table",
+      "columns": [
+        "prod_id",
+        "prod_name",
+        "prod_desc",
+        "prod_subcategory",
+        "prod_subcategory_id",
+        "prod_subcategory_desc",
+        "prod_category",
+        "prod_category_id",
+        "prod_category_desc",
+        "prod_weight_class",
+        "prod_unit_of_measure",
+        "prod_pack_size",
+        "supplier_id",
+        "prod_status",
+        "prod_list_price",
+        "prod_min_price",
+        "prod_total",
+        "prod_total_id",
+        "prod_src_id",
+        "prod_eff_from",
+        "prod_eff_to",
+        "prod_valid"
+      ],
+      "primary_key": [
+        "prod_id"
+      ]
+    },
+    {
+      "id": "profits",
+      "kind": "view",
+      "columns": [
+        "channel_id",
+        "cust_id",
+        "prod_id",
+        "promo_id",
+        "time_id",
+        "unit_cost",
+        "unit_price",
+        "amount_sold",
+        "quantity_sold",
+        "TOTAL_COST"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "promotions",
+      "kind": "table",
+      "columns": [
+        "promo_id",
+        "promo_name",
+        "promo_subcategory",
+        "promo_subcategory_id",
+        "promo_category",
+        "promo_category_id",
+        "promo_cost",
+        "promo_begin_date",
+        "promo_end_date",
+        "promo_total",
+        "promo_total_id"
+      ],
+      "primary_key": [
+        "promo_id"
+      ]
+    },
+    {
+      "id": "sales",
+      "kind": "table",
+      "columns": [
+        "prod_id",
+        "cust_id",
+        "time_id",
+        "channel_id",
+        "promo_id",
+        "quantity_sold",
+        "amount_sold"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "supplementary_demographics",
+      "kind": "table",
+      "columns": [
+        "cust_id",
+        "education",
+        "occupation",
+        "household_size",
+        "yrs_residence",
+        "affinity_card",
+        "cricket",
+        "baseball",
+        "tennis",
+        "soccer",
+        "golf",
+        "unknown",
+        "misc",
+        "comments"
+      ],
+      "primary_key": [
+        "cust_id"
+      ]
+    },
+    {
+      "id": "times",
+      "kind": "table",
+      "columns": [
+        "time_id",
+        "day_name",
+        "day_number_in_week",
+        "day_number_in_month",
+        "calendar_week_number",
+        "fiscal_week_number",
+        "week_ending_day",
+        "week_ending_day_id",
+        "calendar_month_number",
+        "fiscal_month_number",
+        "calendar_month_desc",
+        "calendar_month_id",
+        "fiscal_month_desc",
+        "fiscal_month_id",
+        "days_in_cal_month",
+        "days_in_fis_month",
+        "end_of_cal_month",
+        "end_of_fis_month",
+        "calendar_month_name",
+        "fiscal_month_name",
+        "calendar_quarter_desc",
+        "calendar_quarter_id",
+        "fiscal_quarter_desc",
+        "fiscal_quarter_id",
+        "days_in_cal_quarter",
+        "days_in_fis_quarter",
+        "end_of_cal_quarter",
+        "end_of_fis_quarter",
+        "calendar_quarter_number",
+        "fiscal_quarter_number",
+        "calendar_year",
+        "calendar_year_id",
+        "fiscal_year",
+        "fiscal_year_id",
+        "days_in_cal_year",
+        "days_in_fis_year",
+        "end_of_cal_year",
+        "end_of_fis_year"
+      ],
+      "primary_key": [
+        "time_id"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "channels",
+      "target": "costs",
+      "on": [
+        "costs.channel_id = channels.channel_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "channels",
+      "target": "fweek_pscat_sales_mv",
+      "on": [
+        "fweek_pscat_sales_mv.channel_id = channels.channel_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "channels",
+      "target": "profits",
+      "on": [
+        "profits.channel_id = channels.channel_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "channels",
+      "target": "sales",
+      "on": [
+        "sales.channel_id = channels.channel_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "costs",
+      "target": "products",
+      "on": [
+        "costs.prod_id = products.prod_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "costs",
+      "target": "promotions",
+      "on": [
+        "costs.promo_id = promotions.promo_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "costs",
+      "target": "times",
+      "on": [
+        "costs.time_id = times.time_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "countries",
+      "target": "currency",
+      "on": [
+        "currency.country = countries.country_name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "countries",
+      "target": "customers",
+      "on": [
+        "customers.country_id = countries.country_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customers",
+      "target": "profits",
+      "on": [
+        "profits.cust_id = customers.cust_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customers",
+      "target": "sales",
+      "on": [
+        "sales.cust_id = customers.cust_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customers",
+      "target": "supplementary_demographics",
+      "on": [
+        "supplementary_demographics.cust_id = customers.cust_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "fweek_pscat_sales_mv",
+      "target": "promotions",
+      "on": [
+        "fweek_pscat_sales_mv.promo_id = promotions.promo_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "products",
+      "target": "profits",
+      "on": [
+        "profits.prod_id = products.prod_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "products",
+      "target": "sales",
+      "on": [
+        "sales.prod_id = products.prod_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "profits",
+      "target": "promotions",
+      "on": [
+        "profits.promo_id = promotions.promo_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "profits",
+      "target": "times",
+      "on": [
+        "profits.time_id = times.time_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "promotions",
+      "target": "sales",
+      "on": [
+        "sales.promo_id = promotions.promo_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "sales",
+      "target": "times",
+      "on": [
+        "sales.time_id = times.time_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "Oracle Sales History (SH) sample schema. sales/costs both reference the dimensions; no sales<->costs edge is listed even though the profits view joins them on (prod_id, time_id, channel_id, promo_id), since neither is unique on those columns. Hierarchy ids inside dimensions (channel_class_id, country_subregion_id, prod_subcategory_id, promo_category_id, cust_city_id, calendar_month_id, ...) have no separate tables. products.supplier_id has no supplier table. cal_month_sales_mv groups by calendar_month_desc (not a key of times). fweek_pscat_sales_mv.week_ending_day is not unique in times; not listed."
+}

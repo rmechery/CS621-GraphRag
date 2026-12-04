@@ -1,0 +1,117 @@
+{
+  "db": "Brazilian_E_Commerce",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "olist_orders",
+      "src_col": "customer_id",
+      "dst_table": "olist_customers",
+      "dst_col": "customer_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "one customer_id per order (both tables 99441 rows); Olist hashed ids"
+    },
+    {
+      "src_table": "olist_order_items",
+      "src_col": "order_id",
+      "dst_table": "olist_orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "order lines to orders"
+    },
+    {
+      "src_table": "olist_order_items",
+      "src_col": "product_id",
+      "dst_table": "olist_products",
+      "dst_col": "product_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "hashed product ids; olist_products chosen as owner (olist_products_dataset is a duplicate copy)"
+    },
+    {
+      "src_table": "olist_order_items",
+      "src_col": "seller_id",
+      "dst_table": "olist_sellers",
+      "dst_col": "seller_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "hashed seller ids"
+    },
+    {
+      "src_table": "olist_order_payments",
+      "src_col": "order_id",
+      "dst_table": "olist_orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "payments per order"
+    },
+    {
+      "src_table": "olist_order_reviews",
+      "src_col": "order_id",
+      "dst_table": "olist_orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "reviews per order"
+    },
+    {
+      "src_table": "olist_products",
+      "src_col": "product_category_name",
+      "dst_table": "product_category_name_translation",
+      "dst_col": "product_category_name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Portuguese category names match the translation table's key; a few categories may be missing from the 71-row translation"
+    },
+    {
+      "src_table": "olist_products_dataset",
+      "src_col": "product_category_name",
+      "dst_table": "product_category_name_translation",
+      "dst_col": "product_category_name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "same as olist_products; olist_products_dataset is a duplicate of olist_products"
+    },
+    {
+      "src_table": "olist_products_dataset",
+      "src_col": "product_id",
+      "dst_table": "olist_products",
+      "dst_col": "product_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "one-to-one duplicate table (same 32951 rows, same ids); listed so the reviewer can decide whether to keep it"
+    },
+    {
+      "src_table": "olist_customers",
+      "src_col": "customer_zip_code_prefix",
+      "dst_table": "olist_geolocation",
+      "dst_col": "geolocation_zip_code_prefix",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "low",
+      "reason": "zip prefixes join to geolocation, but geolocation has ~1M rows with many per prefix, so no table owns zip prefixes"
+    },
+    {
+      "src_table": "olist_sellers",
+      "src_col": "seller_zip_code_prefix",
+      "dst_table": "olist_geolocation",
+      "dst_col": "geolocation_zip_code_prefix",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "low",
+      "reason": "same as customers: zip prefix shared, not unique in geolocation"
+    }
+  ],
+  "notes": "Kaggle Olist dataset. olist_products and olist_products_dataset hold the same rows (the latter adds an 'index' column); FKs point at olist_products. customer_unique_id identifies a person across customer_ids but has no owning table. Zip-prefix joins to olist_geolocation are many-to-many (shared_key, low). customer_zip_code_prefix -> seller_zip_code_prefix is not listed (both reference the same concept, not each other). review_id is not unique in Olist and nothing references it."
+}

@@ -1,0 +1,307 @@
+{
+  "db": "IPL",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "ball_by_ball",
+      "src_col": "match_id",
+      "dst_table": "match",
+      "dst_col": "match_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match ids (335987..) match match.match_id"
+    },
+    {
+      "src_table": "ball_by_ball",
+      "src_col": "team_batting",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "batting team id"
+    },
+    {
+      "src_table": "ball_by_ball",
+      "src_col": "team_bowling",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bowling team id"
+    },
+    {
+      "src_table": "ball_by_ball",
+      "src_col": "striker",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "batsman on strike"
+    },
+    {
+      "src_table": "ball_by_ball",
+      "src_col": "non_striker",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "batsman at non-striker end"
+    },
+    {
+      "src_table": "ball_by_ball",
+      "src_col": "bowler",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bowler"
+    },
+    {
+      "src_table": "batsman_scored",
+      "src_col": "match_id",
+      "dst_table": "ball_by_ball",
+      "dst_col": "match_id",
+      "kind": "fk",
+      "group": "bs_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; runs off each delivery"
+    },
+    {
+      "src_table": "batsman_scored",
+      "src_col": "over_id",
+      "dst_table": "ball_by_ball",
+      "dst_col": "over_id",
+      "kind": "fk",
+      "group": "bs_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; runs off each delivery"
+    },
+    {
+      "src_table": "batsman_scored",
+      "src_col": "ball_id",
+      "dst_table": "ball_by_ball",
+      "dst_col": "ball_id",
+      "kind": "fk",
+      "group": "bs_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; runs off each delivery"
+    },
+    {
+      "src_table": "batsman_scored",
+      "src_col": "innings_no",
+      "dst_table": "ball_by_ball",
+      "dst_col": "innings_no",
+      "kind": "fk",
+      "group": "bs_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; runs off each delivery"
+    },
+    {
+      "src_table": "extra_runs",
+      "src_col": "match_id",
+      "dst_table": "ball_by_ball",
+      "dst_col": "match_id",
+      "kind": "fk",
+      "group": "er_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; extras per delivery"
+    },
+    {
+      "src_table": "extra_runs",
+      "src_col": "over_id",
+      "dst_table": "ball_by_ball",
+      "dst_col": "over_id",
+      "kind": "fk",
+      "group": "er_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; extras per delivery"
+    },
+    {
+      "src_table": "extra_runs",
+      "src_col": "ball_id",
+      "dst_table": "ball_by_ball",
+      "dst_col": "ball_id",
+      "kind": "fk",
+      "group": "er_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; extras per delivery"
+    },
+    {
+      "src_table": "extra_runs",
+      "src_col": "innings_no",
+      "dst_table": "ball_by_ball",
+      "dst_col": "innings_no",
+      "kind": "fk",
+      "group": "er_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; extras per delivery"
+    },
+    {
+      "src_table": "wicket_taken",
+      "src_col": "match_id",
+      "dst_table": "ball_by_ball",
+      "dst_col": "match_id",
+      "kind": "fk",
+      "group": "wt_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; wicket on a delivery"
+    },
+    {
+      "src_table": "wicket_taken",
+      "src_col": "over_id",
+      "dst_table": "ball_by_ball",
+      "dst_col": "over_id",
+      "kind": "fk",
+      "group": "wt_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; wicket on a delivery"
+    },
+    {
+      "src_table": "wicket_taken",
+      "src_col": "ball_id",
+      "dst_table": "ball_by_ball",
+      "dst_col": "ball_id",
+      "kind": "fk",
+      "group": "wt_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; wicket on a delivery"
+    },
+    {
+      "src_table": "wicket_taken",
+      "src_col": "innings_no",
+      "dst_table": "ball_by_ball",
+      "dst_col": "innings_no",
+      "kind": "fk",
+      "group": "wt_ball",
+      "confidence": "high",
+      "reason": "same 4-column PK as ball_by_ball; wicket on a delivery"
+    },
+    {
+      "src_table": "batsman_scored",
+      "src_col": "match_id",
+      "dst_table": "match",
+      "dst_col": "match_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "implied by the composite to ball_by_ball; also directly valid"
+    },
+    {
+      "src_table": "extra_runs",
+      "src_col": "match_id",
+      "dst_table": "match",
+      "dst_col": "match_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "implied by the composite to ball_by_ball; also directly valid"
+    },
+    {
+      "src_table": "wicket_taken",
+      "src_col": "match_id",
+      "dst_table": "match",
+      "dst_col": "match_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "implied by the composite to ball_by_ball; also directly valid"
+    },
+    {
+      "src_table": "wicket_taken",
+      "src_col": "player_out",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "dismissed batsman"
+    },
+    {
+      "src_table": "match",
+      "src_col": "team_1",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "first team"
+    },
+    {
+      "src_table": "match",
+      "src_col": "team_2",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "second team"
+    },
+    {
+      "src_table": "match",
+      "src_col": "toss_winner",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "team that won the toss"
+    },
+    {
+      "src_table": "match",
+      "src_col": "match_winner",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "winning team; nullable for no-result"
+    },
+    {
+      "src_table": "match",
+      "src_col": "man_of_the_match",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "player of the match"
+    },
+    {
+      "src_table": "player_match",
+      "src_col": "match_id",
+      "dst_table": "match",
+      "dst_col": "match_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: match"
+    },
+    {
+      "src_table": "player_match",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: player"
+    },
+    {
+      "src_table": "player_match",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "team the player played for in that match"
+    }
+  ],
+  "notes": "IPL ball-by-ball schema. match.season_id has no season table; venue is free text. The delivery-detail tables (batsman_scored, extra_runs, wicket_taken) share ball_by_ball's PK and are given composite FKs to it; their direct match_id -> match edges are listed at medium so the reviewer can drop them if only the composite should count."
+}

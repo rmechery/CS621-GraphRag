@@ -1,0 +1,117 @@
+{
+  "db": "music",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "Album",
+      "src_col": "ArtistId",
+      "dst_table": "Artist",
+      "dst_col": "ArtistId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "album artist"
+    },
+    {
+      "src_table": "Customer",
+      "src_col": "SupportRepId",
+      "dst_table": "Employee",
+      "dst_col": "EmployeeId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "support rep is an employee"
+    },
+    {
+      "src_table": "Employee",
+      "src_col": "ReportsTo",
+      "dst_table": "Employee",
+      "dst_col": "EmployeeId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "self-reference to manager"
+    },
+    {
+      "src_table": "Invoice",
+      "src_col": "CustomerId",
+      "dst_table": "Customer",
+      "dst_col": "CustomerId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "billed customer"
+    },
+    {
+      "src_table": "InvoiceLine",
+      "src_col": "InvoiceId",
+      "dst_table": "Invoice",
+      "dst_col": "InvoiceId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "line of an invoice"
+    },
+    {
+      "src_table": "InvoiceLine",
+      "src_col": "TrackId",
+      "dst_table": "Track",
+      "dst_col": "TrackId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "purchased track"
+    },
+    {
+      "src_table": "PlaylistTrack",
+      "src_col": "PlaylistId",
+      "dst_table": "Playlist",
+      "dst_col": "PlaylistId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: playlist"
+    },
+    {
+      "src_table": "PlaylistTrack",
+      "src_col": "TrackId",
+      "dst_table": "Track",
+      "dst_col": "TrackId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: track"
+    },
+    {
+      "src_table": "Track",
+      "src_col": "AlbumId",
+      "dst_table": "Album",
+      "dst_col": "AlbumId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "track's album"
+    },
+    {
+      "src_table": "Track",
+      "src_col": "MediaTypeId",
+      "dst_table": "MediaType",
+      "dst_col": "MediaTypeId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "media type"
+    },
+    {
+      "src_table": "Track",
+      "src_col": "GenreId",
+      "dst_table": "Genre",
+      "dst_col": "GenreId",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "genre"
+    }
+  ],
+  "notes": "Chinook schema with singular table names; all 11 FKs of the original."
+}

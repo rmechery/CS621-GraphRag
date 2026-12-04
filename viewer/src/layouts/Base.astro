@@ -1,0 +1,41 @@
+---
+const { title } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <a class="home" href={`${base}/`}>Schema graphs</a>
+      <slot name="header" />
+    </header>
+    <main><slot /></main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #f7f7f5; --panel: #fff; --text: #1f2328; --muted: #6a737d; --border: #e3e3e0;
+    --shared: #8b949e; --old: #d97706; --llm: #2563eb; --node: #475569;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border); }
+  .home { font-weight: 600; color: var(--text); text-decoration: none; }
+  main { padding: 16px; }
+  a { color: var(--llm); }
+  .muted { color: var(--muted); }
+  table { border-collapse: collapse; background: var(--panel); }
+  th, td { border: 1px solid var(--border); padding: 4px 10px; text-align: left; }
+  th { background: #f3f4f6; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-block; width: 22px; border-top: 3px solid; vertical-align: middle; margin-right: 4px; }
+  .swatch.shared { border-color: var(--shared); }
+  .swatch.old { border-color: var(--old); border-top-style: dashed; }
+  .swatch.llm { border-color: var(--llm); }
+</style>

@@ -1,0 +1,97 @@
+{
+  "db": "electronic_sales",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "orders",
+      "src_col": "customer_id",
+      "dst_table": "customers",
+      "dst_col": "customer_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Olist: one customer_id per order"
+    },
+    {
+      "src_table": "order_items",
+      "src_col": "order_id",
+      "dst_table": "orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "order lines"
+    },
+    {
+      "src_table": "order_items",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "product_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "ordered product"
+    },
+    {
+      "src_table": "order_items",
+      "src_col": "seller_id",
+      "dst_table": "sellers",
+      "dst_col": "seller_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "seller of the line"
+    },
+    {
+      "src_table": "order_payments",
+      "src_col": "order_id",
+      "dst_table": "orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "payments per order"
+    },
+    {
+      "src_table": "order_reviews",
+      "src_col": "order_id",
+      "dst_table": "orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "reviews per order"
+    },
+    {
+      "src_table": "products",
+      "src_col": "product_category_name",
+      "dst_table": "product_category_name_translation",
+      "dst_col": "product_category_name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Portuguese category names match the translation key; a few may be missing"
+    },
+    {
+      "src_table": "customers",
+      "src_col": "customer_zip_code_prefix",
+      "dst_table": "geolocation",
+      "dst_col": "geolocation_zip_code_prefix",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "low",
+      "reason": "zip prefix shared with geolocation, which has many rows per prefix"
+    },
+    {
+      "src_table": "sellers",
+      "src_col": "seller_zip_code_prefix",
+      "dst_table": "geolocation",
+      "dst_col": "geolocation_zip_code_prefix",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "low",
+      "reason": "zip prefix shared with geolocation; many-to-many"
+    }
+  ],
+  "notes": "Olist again, with pandas 'index' columns on every table (row numbers, not FKs). Same edges as E_commerce / Brazilian_E_Commerce."
+}

@@ -1,0 +1,117 @@
+{
+  "db": "city_legislation",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "aliens_details",
+      "src_col": "detail_id",
+      "dst_table": "aliens",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "vertical split of the alien records: 50000 rows each, ids 1..50000, and alien_data shows the same people with these attributes"
+    },
+    {
+      "src_table": "aliens_location",
+      "src_col": "loc_id",
+      "dst_table": "aliens",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "vertical split of the alien records: 50000 rows, ids align"
+    },
+    {
+      "src_table": "alien_data",
+      "src_col": "id",
+      "dst_table": "aliens",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "alien_data is a denormalised (lower-cased) join of aliens + details + location with the same ids; one-to-one"
+    },
+    {
+      "src_table": "cities",
+      "src_col": "country_code_2",
+      "dst_table": "cities_countries",
+      "dst_col": "country_code_2",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "ISO-2 codes ('jp','id') unique in cities_countries"
+    },
+    {
+      "src_table": "cities_currencies",
+      "src_col": "country_code_2",
+      "dst_table": "cities_countries",
+      "dst_col": "country_code_2",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "ISO-2 country codes"
+    },
+    {
+      "src_table": "cities_languages",
+      "src_col": "country_code_2",
+      "dst_table": "cities_countries",
+      "dst_col": "country_code_2",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "ISO-2 country codes"
+    },
+    {
+      "src_table": "job_postings_fact",
+      "src_col": "company_id",
+      "dst_table": "job_company",
+      "dst_col": "company_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "posting's company"
+    },
+    {
+      "src_table": "skills_job_dim",
+      "src_col": "job_id",
+      "dst_table": "job_postings_fact",
+      "dst_col": "job_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: job posting"
+    },
+    {
+      "src_table": "skills_job_dim",
+      "src_col": "skill_id",
+      "dst_table": "skills_dim",
+      "dst_col": "skill_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: skill"
+    },
+    {
+      "src_table": "legislators_terms",
+      "src_col": "id_bioguide",
+      "dst_table": "legislators",
+      "dst_col": "id_bioguide",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bioguide ids ('B000944') unique in legislators"
+    },
+    {
+      "src_table": "legislators_terms",
+      "src_col": "term_start",
+      "dst_table": "legislation_date_dim",
+      "dst_col": "date",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "legislation_date_dim is a calendar dimension keyed by ISO date (1917-...); term dates could join to it, but this is a date-dimension lookup rather than a declared key"
+    }
+  ],
+  "notes": "Several unrelated datasets in one file: aliens (4 tables), world cities (cities_*), data-job postings (job_*, skills_*), and US legislators. The alien tables are vertical splits that align on row id; the direction (to aliens) is a judgement call. cities_currencies.country_code_2 and cities_languages.country_code_2 are not linked to each other (both reference cities_countries). legislators' other id_* columns are external ids with no owners. legislators_terms.term_id is its own key. legislators_terms.term_end could also join legislation_date_dim; only term_start was listed (low)."
+}

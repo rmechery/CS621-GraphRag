@@ -1,0 +1,1062 @@
+{
+  "db": "f1",
+  "construction": "llm",
+  "stats": {
+    "nodes": 29,
+    "edges": 52,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "circuits",
+      "kind": "table",
+      "columns": [
+        "circuit_id",
+        "circuit_ref",
+        "name",
+        "location",
+        "country",
+        "lat",
+        "lng",
+        "alt",
+        "url"
+      ],
+      "primary_key": [
+        "circuit_id"
+      ]
+    },
+    {
+      "id": "circuits_ext",
+      "kind": "table",
+      "columns": [
+        "circuit_id",
+        "circuit_ref",
+        "name",
+        "location",
+        "country",
+        "lat",
+        "lng",
+        "alt",
+        "url",
+        "last_race_year",
+        "number_of_races"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "constructor_results",
+      "kind": "table",
+      "columns": [
+        "constructor_results_id",
+        "race_id",
+        "constructor_id",
+        "points",
+        "status"
+      ],
+      "primary_key": [
+        "constructor_results_id"
+      ]
+    },
+    {
+      "id": "constructor_standings",
+      "kind": "table",
+      "columns": [
+        "constructor_standings_id",
+        "race_id",
+        "constructor_id",
+        "points",
+        "position",
+        "position_text",
+        "wins"
+      ],
+      "primary_key": [
+        "constructor_standings_id"
+      ]
+    },
+    {
+      "id": "constructors",
+      "kind": "table",
+      "columns": [
+        "constructor_id",
+        "constructor_ref",
+        "name",
+        "nationality",
+        "url"
+      ],
+      "primary_key": [
+        "constructor_id"
+      ]
+    },
+    {
+      "id": "constructors_ext",
+      "kind": "table",
+      "columns": [
+        "constructor_id",
+        "constructor_ref",
+        "name",
+        "nationality",
+        "url",
+        "short_name"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "driver_standings",
+      "kind": "table",
+      "columns": [
+        "driver_standings_id",
+        "race_id",
+        "driver_id",
+        "points",
+        "position",
+        "position_text",
+        "wins"
+      ],
+      "primary_key": [
+        "driver_standings_id"
+      ]
+    },
+    {
+      "id": "driver_standings_ext",
+      "kind": "table",
+      "columns": [
+        "driver_standings_id",
+        "race_id",
+        "driver_id",
+        "points",
+        "position",
+        "position_text",
+        "wins"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "drivers",
+      "kind": "table",
+      "columns": [
+        "driver_id",
+        "driver_ref",
+        "number",
+        "code",
+        "forename",
+        "surname",
+        "dob",
+        "nationality",
+        "url"
+      ],
+      "primary_key": [
+        "driver_id"
+      ]
+    },
+    {
+      "id": "drivers_ext",
+      "kind": "table",
+      "columns": [
+        "driver_id",
+        "driver_ref",
+        "number",
+        "code",
+        "forename",
+        "surname",
+        "full_name",
+        "dob",
+        "nationality",
+        "url"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "drives",
+      "kind": "table",
+      "columns": [
+        "year",
+        "driver_id",
+        "drive_id",
+        "constructor_id",
+        "first_round",
+        "last_round",
+        "is_first_drive_of_season",
+        "is_final_drive_of_season"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "lap_positions",
+      "kind": "table",
+      "columns": [
+        "race_id",
+        "driver_id",
+        "lap",
+        "position",
+        "lap_type"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "lap_time_stats",
+      "kind": "table",
+      "columns": [
+        "race_id",
+        "driver_id",
+        "avg_milliseconds",
+        "avg_seconds",
+        "stdev_milliseconds",
+        "stdev_seconds"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "lap_times",
+      "kind": "table",
+      "columns": [
+        "race_id",
+        "driver_id",
+        "lap",
+        "position",
+        "time",
+        "milliseconds"
+      ],
+      "primary_key": [
+        "race_id",
+        "driver_id",
+        "lap"
+      ]
+    },
+    {
+      "id": "lap_times_ext",
+      "kind": "table",
+      "columns": [
+        "race_id",
+        "driver_id",
+        "lap",
+        "position",
+        "time",
+        "milliseconds",
+        "seconds",
+        "running_milliseconds"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "liveries",
+      "kind": "table",
+      "columns": [
+        "constructor_ref",
+        "start_year",
+        "end_year",
+        "primary_hex_code"
+      ],
+      "primary_key": [
+        "constructor_ref",
+        "start_year",
+        "end_year"
+      ]
+    },
+    {
+      "id": "pit_stops",
+      "kind": "table",
+      "columns": [
+        "race_id",
+        "driver_id",
+        "stop",
+        "lap",
+        "time",
+        "duration",
+        "milliseconds"
+      ],
+      "primary_key": [
+        "race_id",
+        "driver_id",
+        "stop"
+      ]
+    },
+    {
+      "id": "qualifying",
+      "kind": "table",
+      "columns": [
+        "qualify_id",
+        "race_id",
+        "driver_id",
+        "constructor_id",
+        "number",
+        "position",
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "primary_key": [
+        "qualify_id"
+      ]
+    },
+    {
+      "id": "races",
+      "kind": "table",
+      "columns": [
+        "race_id",
+        "year",
+        "round",
+        "circuit_id",
+        "name",
+        "date",
+        "time",
+        "url",
+        "fp1_date",
+        "fp1_time",
+        "fp2_date",
+        "fp2_time",
+        "fp3_date",
+        "fp3_time",
+        "quali_date",
+        "quali_time",
+        "sprint_date",
+        "sprint_time"
+      ],
+      "primary_key": [
+        "race_id"
+      ]
+    },
+    {
+      "id": "races_ext",
+      "kind": "table",
+      "columns": [
+        "race_id",
+        "year",
+        "round",
+        "circuit_id",
+        "name",
+        "date",
+        "time",
+        "url",
+        "fp1_date",
+        "fp1_time",
+        "fp2_date",
+        "fp2_time",
+        "fp3_date",
+        "fp3_time",
+        "quali_date",
+        "quali_time",
+        "sprint_date",
+        "sprint_time",
+        "is_pit_data_available",
+        "short_name",
+        "has_sprint",
+        "max_points"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "results",
+      "kind": "table",
+      "columns": [
+        "result_id",
+        "race_id",
+        "driver_id",
+        "constructor_id",
+        "number",
+        "grid",
+        "position",
+        "position_text",
+        "position_order",
+        "points",
+        "laps",
+        "time",
+        "milliseconds",
+        "fastest_lap",
+        "rank",
+        "fastest_lap_time",
+        "fastest_lap_speed",
+        "status_id"
+      ],
+      "primary_key": [
+        "result_id"
+      ]
+    },
+    {
+      "id": "retirements",
+      "kind": "table",
+      "columns": [
+        "race_id",
+        "driver_id",
+        "lap",
+        "position_order",
+        "status_id",
+        "retirement_type"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "seasons",
+      "kind": "table",
+      "columns": [
+        "year",
+        "url"
+      ],
+      "primary_key": [
+        "year"
+      ]
+    },
+    {
+      "id": "short_constructor_names",
+      "kind": "table",
+      "columns": [
+        "constructor_ref",
+        "short_name"
+      ],
+      "primary_key": [
+        "constructor_ref"
+      ]
+    },
+    {
+      "id": "short_grand_prix_names",
+      "kind": "table",
+      "columns": [
+        "full_name",
+        "short_name"
+      ],
+      "primary_key": [
+        "full_name"
+      ]
+    },
+    {
+      "id": "sprint_results",
+      "kind": "table",
+      "columns": [
+        "result_id",
+        "race_id",
+        "driver_id",
+        "constructor_id",
+        "number",
+        "grid",
+        "position",
+        "position_text",
+        "position_order",
+        "points",
+        "laps",
+        "time",
+        "milliseconds",
+        "fastest_lap",
+        "fastest_lap_time",
+        "fastest_lap_speed",
+        "status_id"
+      ],
+      "primary_key": [
+        "result_id"
+      ]
+    },
+    {
+      "id": "status",
+      "kind": "table",
+      "columns": [
+        "status_id",
+        "status"
+      ],
+      "primary_key": [
+        "status_id"
+      ]
+    },
+    {
+      "id": "tdr_overrides",
+      "kind": "table",
+      "columns": [
+        "year",
+        "constructor_ref",
+        "driver_ref",
+        "team_driver_rank"
+      ],
+      "primary_key": [
+        "year",
+        "constructor_ref",
+        "driver_ref"
+      ]
+    },
+    {
+      "id": "team_driver_ranks",
+      "kind": "table",
+      "columns": [
+        "year",
+        "constructor_id",
+        "constructor_ref",
+        "driver_id",
+        "driver_ref",
+        "team_driver_rank"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "circuits",
+      "target": "circuits_ext",
+      "on": [
+        "circuits_ext.circuit_id = circuits.circuit_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "circuits",
+      "target": "races",
+      "on": [
+        "races.circuit_id = circuits.circuit_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "circuits",
+      "target": "races_ext",
+      "on": [
+        "races_ext.circuit_id = circuits.circuit_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "constructor_results",
+      "target": "constructors",
+      "on": [
+        "constructor_results.constructor_id = constructors.constructor_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "constructor_results",
+      "target": "races",
+      "on": [
+        "constructor_results.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "constructor_standings",
+      "target": "constructors",
+      "on": [
+        "constructor_standings.constructor_id = constructors.constructor_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "constructor_standings",
+      "target": "races",
+      "on": [
+        "constructor_standings.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "constructors",
+      "target": "constructors_ext",
+      "on": [
+        "constructors_ext.constructor_id = constructors.constructor_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "constructors",
+      "target": "drives",
+      "on": [
+        "drives.constructor_id = constructors.constructor_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "constructors",
+      "target": "liveries",
+      "on": [
+        "liveries.constructor_ref = constructors.constructor_ref"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "constructors",
+      "target": "qualifying",
+      "on": [
+        "qualifying.constructor_id = constructors.constructor_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "constructors",
+      "target": "results",
+      "on": [
+        "results.constructor_id = constructors.constructor_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "constructors",
+      "target": "short_constructor_names",
+      "on": [
+        "short_constructor_names.constructor_ref = constructors.constructor_ref"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "constructors",
+      "target": "sprint_results",
+      "on": [
+        "sprint_results.constructor_id = constructors.constructor_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "constructors",
+      "target": "tdr_overrides",
+      "on": [
+        "tdr_overrides.constructor_ref = constructors.constructor_ref"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "constructors",
+      "target": "team_driver_ranks",
+      "on": [
+        "team_driver_ranks.constructor_id = constructors.constructor_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "driver_standings",
+      "target": "drivers",
+      "on": [
+        "driver_standings.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "driver_standings",
+      "target": "races",
+      "on": [
+        "driver_standings.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "driver_standings_ext",
+      "target": "drivers",
+      "on": [
+        "driver_standings_ext.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "driver_standings_ext",
+      "target": "races",
+      "on": [
+        "driver_standings_ext.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "drivers",
+      "target": "drivers_ext",
+      "on": [
+        "drivers_ext.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "drivers",
+      "target": "drives",
+      "on": [
+        "drives.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "drivers",
+      "target": "lap_positions",
+      "on": [
+        "lap_positions.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "drivers",
+      "target": "lap_time_stats",
+      "on": [
+        "lap_time_stats.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "drivers",
+      "target": "lap_times",
+      "on": [
+        "lap_times.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "drivers",
+      "target": "lap_times_ext",
+      "on": [
+        "lap_times_ext.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "drivers",
+      "target": "pit_stops",
+      "on": [
+        "pit_stops.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "drivers",
+      "target": "qualifying",
+      "on": [
+        "qualifying.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "drivers",
+      "target": "results",
+      "on": [
+        "results.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "drivers",
+      "target": "retirements",
+      "on": [
+        "retirements.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "drivers",
+      "target": "sprint_results",
+      "on": [
+        "sprint_results.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "drivers",
+      "target": "tdr_overrides",
+      "on": [
+        "tdr_overrides.driver_ref = drivers.driver_ref"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "drivers",
+      "target": "team_driver_ranks",
+      "on": [
+        "team_driver_ranks.driver_id = drivers.driver_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "drives",
+      "target": "seasons",
+      "on": [
+        "drives.year = seasons.year"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "lap_positions",
+      "target": "races",
+      "on": [
+        "lap_positions.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "lap_time_stats",
+      "target": "races",
+      "on": [
+        "lap_time_stats.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "lap_times",
+      "target": "races",
+      "on": [
+        "lap_times.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "lap_times_ext",
+      "target": "races",
+      "on": [
+        "lap_times_ext.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "pit_stops",
+      "target": "races",
+      "on": [
+        "pit_stops.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "qualifying",
+      "target": "races",
+      "on": [
+        "qualifying.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "races",
+      "target": "races_ext",
+      "on": [
+        "races_ext.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "races",
+      "target": "results",
+      "on": [
+        "results.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "races",
+      "target": "retirements",
+      "on": [
+        "retirements.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "races",
+      "target": "seasons",
+      "on": [
+        "races.year = seasons.year"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "races",
+      "target": "short_grand_prix_names",
+      "on": [
+        "races.name = short_grand_prix_names.full_name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "races",
+      "target": "sprint_results",
+      "on": [
+        "sprint_results.race_id = races.race_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "races_ext",
+      "target": "seasons",
+      "on": [
+        "races_ext.year = seasons.year"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "results",
+      "target": "status",
+      "on": [
+        "results.status_id = status.status_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "retirements",
+      "target": "status",
+      "on": [
+        "retirements.status_id = status.status_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "seasons",
+      "target": "tdr_overrides",
+      "on": [
+        "tdr_overrides.year = seasons.year"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "seasons",
+      "target": "team_driver_ranks",
+      "on": [
+        "team_driver_ranks.year = seasons.year"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "sprint_results",
+      "target": "status",
+      "on": [
+        "sprint_results.status_id = status.status_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "Ergast F1 database plus Spider-added derived tables (*_ext, drives, lap_positions, lap_time_stats, retirements, team_driver_ranks, liveries, short_* names, tdr_overrides). Derived-table edges are medium; the *_ext -> base one-to-one edges are low (they are copies, not references); drop them if copies should not count. team_driver_ranks.constructor_ref/driver_ref duplicate the id columns and were not listed separately. Note drivers.dob/nationality/url samples are shifted by one column (data quality). drives.drive_id is a sequence within a driver-season, not a key. lap_times/pit_stops could also join results on (race_id, driver_id) but results is not guaranteed unique on that pair; not listed."
+}

@@ -1,0 +1,77 @@
+{
+  "db": "log",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "action_log",
+      "src_col": "user_id",
+      "dst_table": "mst_users",
+      "dst_col": "user_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "user ids ('U001') match mst_users; the book's recipes join action_log to mst_users on user_id"
+    },
+    {
+      "src_table": "purchase_log",
+      "src_col": "user_id",
+      "dst_table": "mst_users",
+      "dst_col": "user_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "user ids ('U001'); small example table, may be independent"
+    },
+    {
+      "src_table": "dup_action_log",
+      "src_col": "user_id",
+      "dst_table": "mst_users",
+      "dst_col": "user_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "user ids ('U001'); example table for de-duplication"
+    },
+    {
+      "src_table": "invalid_action_log",
+      "src_col": "user_id",
+      "dst_table": "mst_users",
+      "dst_col": "user_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "user ids; example table for validation"
+    },
+    {
+      "src_table": "action_log_with_ip",
+      "src_col": "user_id",
+      "dst_table": "mst_users",
+      "dst_col": "user_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "user ids; example table for IP lookups"
+    },
+    {
+      "src_table": "mst_users_with_card_number",
+      "src_col": "user_id",
+      "dst_table": "mst_users",
+      "dst_col": "user_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "user ids; small masking example"
+    },
+    {
+      "src_table": "access_log",
+      "src_col": "user_id",
+      "dst_table": "mst_users",
+      "dst_col": "user_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "user ids, but samples include noise ('0CVKaz')"
+    }
+  ],
+  "notes": "Example tables from a SQL-for-log-analysis book; most tables are independent toy datasets that reuse ids like 'U001' and session hashes. Only action_log -> mst_users is a clearly intended join; the rest are low. app1_mst_users and app2_mst_users are two different apps' user masters (different people with the same ids), not linked to mst_users. Session columns overlap across action_log, activity_log, dup_action_log etc. but there is no sessions table and the overlap looks incidental; not listed. products columns are comma lists ('D001,D002') and do not match mst_products_* ids (A001..); action_log.category does not match mst_categories.name. mst_products_20161201/20170101 are snapshots of the same master. form_log, form_error_log, read_log, activity_log, product_sales, mst_categories have no edges."
+}

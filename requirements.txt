@@ -2,3 +2,6 @@ networkx
 numpy
 gdown
 pytest
+pandas
+matplotlib
+jupyter

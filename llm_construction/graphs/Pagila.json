@@ -1,0 +1,615 @@
+{
+  "db": "Pagila",
+  "construction": "llm",
+  "stats": {
+    "nodes": 21,
+    "edges": 27,
+    "isolated": 1
+  },
+  "nodes": [
+    {
+      "id": "actor",
+      "kind": "table",
+      "columns": [
+        "actor_id",
+        "first_name",
+        "last_name",
+        "last_update"
+      ],
+      "primary_key": [
+        "actor_id"
+      ]
+    },
+    {
+      "id": "address",
+      "kind": "table",
+      "columns": [
+        "address_id",
+        "address",
+        "address2",
+        "district",
+        "city_id",
+        "postal_code",
+        "phone",
+        "last_update"
+      ],
+      "primary_key": [
+        "address_id"
+      ]
+    },
+    {
+      "id": "category",
+      "kind": "table",
+      "columns": [
+        "category_id",
+        "name",
+        "last_update"
+      ],
+      "primary_key": [
+        "category_id"
+      ]
+    },
+    {
+      "id": "city",
+      "kind": "table",
+      "columns": [
+        "city_id",
+        "city",
+        "country_id",
+        "last_update"
+      ],
+      "primary_key": [
+        "city_id"
+      ]
+    },
+    {
+      "id": "country",
+      "kind": "table",
+      "columns": [
+        "country_id",
+        "country",
+        "last_update"
+      ],
+      "primary_key": [
+        "country_id"
+      ]
+    },
+    {
+      "id": "customer",
+      "kind": "table",
+      "columns": [
+        "customer_id",
+        "store_id",
+        "first_name",
+        "last_name",
+        "email",
+        "address_id",
+        "active",
+        "create_date",
+        "last_update"
+      ],
+      "primary_key": [
+        "customer_id"
+      ]
+    },
+    {
+      "id": "customer_list",
+      "kind": "view",
+      "columns": [
+        "ID",
+        "name",
+        "address",
+        "zip_code",
+        "phone",
+        "city",
+        "country",
+        "notes",
+        "SID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "film",
+      "kind": "table",
+      "columns": [
+        "film_id",
+        "title",
+        "description",
+        "release_year",
+        "language_id",
+        "original_language_id",
+        "rental_duration",
+        "rental_rate",
+        "length",
+        "replacement_cost",
+        "rating",
+        "special_features",
+        "last_update"
+      ],
+      "primary_key": [
+        "film_id"
+      ]
+    },
+    {
+      "id": "film_actor",
+      "kind": "table",
+      "columns": [
+        "actor_id",
+        "film_id",
+        "last_update"
+      ],
+      "primary_key": [
+        "actor_id",
+        "film_id"
+      ]
+    },
+    {
+      "id": "film_category",
+      "kind": "table",
+      "columns": [
+        "film_id",
+        "category_id",
+        "last_update"
+      ],
+      "primary_key": [
+        "film_id",
+        "category_id"
+      ]
+    },
+    {
+      "id": "film_list",
+      "kind": "view",
+      "columns": [
+        "FID",
+        "title",
+        "description",
+        "category",
+        "price",
+        "length",
+        "rating",
+        "actors"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "film_text",
+      "kind": "table",
+      "columns": [
+        "film_id",
+        "title",
+        "description"
+      ],
+      "primary_key": [
+        "film_id"
+      ]
+    },
+    {
+      "id": "inventory",
+      "kind": "table",
+      "columns": [
+        "inventory_id",
+        "film_id",
+        "store_id",
+        "last_update"
+      ],
+      "primary_key": [
+        "inventory_id"
+      ]
+    },
+    {
+      "id": "language",
+      "kind": "table",
+      "columns": [
+        "language_id",
+        "name",
+        "last_update"
+      ],
+      "primary_key": [
+        "language_id"
+      ]
+    },
+    {
+      "id": "payment",
+      "kind": "table",
+      "columns": [
+        "payment_id",
+        "customer_id",
+        "staff_id",
+        "rental_id",
+        "amount",
+        "payment_date",
+        "last_update"
+      ],
+      "primary_key": [
+        "payment_id"
+      ]
+    },
+    {
+      "id": "rental",
+      "kind": "table",
+      "columns": [
+        "rental_id",
+        "rental_date",
+        "inventory_id",
+        "customer_id",
+        "return_date",
+        "staff_id",
+        "last_update"
+      ],
+      "primary_key": [
+        "rental_id"
+      ]
+    },
+    {
+      "id": "sales_by_film_category",
+      "kind": "view",
+      "columns": [
+        "category",
+        "total_sales"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "sales_by_store",
+      "kind": "view",
+      "columns": [
+        "store_id",
+        "store",
+        "manager",
+        "total_sales"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "staff",
+      "kind": "table",
+      "columns": [
+        "staff_id",
+        "first_name",
+        "last_name",
+        "address_id",
+        "picture",
+        "email",
+        "store_id",
+        "active",
+        "username",
+        "password",
+        "last_update"
+      ],
+      "primary_key": [
+        "staff_id"
+      ]
+    },
+    {
+      "id": "staff_list",
+      "kind": "view",
+      "columns": [
+        "ID",
+        "name",
+        "address",
+        "zip_code",
+        "phone",
+        "city",
+        "country",
+        "SID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "store",
+      "kind": "table",
+      "columns": [
+        "store_id",
+        "manager_staff_id",
+        "address_id",
+        "last_update"
+      ],
+      "primary_key": [
+        "store_id"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "actor",
+      "target": "film_actor",
+      "on": [
+        "film_actor.actor_id = actor.actor_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "address",
+      "target": "city",
+      "on": [
+        "address.city_id = city.city_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "address",
+      "target": "customer",
+      "on": [
+        "customer.address_id = address.address_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "address",
+      "target": "staff",
+      "on": [
+        "staff.address_id = address.address_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "address",
+      "target": "store",
+      "on": [
+        "store.address_id = address.address_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "category",
+      "target": "film_category",
+      "on": [
+        "film_category.category_id = category.category_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "city",
+      "target": "country",
+      "on": [
+        "city.country_id = country.country_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customer",
+      "target": "customer_list",
+      "on": [
+        "customer_list.ID = customer.customer_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "customer",
+      "target": "payment",
+      "on": [
+        "payment.customer_id = customer.customer_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customer",
+      "target": "rental",
+      "on": [
+        "rental.customer_id = customer.customer_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customer",
+      "target": "store",
+      "on": [
+        "customer.store_id = store.store_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customer_list",
+      "target": "store",
+      "on": [
+        "customer_list.SID = store.store_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "film",
+      "target": "film_actor",
+      "on": [
+        "film_actor.film_id = film.film_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "film",
+      "target": "film_category",
+      "on": [
+        "film_category.film_id = film.film_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "film",
+      "target": "film_list",
+      "on": [
+        "film_list.FID = film.film_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "film",
+      "target": "film_text",
+      "on": [
+        "film_text.film_id = film.film_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "film",
+      "target": "inventory",
+      "on": [
+        "inventory.film_id = film.film_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "film",
+      "target": "language",
+      "on": [
+        "film.language_id = language.language_id",
+        "film.original_language_id = language.language_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "inventory",
+      "target": "rental",
+      "on": [
+        "rental.inventory_id = inventory.inventory_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "inventory",
+      "target": "store",
+      "on": [
+        "inventory.store_id = store.store_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "payment",
+      "target": "rental",
+      "on": [
+        "payment.rental_id = rental.rental_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "payment",
+      "target": "staff",
+      "on": [
+        "payment.staff_id = staff.staff_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "rental",
+      "target": "staff",
+      "on": [
+        "rental.staff_id = staff.staff_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "sales_by_store",
+      "target": "store",
+      "on": [
+        "sales_by_store.store_id = store.store_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "staff",
+      "target": "staff_list",
+      "on": [
+        "staff_list.ID = staff.staff_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "staff",
+      "target": "store",
+      "on": [
+        "staff.store_id = store.store_id",
+        "store.manager_staff_id = staff.staff_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "staff_list",
+      "target": "store",
+      "on": [
+        "staff_list.SID = store.store_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "Pagila/Sakila. film_text is an empty full-text mirror of film (low). View columns that pass a key through are listed: SID columns are real FKs; ID/FID/store_id columns pass the owner's own PK through, listed at medium. sales_by_film_category has no key columns (category name only)."
+}

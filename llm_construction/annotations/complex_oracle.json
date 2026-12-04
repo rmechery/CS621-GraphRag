@@ -1,0 +1,197 @@
+{
+  "db": "complex_oracle",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "costs",
+      "src_col": "prod_id",
+      "dst_table": "products",
+      "dst_col": "prod_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Oracle SH star schema: costs.prod_id references products"
+    },
+    {
+      "src_table": "costs",
+      "src_col": "time_id",
+      "dst_table": "times",
+      "dst_col": "time_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Oracle SH star schema: costs.time_id references times"
+    },
+    {
+      "src_table": "costs",
+      "src_col": "promo_id",
+      "dst_table": "promotions",
+      "dst_col": "promo_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Oracle SH star schema: costs.promo_id references promotions"
+    },
+    {
+      "src_table": "costs",
+      "src_col": "channel_id",
+      "dst_table": "channels",
+      "dst_col": "channel_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Oracle SH star schema: costs.channel_id references channels"
+    },
+    {
+      "src_table": "sales",
+      "src_col": "prod_id",
+      "dst_table": "products",
+      "dst_col": "prod_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Oracle SH star schema: sales.prod_id references products"
+    },
+    {
+      "src_table": "sales",
+      "src_col": "time_id",
+      "dst_table": "times",
+      "dst_col": "time_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Oracle SH star schema: sales.time_id references times"
+    },
+    {
+      "src_table": "sales",
+      "src_col": "promo_id",
+      "dst_table": "promotions",
+      "dst_col": "promo_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Oracle SH star schema: sales.promo_id references promotions"
+    },
+    {
+      "src_table": "sales",
+      "src_col": "channel_id",
+      "dst_table": "channels",
+      "dst_col": "channel_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Oracle SH star schema: sales.channel_id references channels"
+    },
+    {
+      "src_table": "sales",
+      "src_col": "cust_id",
+      "dst_table": "customers",
+      "dst_col": "cust_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Oracle SH: sales.cust_id references customers"
+    },
+    {
+      "src_table": "customers",
+      "src_col": "country_id",
+      "dst_table": "countries",
+      "dst_col": "country_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "country ids 527xx match countries.country_id"
+    },
+    {
+      "src_table": "supplementary_demographics",
+      "src_col": "cust_id",
+      "dst_table": "customers",
+      "dst_col": "cust_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "one-to-one extension of customers in Oracle SH; sample ids 100001+ are within SH's sparse cust_id range but were not verified here"
+    },
+    {
+      "src_table": "currency",
+      "src_col": "country",
+      "dst_table": "countries",
+      "dst_col": "country_name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "currency rates keyed by country name ('Singapore','Italy'); country_name is unique in countries but this is a join on a name, not an id"
+    },
+    {
+      "src_table": "fweek_pscat_sales_mv",
+      "src_col": "channel_id",
+      "dst_table": "channels",
+      "dst_col": "channel_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes s.channel_id through unchanged"
+    },
+    {
+      "src_table": "fweek_pscat_sales_mv",
+      "src_col": "promo_id",
+      "dst_table": "promotions",
+      "dst_col": "promo_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes s.promo_id through unchanged"
+    },
+    {
+      "src_table": "profits",
+      "src_col": "channel_id",
+      "dst_table": "channels",
+      "dst_col": "channel_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes s.channel_id through"
+    },
+    {
+      "src_table": "profits",
+      "src_col": "cust_id",
+      "dst_table": "customers",
+      "dst_col": "cust_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes s.cust_id through"
+    },
+    {
+      "src_table": "profits",
+      "src_col": "prod_id",
+      "dst_table": "products",
+      "dst_col": "prod_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes s.prod_id through"
+    },
+    {
+      "src_table": "profits",
+      "src_col": "promo_id",
+      "dst_table": "promotions",
+      "dst_col": "promo_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes s.promo_id through"
+    },
+    {
+      "src_table": "profits",
+      "src_col": "time_id",
+      "dst_table": "times",
+      "dst_col": "time_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "view passes s.time_id through"
+    }
+  ],
+  "notes": "Oracle Sales History (SH) sample schema. sales/costs both reference the dimensions; no sales<->costs edge is listed even though the profits view joins them on (prod_id, time_id, channel_id, promo_id), since neither is unique on those columns. Hierarchy ids inside dimensions (channel_class_id, country_subregion_id, prod_subcategory_id, promo_category_id, cust_city_id, calendar_month_id, ...) have no separate tables. products.supplier_id has no supplier table. cal_month_sales_mv groups by calendar_month_desc (not a key of times). fweek_pscat_sales_mv.week_ending_day is not unique in times; not listed."
+}

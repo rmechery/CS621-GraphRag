@@ -1,0 +1,9 @@
+error,cause,count,share,dbs,examples
+wrong edge,"Right tables, wrong join columns",1,0.0015,1,oracle_sql: picking_line.location_id = picking_log.location_id
+wrong edge,Both reference a third table,456,0.7005,13,Baseball: batting.team_id = fielding.team_id; IPL: ball_by_ball.match_id = player_match.match_id; Pagila: film_actor.film_id = film_category.film_id
+wrong edge,Shared column that no table owns,155,0.2381,5,Baseball: all_star.league_id = appearances.league_id; log: app1_mst_users.user_id = app2_mst_users.user_id; modern_data: pizza_clean_customer_orders.customer_id = pizza_customer_orders.customer_id
+wrong edge,Other,39,0.0599,6,BowlingLeague: Bowler_Scores.MatchID = Tourney_Matches.MatchID; log: action_log.user_id = app1_mst_users.user_id; modern_data: pizza_clean_customer_orders.order_id = pizza_customer_orders.order_id
+missed edge,Column names differ,106,0.4977,24,AdventureWorks: currencyrate.fromcurrencycode = countryregioncurrency.currencycode; Airlines: flights.arrival_airport = airports_data.airport_code; BowlingLeague: Bowlers.BowlerZip = WAZips.ZIP
+missed edge,Key column not recognised,89,0.4178,17,AdventureWorks: SalesPersonQuotaHistory.BusinessEntityID = salesperson.businessentityid; Airlines: flights.aircraft_code = aircrafts_data.aircraft_code; Baseball: all_star.year = team.year
+missed edge,Target has a composite key,10,0.0469,3,BowlingLeague: Bowler_Scores.GameNumber = Match_Games.GameNumber; IPL: batsman_scored.innings_no = ball_by_ball.innings_no; oracle_sql: web_counter_hist.page_no = web_pages.page_no
+missed edge,Same key on both sides (1:1),8,0.0376,7,city_legislation: alien_data.id = aliens.id; oracle_sql: inventory_with_dims.id = inventory.id; school_scheduling: Faculty.StaffID = Staff.StaffID

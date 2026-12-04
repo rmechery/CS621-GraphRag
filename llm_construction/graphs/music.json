@@ -1,0 +1,291 @@
+{
+  "db": "music",
+  "construction": "llm",
+  "stats": {
+    "nodes": 11,
+    "edges": 10,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "Album",
+      "kind": "table",
+      "columns": [
+        "AlbumId",
+        "Title",
+        "ArtistId"
+      ],
+      "primary_key": [
+        "AlbumId"
+      ]
+    },
+    {
+      "id": "Artist",
+      "kind": "table",
+      "columns": [
+        "ArtistId",
+        "Name"
+      ],
+      "primary_key": [
+        "ArtistId"
+      ]
+    },
+    {
+      "id": "Customer",
+      "kind": "table",
+      "columns": [
+        "CustomerId",
+        "FirstName",
+        "LastName",
+        "Company",
+        "Address",
+        "City",
+        "State",
+        "Country",
+        "PostalCode",
+        "Phone",
+        "Fax",
+        "Email",
+        "SupportRepId"
+      ],
+      "primary_key": [
+        "CustomerId"
+      ]
+    },
+    {
+      "id": "Employee",
+      "kind": "table",
+      "columns": [
+        "EmployeeId",
+        "LastName",
+        "FirstName",
+        "Title",
+        "ReportsTo",
+        "BirthDate",
+        "HireDate",
+        "Address",
+        "City",
+        "State",
+        "Country",
+        "PostalCode",
+        "Phone",
+        "Fax",
+        "Email"
+      ],
+      "primary_key": [
+        "EmployeeId"
+      ]
+    },
+    {
+      "id": "Genre",
+      "kind": "table",
+      "columns": [
+        "GenreId",
+        "Name"
+      ],
+      "primary_key": [
+        "GenreId"
+      ]
+    },
+    {
+      "id": "Invoice",
+      "kind": "table",
+      "columns": [
+        "InvoiceId",
+        "CustomerId",
+        "InvoiceDate",
+        "BillingAddress",
+        "BillingCity",
+        "BillingState",
+        "BillingCountry",
+        "BillingPostalCode",
+        "Total"
+      ],
+      "primary_key": [
+        "InvoiceId"
+      ]
+    },
+    {
+      "id": "InvoiceLine",
+      "kind": "table",
+      "columns": [
+        "InvoiceLineId",
+        "InvoiceId",
+        "TrackId",
+        "UnitPrice",
+        "Quantity"
+      ],
+      "primary_key": [
+        "InvoiceLineId"
+      ]
+    },
+    {
+      "id": "MediaType",
+      "kind": "table",
+      "columns": [
+        "MediaTypeId",
+        "Name"
+      ],
+      "primary_key": [
+        "MediaTypeId"
+      ]
+    },
+    {
+      "id": "Playlist",
+      "kind": "table",
+      "columns": [
+        "PlaylistId",
+        "Name"
+      ],
+      "primary_key": [
+        "PlaylistId"
+      ]
+    },
+    {
+      "id": "PlaylistTrack",
+      "kind": "table",
+      "columns": [
+        "PlaylistId",
+        "TrackId"
+      ],
+      "primary_key": [
+        "PlaylistId",
+        "TrackId"
+      ]
+    },
+    {
+      "id": "Track",
+      "kind": "table",
+      "columns": [
+        "TrackId",
+        "Name",
+        "AlbumId",
+        "MediaTypeId",
+        "GenreId",
+        "Composer",
+        "Milliseconds",
+        "Bytes",
+        "UnitPrice"
+      ],
+      "primary_key": [
+        "TrackId"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "Album",
+      "target": "Artist",
+      "on": [
+        "Album.ArtistId = Artist.ArtistId"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Album",
+      "target": "Track",
+      "on": [
+        "Track.AlbumId = Album.AlbumId"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Customer",
+      "target": "Employee",
+      "on": [
+        "Customer.SupportRepId = Employee.EmployeeId"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Customer",
+      "target": "Invoice",
+      "on": [
+        "Invoice.CustomerId = Customer.CustomerId"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Genre",
+      "target": "Track",
+      "on": [
+        "Track.GenreId = Genre.GenreId"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Invoice",
+      "target": "InvoiceLine",
+      "on": [
+        "InvoiceLine.InvoiceId = Invoice.InvoiceId"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "InvoiceLine",
+      "target": "Track",
+      "on": [
+        "InvoiceLine.TrackId = Track.TrackId"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "MediaType",
+      "target": "Track",
+      "on": [
+        "Track.MediaTypeId = MediaType.MediaTypeId"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Playlist",
+      "target": "PlaylistTrack",
+      "on": [
+        "PlaylistTrack.PlaylistId = Playlist.PlaylistId"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "PlaylistTrack",
+      "target": "Track",
+      "on": [
+        "PlaylistTrack.TrackId = Track.TrackId"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [
+    "Employee.ReportsTo = Employee.EmployeeId"
+  ],
+  "notes": "Chinook schema with singular table names; all 11 FKs of the original."
+}

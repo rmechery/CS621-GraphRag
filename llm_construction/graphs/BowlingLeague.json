@@ -1,0 +1,333 @@
+{
+  "db": "BowlingLeague",
+  "construction": "llm",
+  "stats": {
+    "nodes": 11,
+    "edges": 14,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "Bowler_Scores",
+      "kind": "table",
+      "columns": [
+        "MatchID",
+        "GameNumber",
+        "BowlerID",
+        "RawScore",
+        "HandiCapScore",
+        "WonGame"
+      ],
+      "primary_key": [
+        "MatchID",
+        "GameNumber",
+        "BowlerID"
+      ]
+    },
+    {
+      "id": "Bowler_Scores_Archive",
+      "kind": "table",
+      "columns": [
+        "MatchID",
+        "GameNumber",
+        "BowlerID",
+        "RawScore",
+        "HandiCapScore",
+        "WonGame"
+      ],
+      "primary_key": [
+        "MatchID",
+        "GameNumber",
+        "BowlerID"
+      ]
+    },
+    {
+      "id": "Bowlers",
+      "kind": "table",
+      "columns": [
+        "BowlerID",
+        "BowlerLastName",
+        "BowlerFirstName",
+        "BowlerMiddleInit",
+        "BowlerAddress",
+        "BowlerCity",
+        "BowlerState",
+        "BowlerZip",
+        "BowlerPhoneNumber",
+        "TeamID",
+        "BowlerTotalPins",
+        "BowlerGamesBowled",
+        "BowlerCurrentAverage",
+        "BowlerCurrentHcp"
+      ],
+      "primary_key": [
+        "BowlerID"
+      ]
+    },
+    {
+      "id": "Match_Games",
+      "kind": "table",
+      "columns": [
+        "MatchID",
+        "GameNumber",
+        "WinningTeamID"
+      ],
+      "primary_key": [
+        "MatchID",
+        "GameNumber"
+      ]
+    },
+    {
+      "id": "Match_Games_Archive",
+      "kind": "table",
+      "columns": [
+        "MatchID",
+        "GameNumber",
+        "WinningTeamID"
+      ],
+      "primary_key": [
+        "MatchID",
+        "GameNumber"
+      ]
+    },
+    {
+      "id": "Teams",
+      "kind": "table",
+      "columns": [
+        "TeamID",
+        "TeamName",
+        "CaptainID"
+      ],
+      "primary_key": [
+        "TeamID"
+      ]
+    },
+    {
+      "id": "Tournaments",
+      "kind": "table",
+      "columns": [
+        "TourneyID",
+        "TourneyDate",
+        "TourneyLocation"
+      ],
+      "primary_key": [
+        "TourneyID"
+      ]
+    },
+    {
+      "id": "Tournaments_Archive",
+      "kind": "table",
+      "columns": [
+        "TourneyID",
+        "TourneyDate",
+        "TourneyLocation"
+      ],
+      "primary_key": [
+        "TourneyID"
+      ]
+    },
+    {
+      "id": "Tourney_Matches",
+      "kind": "table",
+      "columns": [
+        "MatchID",
+        "TourneyID",
+        "Lanes",
+        "OddLaneTeamID",
+        "EvenLaneTeamID"
+      ],
+      "primary_key": [
+        "MatchID"
+      ]
+    },
+    {
+      "id": "Tourney_Matches_Archive",
+      "kind": "table",
+      "columns": [
+        "MatchID",
+        "TourneyID",
+        "Lanes",
+        "OddLaneTeamID",
+        "EvenLaneTeamID"
+      ],
+      "primary_key": [
+        "MatchID"
+      ]
+    },
+    {
+      "id": "WAZips",
+      "kind": "table",
+      "columns": [
+        "ZIP",
+        "City",
+        "State"
+      ],
+      "primary_key": [
+        "ZIP"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "Bowler_Scores",
+      "target": "Bowlers",
+      "on": [
+        "Bowler_Scores.BowlerID = Bowlers.BowlerID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Bowler_Scores",
+      "target": "Match_Games",
+      "on": [
+        "Bowler_Scores.MatchID = Match_Games.MatchID",
+        "Bowler_Scores.GameNumber = Match_Games.GameNumber"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Bowler_Scores_Archive",
+      "target": "Bowlers",
+      "on": [
+        "Bowler_Scores_Archive.BowlerID = Bowlers.BowlerID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "Bowler_Scores_Archive",
+      "target": "Match_Games_Archive",
+      "on": [
+        "Bowler_Scores_Archive.MatchID = Match_Games_Archive.MatchID",
+        "Bowler_Scores_Archive.GameNumber = Match_Games_Archive.GameNumber"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "Bowlers",
+      "target": "Teams",
+      "on": [
+        "Bowlers.TeamID = Teams.TeamID",
+        "Teams.CaptainID = Bowlers.BowlerID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Bowlers",
+      "target": "WAZips",
+      "on": [
+        "Bowlers.BowlerZip = WAZips.ZIP"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "Match_Games",
+      "target": "Teams",
+      "on": [
+        "Match_Games.WinningTeamID = Teams.TeamID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Match_Games",
+      "target": "Tourney_Matches",
+      "on": [
+        "Match_Games.MatchID = Tourney_Matches.MatchID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Match_Games_Archive",
+      "target": "Teams",
+      "on": [
+        "Match_Games_Archive.WinningTeamID = Teams.TeamID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "Match_Games_Archive",
+      "target": "Tourney_Matches_Archive",
+      "on": [
+        "Match_Games_Archive.MatchID = Tourney_Matches_Archive.MatchID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "Teams",
+      "target": "Tourney_Matches",
+      "on": [
+        "Tourney_Matches.OddLaneTeamID = Teams.TeamID",
+        "Tourney_Matches.EvenLaneTeamID = Teams.TeamID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Teams",
+      "target": "Tourney_Matches_Archive",
+      "on": [
+        "Tourney_Matches_Archive.OddLaneTeamID = Teams.TeamID",
+        "Tourney_Matches_Archive.EvenLaneTeamID = Teams.TeamID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "Tournaments",
+      "target": "Tourney_Matches",
+      "on": [
+        "Tourney_Matches.TourneyID = Tournaments.TourneyID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Tournaments_Archive",
+      "target": "Tourney_Matches_Archive",
+      "on": [
+        "Tourney_Matches_Archive.TourneyID = Tournaments_Archive.TourneyID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "self_references": [],
+  "notes": "SQL Queries for Mere Mortals bowling schema. The *_Archive tables are empty; their edges point at the matching archive table where one exists, else at the live table (Bowlers, Teams). Bowler_Scores.MatchID is covered by the composite to Match_Games rather than a direct edge to Tourney_Matches. Bowlers.BowlerZip -> WAZips is low: it is a plausible lookup but may not be declared."
+}

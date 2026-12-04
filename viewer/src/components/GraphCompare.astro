@@ -1,0 +1,153 @@
+---
+// Two graphs of one database side by side: old construction (left) and LLM construction (right).
+// Both use the same node positions (one layout over the union of edges), and pan/zoom together.
+const { db } = Astro.props;
+---
+<div class="toolbar">
+  <label><input type="checkbox" id="diff-only" /> Fade edges that are in both</label>
+  <button id="fit">Reset view</button>
+  <span class="muted">Click a table or an edge for details. Scroll to zoom, drag to pan.</span>
+</div>
+<div class="panels">
+  <section>
+    <h2>Old: declared + name rules <span class="muted">({db.stats.old_edges} edges)</span></h2>
+    <div class="cy" id="cy-old"></div>
+  </section>
+  <section>
+    <h2>LLM construction <span class="muted">({db.stats.llm_edges} edges)</span></h2>
+    <div class="cy" id="cy-llm"></div>
+  </section>
+</div>
+<div id="info" class="info"></div>
+
+<script type="application/json" id="graph-data" set:html={JSON.stringify(db)} />
+
+<script>
+  import cytoscape from "cytoscape";
+
+  const db = JSON.parse(document.getElementById("graph-data")!.textContent!);
+  const info = document.getElementById("info")!;
+  const columns = new Map(db.nodes.map((n) => [n.id, n.columns]));
+
+  // One deterministic layout over all edges (circle start, then force-directed), shared by both panels.
+  const nodes = db.nodes.map((n) => ({
+    data: { id: n.id, label: n.id, size: 22 + Math.min(n.columns.length, 40) * 1.1 },
+    classes: n.kind,
+  }));
+  const layoutGraph = cytoscape({
+    headless: true, styleEnabled: true,  // style on, so the layout knows node and label sizes
+    style: [{ selector: "node", style: { width: "data(size)", height: "data(size)", label: "data(label)", "font-size": 11 } }],
+    elements: [...nodes, ...db.edges.map((e, i) => ({ data: { id: `u${i}`, source: e.source, target: e.target } }))],
+  });
+  const n = nodes.length;
+  layoutGraph.layout({ name: "circle", boundingBox: { x1: 0, y1: 0, w: 120 * Math.sqrt(n), h: 120 * Math.sqrt(n) } }).run();
+  layoutGraph.layout({
+    name: "cose", animate: false, randomize: false, nodeDimensionsIncludeLabels: true,
+    nodeRepulsion: () => 80000, idealEdgeLength: () => 110, nodeOverlap: 40, gravity: 0.5,
+    componentSpacing: 80, numIter: 3000,
+  }).run();
+  const positions = Object.fromEntries(layoutGraph.nodes().map((n) => [n.id(), { ...n.position() }]));
+
+  const style = [
+    { selector: "node", style: {
+      "background-color": "#475569", width: "data(size)", height: "data(size)", label: "data(label)",
+      "font-size": 12, color: "#1f2328", "text-valign": "bottom", "text-margin-y": 3,
+      "text-background-color": "#fff", "text-background-opacity": 0.85, "text-background-padding": 1 } },
+    { selector: "node.view", style: { shape: "round-rectangle" } },
+    { selector: "node[[degree = 0]]", style: { "background-color": "#cbd5e1" } },
+    { selector: "node.picked", style: { "border-width": 3, "border-color": "#111" } },
+    { selector: "edge", style: { width: 2, "curve-style": "bezier", "line-color": "#8b949e" } },
+    { selector: "edge.old", style: { width: 2.5, "line-color": "#d97706", "line-style": "dashed" } },
+    { selector: "edge.llm", style: { width: 2.5, "line-color": "#2563eb" } },
+    { selector: "edge.faded", style: { opacity: 0.12 } },
+    { selector: "edge.picked", style: { width: 5 } },
+  ];
+
+  function panel(which: "old" | "llm") {
+    return cytoscape({
+      container: document.getElementById(`cy-${which}`),
+      elements: [
+        ...nodes.map((n) => ({ ...n, position: positions[n.data.id] })),
+        ...db.edges.filter((e) => e[which]).map((e) => ({
+          data: { id: `${e.source}|${e.target}`, source: e.source, target: e.target },
+          classes: e.status === "both" ? "both" : e.status,
+        })),
+      ],
+      layout: { name: "preset", fit: true, padding: 30 },
+      style, wheelSensitivity: 0.3, minZoom: 0.1, maxZoom: 4,
+    });
+  }
+  const panes = [panel("old"), panel("llm")];
+
+  // Pan and zoom the two panels together.
+  let syncing = false;
+  panes.forEach((a, i) => a.on("viewport", () => {
+    if (syncing) return;
+    syncing = true;
+    panes[1 - i].viewport({ zoom: a.zoom(), pan: a.pan() });
+    syncing = false;
+  }));
+
+  const edgeById = new Map(db.edges.map((e) => [`${e.source}|${e.target}`, e]));
+  const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
+  const joins = (x) => (x ? x.on.map((o) => `<code>${esc(o)}</code>`).join("<br>") : `<span class="muted">no edge</span>`);
+  const label = { both: "in both", old: "old only", llm: "LLM only" };
+
+  function pick(selector: string) {
+    panes.forEach((p) => { p.elements().removeClass("picked"); p.$(selector).addClass("picked"); });
+  }
+
+  function showEdge(id: string) {
+    const e = edgeById.get(id)!;
+    pick(`edge[id = "${id}"]`);
+    info.innerHTML = `<h3>${esc(e.source)} ↔ ${esc(e.target)} <span class="tag ${e.status}">${label[e.status]}</span></h3>
+      <table><tr><th>Old</th><td>${joins(e.old)}${e.old ? ` <span class="muted">(${e.old.sources.join(", ")})</span>` : ""}</td></tr>
+      <tr><th>LLM</th><td>${joins(e.llm)}</td></tr></table>`;
+  }
+
+  function showNode(id: string) {
+    pick(`node[id = "${id}"]`);
+    const edges = db.edges.filter((e) => e.source === id || e.target === id);
+    const rows = columns.get(id)!.map((c) =>
+      `<tr><td>${esc(c.name)}${c.pk ? " 🔑" : ""}</td><td class="muted">${esc(c.type || "")}</td></tr>`).join("");
+    const links = edges.map((e) => {
+      const other = e.source === id ? e.target : e.source;
+      return `<li><a href="#" data-edge="${esc(e.source)}|${esc(e.target)}">${esc(other)}</a> <span class="tag ${e.status}">${label[e.status]}</span></li>`;
+    }).join("");
+    info.innerHTML = `<h3>${esc(id)} <span class="muted">${columns.get(id)!.length} columns</span></h3>
+      <div class="cols"><table><tr><th>column</th><th>type</th></tr>${rows}</table>
+      <div><b>Edges</b>${links ? `<ul>${links}</ul>` : `<p class="muted">None in either construction.</p>`}</div></div>`;
+    info.querySelectorAll("a[data-edge]").forEach((a) =>
+      a.addEventListener("click", (ev) => { ev.preventDefault(); showEdge((a as HTMLElement).dataset.edge!); }));
+  }
+
+  panes.forEach((p) => {
+    p.on("tap", "node", (ev) => showNode(ev.target.id()));
+    p.on("tap", "edge", (ev) => showEdge(ev.target.id()));
+  });
+
+  document.getElementById("diff-only")!.addEventListener("change", (ev) => {
+    const on = (ev.target as HTMLInputElement).checked;
+    panes.forEach((p) => p.edges(".both").toggleClass("faded", on));
+  });
+  document.getElementById("fit")!.addEventListener("click", () => panes[0].fit(undefined, 30));
+</script>
+
+<style>
+  .toolbar { display: flex; gap: 16px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; }
+  h2 { font-size: 14px; margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .cy { height: 66vh; min-height: 420px; }
+  .info { margin-top: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; min-height: 60px; }
+  .info:empty::before { content: "Click a table or an edge for details."; color: var(--muted); }
+  .info :global(h3) { margin: 0 0 8px; font-size: 15px; }
+  .info :global(.cols) { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .info :global(ul) { margin: 4px 0; padding-left: 18px; }
+  .info :global(code) { font-size: 12px; }
+  .info :global(.tag) { font-size: 11px; padding: 1px 6px; border-radius: 10px; color: #fff; font-weight: 400; }
+  .info :global(.tag.both) { background: var(--shared); }
+  .info :global(.tag.old) { background: var(--old); }
+  .info :global(.tag.llm) { background: var(--llm); }
+  @media (max-width: 900px) { .panels { grid-template-columns: 1fr; } }
+</style>

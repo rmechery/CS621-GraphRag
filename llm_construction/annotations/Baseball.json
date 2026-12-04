@@ -1,0 +1,517 @@
+{
+  "db": "Baseball",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "all_star",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "appearances",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "batting",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "batting_postseason",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "fielding",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "fielding_outfield",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "fielding_postseason",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "hall_of_fame",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "manager",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "manager_award",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "manager_award_vote",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "manager_half",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "pitching",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "pitching_postseason",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "player_award",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "player_award_vote",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "player_college",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "salary",
+      "src_col": "player_id",
+      "dst_table": "player",
+      "dst_col": "player_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Lahman player ids ('abercda01' format) match player.player_id"
+    },
+    {
+      "src_table": "all_star",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "all_star_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "all_star",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "all_star_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "appearances",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "appearances_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "appearances",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "appearances_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "batting",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "batting_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "batting",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "batting_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "batting_postseason",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "batting_postseason_team",
+      "confidence": "medium",
+      "reason": "(year, team_id) of postseason teams; team codes like 'NY4','PRO' match team.team_id"
+    },
+    {
+      "src_table": "batting_postseason",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "batting_postseason_team",
+      "confidence": "medium",
+      "reason": "(year, team_id) of postseason teams; team codes like 'NY4','PRO' match team.team_id"
+    },
+    {
+      "src_table": "fielding",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "fielding_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "fielding",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "fielding_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "fielding_postseason",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "fielding_postseason_team",
+      "confidence": "medium",
+      "reason": "(year, team_id) of postseason teams match team"
+    },
+    {
+      "src_table": "fielding_postseason",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "fielding_postseason_team",
+      "confidence": "medium",
+      "reason": "(year, team_id) of postseason teams match team"
+    },
+    {
+      "src_table": "home_game",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "home_game_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "home_game",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "home_game_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "manager",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "manager_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "manager",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "manager_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "manager_half",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "manager_half_team",
+      "confidence": "medium",
+      "reason": "1892/1981 split seasons; (year, team_id) match team"
+    },
+    {
+      "src_table": "manager_half",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "manager_half_team",
+      "confidence": "medium",
+      "reason": "1892/1981 split seasons; (year, team_id) match team"
+    },
+    {
+      "src_table": "pitching",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "pitching_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "pitching",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "pitching_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "pitching_postseason",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "pitching_postseason_team",
+      "confidence": "medium",
+      "reason": "(year, team_id) of postseason teams match team"
+    },
+    {
+      "src_table": "pitching_postseason",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "pitching_postseason_team",
+      "confidence": "medium",
+      "reason": "(year, team_id) of postseason teams match team"
+    },
+    {
+      "src_table": "salary",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "salary_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "salary",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "salary_team",
+      "confidence": "high",
+      "reason": "team rows are one per (year, team_id); team_id alone repeats across seasons"
+    },
+    {
+      "src_table": "team_half",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "team_half_team",
+      "confidence": "medium",
+      "reason": "1981 split-season halves of a team season"
+    },
+    {
+      "src_table": "team_half",
+      "src_col": "team_id",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "team_half_team",
+      "confidence": "medium",
+      "reason": "1981 split-season halves of a team season"
+    },
+    {
+      "src_table": "postseason",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "postseason_winner",
+      "confidence": "medium",
+      "reason": "winning team of a postseason series, same season"
+    },
+    {
+      "src_table": "postseason",
+      "src_col": "team_id_winner",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "postseason_winner",
+      "confidence": "medium",
+      "reason": "winning team of a postseason series, same season"
+    },
+    {
+      "src_table": "postseason",
+      "src_col": "year",
+      "dst_table": "team",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": "postseason_loser",
+      "confidence": "medium",
+      "reason": "losing team of a postseason series, same season"
+    },
+    {
+      "src_table": "postseason",
+      "src_col": "team_id_loser",
+      "dst_table": "team",
+      "dst_col": "team_id",
+      "kind": "fk",
+      "group": "postseason_loser",
+      "confidence": "medium",
+      "reason": "losing team of a postseason series, same season"
+    },
+    {
+      "src_table": "home_game",
+      "src_col": "park_id",
+      "dst_table": "park",
+      "dst_col": "park_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "park codes ('BOS01') match park.park_id"
+    },
+    {
+      "src_table": "player_college",
+      "src_col": "college_id",
+      "dst_table": "college",
+      "dst_col": "college_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "college codes ('pennst','rice') match college.college_id"
+    },
+    {
+      "src_table": "team",
+      "src_col": "franchise_id",
+      "dst_table": "team_franchise",
+      "dst_col": "franchise_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "franchise codes ('BNA','CNA') match team_franchise"
+    }
+  ],
+  "notes": "Lahman baseball database, no declared PKs. player.player_id owns players (managers and Hall-of-Fame inductees use the same ids). team has one row per season, so team references are composite (year, team_id) groups; the reviewer may prefer to also include league_id (Lahman's PK is year+league_id+team_id) but league_id is often '' before 1876, so it was left out. No league, award, or game table exists, so league_id, award_id, all_star.game_id and round have no edges. team.team_id_br/team_id_lahman45/team_id_retro are alternate codes with no owning table. fielding_outfield (player_id, year, stint) could also join batting/fielding by stint, but neither is unique on those columns in fielding (one row per position); not listed. player.retro_id/bbref_id are alternate ids, not FKs. postseason.league_id_winner/loser have no owner. Composite to team are medium where codes for postseason/half tables might not all be present in team. postseason.year -> team.year appears twice on purpose: once in group postseason_winner and once in postseason_loser."
+}

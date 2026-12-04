@@ -1,0 +1,77 @@
+{
+  "db": "imdb_movies",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "director_mapping",
+      "src_col": "movie_id",
+      "dst_table": "movies",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "IMDb title ids ('tt0038733')"
+    },
+    {
+      "src_table": "director_mapping",
+      "src_col": "name_id",
+      "dst_table": "names",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "IMDb name ids ('nm0003836')"
+    },
+    {
+      "src_table": "genre",
+      "src_col": "movie_id",
+      "dst_table": "movies",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "title ids"
+    },
+    {
+      "src_table": "ratings",
+      "src_col": "movie_id",
+      "dst_table": "movies",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "one rating row per movie (7997 rows each)"
+    },
+    {
+      "src_table": "role_mapping",
+      "src_col": "movie_id",
+      "dst_table": "movies",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "title ids"
+    },
+    {
+      "src_table": "role_mapping",
+      "src_col": "name_id",
+      "dst_table": "names",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "name ids"
+    },
+    {
+      "src_table": "names",
+      "src_col": "known_for_movies",
+      "dst_table": "movies",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "holds title ids ('tt3402236'); may be a list in some rows and may refer to titles outside movies"
+    }
+  ],
+  "notes": "The ERD table is a spreadsheet dump describing the schema (movie_id/name_id links, as listed); it has no relationships itself."
+}

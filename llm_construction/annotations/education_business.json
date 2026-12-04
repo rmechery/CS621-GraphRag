@@ -1,0 +1,147 @@
+{
+  "db": "education_business",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "hardware_fact_gross_price",
+      "src_col": "product_code",
+      "dst_table": "hardware_dim_product",
+      "dst_col": "product_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "product codes ('A0118150101')"
+    },
+    {
+      "src_table": "hardware_fact_manufacturing_cost",
+      "src_col": "product_code",
+      "dst_table": "hardware_dim_product",
+      "dst_col": "product_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "product codes"
+    },
+    {
+      "src_table": "hardware_fact_pre_invoice_deductions",
+      "src_col": "customer_code",
+      "dst_table": "hardware_dim_customer",
+      "dst_col": "customer_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "customer codes (7000xxxx)"
+    },
+    {
+      "src_table": "hardware_fact_sales_monthly",
+      "src_col": "product_code",
+      "dst_table": "hardware_dim_product",
+      "dst_col": "product_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "product codes"
+    },
+    {
+      "src_table": "hardware_fact_sales_monthly",
+      "src_col": "customer_code",
+      "dst_table": "hardware_dim_customer",
+      "dst_col": "customer_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "customer codes"
+    },
+    {
+      "src_table": "university_enrollment",
+      "src_col": "OfferNo",
+      "dst_table": "university_offering",
+      "dst_col": "OfferNo",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "enrollment in a course offering"
+    },
+    {
+      "src_table": "university_enrollment",
+      "src_col": "StdNo",
+      "dst_table": "university_student",
+      "dst_col": "StdNo",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "enrolled student"
+    },
+    {
+      "src_table": "university_offering",
+      "src_col": "CourseNo",
+      "dst_table": "university_course",
+      "dst_col": "CourseNo",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "course codes; note sample offerings include IS320/IS460 while sample courses are FIN*, so check coverage"
+    },
+    {
+      "src_table": "university_offering",
+      "src_col": "FacNo",
+      "dst_table": "university_faculty",
+      "dst_col": "FacNo",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "teaching faculty (stored as real)"
+    },
+    {
+      "src_table": "university_faculty",
+      "src_col": "FacSupervisor",
+      "dst_table": "university_faculty",
+      "dst_col": "FacNo",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "self-reference: supervisor is a faculty member"
+    },
+    {
+      "src_table": "web_accounts",
+      "src_col": "sales_rep_id",
+      "dst_table": "web_sales_reps",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Parch & Posey: account's sales rep (3215xx)"
+    },
+    {
+      "src_table": "web_events",
+      "src_col": "account_id",
+      "dst_table": "web_accounts",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "web event for an account (1001, 1011...)"
+    },
+    {
+      "src_table": "web_orders",
+      "src_col": "account_id",
+      "dst_table": "web_accounts",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "order by an account"
+    },
+    {
+      "src_table": "web_sales_reps",
+      "src_col": "region_id",
+      "dst_table": "web_region",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "rep's region"
+    }
+  ],
+  "notes": "Several unrelated datasets: AtliQ hardware (hardware_*), a university schema (university_*), Parch & Posey (web_*), plus SalaryDataset and StaffHours, which have no relationships. Fact-to-fact joins in the hardware set (e.g. sales_monthly to gross_price on product_code + fiscal_year, or to pre_invoice_deductions on customer_code + fiscal_year) are common analyst joins but are not FKs to an owning entity; not listed. university_course has only 7 rows while offerings reference IS* courses, so university_offering.CourseNo may have orphans."
+}

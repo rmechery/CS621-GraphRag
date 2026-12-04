@@ -1,0 +1,185 @@
+{
+  "db": "Airlines",
+  "construction": "llm",
+  "stats": {
+    "nodes": 8,
+    "edges": 7,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "aircrafts_data",
+      "kind": "table",
+      "columns": [
+        "aircraft_code",
+        "model",
+        "range"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "airports_data",
+      "kind": "table",
+      "columns": [
+        "airport_code",
+        "airport_name",
+        "city",
+        "coordinates",
+        "timezone"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "boarding_passes",
+      "kind": "table",
+      "columns": [
+        "ticket_no",
+        "flight_id",
+        "boarding_no",
+        "seat_no"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "bookings",
+      "kind": "table",
+      "columns": [
+        "book_ref",
+        "book_date",
+        "total_amount"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "flights",
+      "kind": "table",
+      "columns": [
+        "flight_id",
+        "flight_no",
+        "scheduled_departure",
+        "scheduled_arrival",
+        "departure_airport",
+        "arrival_airport",
+        "status",
+        "aircraft_code",
+        "actual_departure",
+        "actual_arrival"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "seats",
+      "kind": "table",
+      "columns": [
+        "aircraft_code",
+        "seat_no",
+        "fare_conditions"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "ticket_flights",
+      "kind": "table",
+      "columns": [
+        "ticket_no",
+        "flight_id",
+        "fare_conditions",
+        "amount"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "tickets",
+      "kind": "table",
+      "columns": [
+        "ticket_no",
+        "book_ref",
+        "passenger_id"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "aircrafts_data",
+      "target": "flights",
+      "on": [
+        "flights.aircraft_code = aircrafts_data.aircraft_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "aircrafts_data",
+      "target": "seats",
+      "on": [
+        "seats.aircraft_code = aircrafts_data.aircraft_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "airports_data",
+      "target": "flights",
+      "on": [
+        "flights.departure_airport = airports_data.airport_code",
+        "flights.arrival_airport = airports_data.airport_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "boarding_passes",
+      "target": "ticket_flights",
+      "on": [
+        "boarding_passes.ticket_no = ticket_flights.ticket_no",
+        "boarding_passes.flight_id = ticket_flights.flight_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "bookings",
+      "target": "tickets",
+      "on": [
+        "tickets.book_ref = bookings.book_ref"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "flights",
+      "target": "ticket_flights",
+      "on": [
+        "ticket_flights.flight_id = flights.flight_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "ticket_flights",
+      "target": "tickets",
+      "on": [
+        "ticket_flights.ticket_no = tickets.ticket_no"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "Postgres 'demo' airline schema. boarding_passes.ticket_no/flight_id point at ticket_flights (the composite owner), not separately at tickets and flights. boarding_passes.seat_no is not given an edge to seats: seats is keyed by (aircraft_code, seat_no) and boarding_passes has no aircraft_code. tickets.passenger_id has no owning table."
+}

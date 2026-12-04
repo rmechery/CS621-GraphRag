@@ -1,0 +1,179 @@
+{
+  "db": "imdb_movies",
+  "construction": "llm",
+  "stats": {
+    "nodes": 7,
+    "edges": 7,
+    "isolated": 1
+  },
+  "nodes": [
+    {
+      "id": "ERD",
+      "kind": "table",
+      "columns": [
+        "table",
+        "column",
+        "Unnamed: 2",
+        "Unnamed: 3",
+        "Unnamed: 4",
+        "Unnamed: 5",
+        "Unnamed: 6",
+        "Unnamed: 7",
+        "Unnamed: 8",
+        "Unnamed: 9",
+        "Unnamed: 10",
+        "Unnamed: 11",
+        "Unnamed: 12"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "director_mapping",
+      "kind": "table",
+      "columns": [
+        "movie_id",
+        "name_id"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "genre",
+      "kind": "table",
+      "columns": [
+        "movie_id",
+        "genre"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "movies",
+      "kind": "table",
+      "columns": [
+        "id",
+        "title",
+        "year",
+        "date_published",
+        "duration",
+        "country",
+        "worlwide_gross_income",
+        "languages",
+        "production_company"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "names",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name",
+        "height",
+        "date_of_birth",
+        "known_for_movies"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "ratings",
+      "kind": "table",
+      "columns": [
+        "movie_id",
+        "avg_rating",
+        "total_votes",
+        "median_rating"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "role_mapping",
+      "kind": "table",
+      "columns": [
+        "movie_id",
+        "name_id",
+        "category"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "director_mapping",
+      "target": "movies",
+      "on": [
+        "director_mapping.movie_id = movies.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "director_mapping",
+      "target": "names",
+      "on": [
+        "director_mapping.name_id = names.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "genre",
+      "target": "movies",
+      "on": [
+        "genre.movie_id = movies.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "movies",
+      "target": "names",
+      "on": [
+        "names.known_for_movies = movies.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "movies",
+      "target": "ratings",
+      "on": [
+        "ratings.movie_id = movies.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "movies",
+      "target": "role_mapping",
+      "on": [
+        "role_mapping.movie_id = movies.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "names",
+      "target": "role_mapping",
+      "on": [
+        "role_mapping.name_id = names.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "The ERD table is a spreadsheet dump describing the schema (movie_id/name_id links, as listed); it has no relationships itself."
+}

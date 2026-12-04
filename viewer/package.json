@@ -1,0 +1,14 @@
+{
+  "name": "schema-graph-viewer",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.3.8",
+    "cytoscape": "^3.35.0"
+  }
+}

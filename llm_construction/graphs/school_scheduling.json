@@ -1,0 +1,418 @@
+{
+  "db": "school_scheduling",
+  "construction": "llm",
+  "stats": {
+    "nodes": 15,
+    "edges": 17,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "Buildings",
+      "kind": "table",
+      "columns": [
+        "BuildingCode",
+        "BuildingName",
+        "NumberOfFloors",
+        "ElevatorAccess",
+        "SiteParkingAvailable"
+      ],
+      "primary_key": [
+        "BuildingCode"
+      ]
+    },
+    {
+      "id": "Categories",
+      "kind": "table",
+      "columns": [
+        "CategoryID",
+        "CategoryDescription",
+        "DepartmentID"
+      ],
+      "primary_key": [
+        "CategoryID"
+      ]
+    },
+    {
+      "id": "Class_Rooms",
+      "kind": "table",
+      "columns": [
+        "ClassRoomID",
+        "BuildingCode",
+        "PhoneAvailable"
+      ],
+      "primary_key": [
+        "ClassRoomID"
+      ]
+    },
+    {
+      "id": "Classes",
+      "kind": "table",
+      "columns": [
+        "ClassID",
+        "SubjectID",
+        "ClassRoomID",
+        "Credits",
+        "StartDate",
+        "StartTime",
+        "Duration",
+        "MondaySchedule",
+        "TuesdaySchedule",
+        "WednesdaySchedule",
+        "ThursdaySchedule",
+        "FridaySchedule",
+        "SaturdaySchedule"
+      ],
+      "primary_key": [
+        "ClassID"
+      ]
+    },
+    {
+      "id": "Departments",
+      "kind": "table",
+      "columns": [
+        "DepartmentID",
+        "DeptName",
+        "DeptChair"
+      ],
+      "primary_key": [
+        "DepartmentID"
+      ]
+    },
+    {
+      "id": "Faculty",
+      "kind": "table",
+      "columns": [
+        "StaffID",
+        "Title",
+        "Status",
+        "Tenured"
+      ],
+      "primary_key": [
+        "StaffID"
+      ]
+    },
+    {
+      "id": "Faculty_Categories",
+      "kind": "table",
+      "columns": [
+        "StaffID",
+        "CategoryID"
+      ],
+      "primary_key": [
+        "StaffID",
+        "CategoryID"
+      ]
+    },
+    {
+      "id": "Faculty_Classes",
+      "kind": "table",
+      "columns": [
+        "ClassID",
+        "StaffID"
+      ],
+      "primary_key": [
+        "ClassID",
+        "StaffID"
+      ]
+    },
+    {
+      "id": "Faculty_Subjects",
+      "kind": "table",
+      "columns": [
+        "StaffID",
+        "SubjectID",
+        "ProficiencyRating"
+      ],
+      "primary_key": [
+        "StaffID",
+        "SubjectID"
+      ]
+    },
+    {
+      "id": "Majors",
+      "kind": "table",
+      "columns": [
+        "MajorID",
+        "Major"
+      ],
+      "primary_key": [
+        "MajorID"
+      ]
+    },
+    {
+      "id": "Staff",
+      "kind": "table",
+      "columns": [
+        "StaffID",
+        "StfFirstName",
+        "StfLastname",
+        "StfStreetAddress",
+        "StfCity",
+        "StfState",
+        "StfZipCode",
+        "StfAreaCode",
+        "StfPhoneNumber",
+        "Salary",
+        "DateHired",
+        "Position"
+      ],
+      "primary_key": [
+        "StaffID"
+      ]
+    },
+    {
+      "id": "Student_Class_Status",
+      "kind": "table",
+      "columns": [
+        "ClassStatus",
+        "ClassStatusDescription"
+      ],
+      "primary_key": [
+        "ClassStatus"
+      ]
+    },
+    {
+      "id": "Student_Schedules",
+      "kind": "table",
+      "columns": [
+        "StudentID",
+        "ClassID",
+        "ClassStatus",
+        "Grade"
+      ],
+      "primary_key": [
+        "StudentID",
+        "ClassID"
+      ]
+    },
+    {
+      "id": "Students",
+      "kind": "table",
+      "columns": [
+        "StudentID",
+        "StudFirstName",
+        "StudLastName",
+        "StudStreetAddress",
+        "StudCity",
+        "StudState",
+        "StudZipCode",
+        "StudAreaCode",
+        "StudPhoneNumber",
+        "StudGPA",
+        "StudMajor"
+      ],
+      "primary_key": [
+        "StudentID"
+      ]
+    },
+    {
+      "id": "Subjects",
+      "kind": "table",
+      "columns": [
+        "SubjectID",
+        "CategoryID",
+        "SubjectCode",
+        "SubjectName",
+        "SubjectPreReq",
+        "SubjectDescription"
+      ],
+      "primary_key": [
+        "SubjectID"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "Buildings",
+      "target": "Class_Rooms",
+      "on": [
+        "Class_Rooms.BuildingCode = Buildings.BuildingCode"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Categories",
+      "target": "Departments",
+      "on": [
+        "Categories.DepartmentID = Departments.DepartmentID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Categories",
+      "target": "Faculty_Categories",
+      "on": [
+        "Faculty_Categories.CategoryID = Categories.CategoryID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Categories",
+      "target": "Subjects",
+      "on": [
+        "Subjects.CategoryID = Categories.CategoryID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Class_Rooms",
+      "target": "Classes",
+      "on": [
+        "Classes.ClassRoomID = Class_Rooms.ClassRoomID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Classes",
+      "target": "Faculty_Classes",
+      "on": [
+        "Faculty_Classes.ClassID = Classes.ClassID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Classes",
+      "target": "Student_Schedules",
+      "on": [
+        "Student_Schedules.ClassID = Classes.ClassID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Classes",
+      "target": "Subjects",
+      "on": [
+        "Classes.SubjectID = Subjects.SubjectID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Departments",
+      "target": "Staff",
+      "on": [
+        "Departments.DeptChair = Staff.StaffID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Faculty",
+      "target": "Faculty_Categories",
+      "on": [
+        "Faculty_Categories.StaffID = Faculty.StaffID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Faculty",
+      "target": "Faculty_Classes",
+      "on": [
+        "Faculty_Classes.StaffID = Faculty.StaffID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Faculty",
+      "target": "Faculty_Subjects",
+      "on": [
+        "Faculty_Subjects.StaffID = Faculty.StaffID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Faculty",
+      "target": "Staff",
+      "on": [
+        "Faculty.StaffID = Staff.StaffID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Faculty_Subjects",
+      "target": "Subjects",
+      "on": [
+        "Faculty_Subjects.SubjectID = Subjects.SubjectID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Majors",
+      "target": "Students",
+      "on": [
+        "Students.StudMajor = Majors.MajorID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Student_Class_Status",
+      "target": "Student_Schedules",
+      "on": [
+        "Student_Schedules.ClassStatus = Student_Class_Status.ClassStatus"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Student_Schedules",
+      "target": "Students",
+      "on": [
+        "Student_Schedules.StudentID = Students.StudentID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [
+    "Subjects.SubjectPreReq = Subjects.SubjectCode"
+  ],
+  "notes": "SQL Queries for Mere Mortals school-scheduling schema. Faculty_* bridge tables point at Faculty (the subtype) rather than Staff; the reviewer may prefer Staff. StudentID (1001+) and ClassID (1000+) ranges overlap but are unrelated."
+}

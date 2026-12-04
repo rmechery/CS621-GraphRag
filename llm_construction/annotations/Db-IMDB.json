@@ -1,0 +1,147 @@
+{
+  "db": "Db-IMDB",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "M_Cast",
+      "src_col": "MID",
+      "dst_table": "Movie",
+      "dst_col": "MID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "IMDb title ids ('tt2388771') match Movie.MID"
+    },
+    {
+      "src_table": "M_Country",
+      "src_col": "MID",
+      "dst_table": "Movie",
+      "dst_col": "MID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "IMDb title ids ('tt2388771') match Movie.MID"
+    },
+    {
+      "src_table": "M_Director",
+      "src_col": "MID",
+      "dst_table": "Movie",
+      "dst_col": "MID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "IMDb title ids ('tt2388771') match Movie.MID"
+    },
+    {
+      "src_table": "M_Genre",
+      "src_col": "MID",
+      "dst_table": "Movie",
+      "dst_col": "MID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "IMDb title ids ('tt2388771') match Movie.MID"
+    },
+    {
+      "src_table": "M_Language",
+      "src_col": "MID",
+      "dst_table": "Movie",
+      "dst_col": "MID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "IMDb title ids ('tt2388771') match Movie.MID"
+    },
+    {
+      "src_table": "M_Location",
+      "src_col": "MID",
+      "dst_table": "Movie",
+      "dst_col": "MID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "IMDb title ids ('tt2388771') match Movie.MID"
+    },
+    {
+      "src_table": "M_Producer",
+      "src_col": "MID",
+      "dst_table": "Movie",
+      "dst_col": "MID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "IMDb title ids ('tt2388771') match Movie.MID"
+    },
+    {
+      "src_table": "M_Cast",
+      "src_col": "PID",
+      "dst_table": "Person",
+      "dst_col": "PID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "IMDb person ids, but M_Cast.PID values have a leading space (' nm0000288') while Person.PID does not; a join needs TRIM"
+    },
+    {
+      "src_table": "M_Director",
+      "src_col": "PID",
+      "dst_table": "Person",
+      "dst_col": "PID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "person ids ('nm0785227') match Person.PID"
+    },
+    {
+      "src_table": "M_Producer",
+      "src_col": "PID",
+      "dst_table": "Person",
+      "dst_col": "PID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "IMDb person ids with a leading space (' nm0057655'); join needs TRIM"
+    },
+    {
+      "src_table": "M_Country",
+      "src_col": "CID",
+      "dst_table": "Country",
+      "dst_col": "CID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "CID 0..33; stored as real in M_Country vs integer in Country"
+    },
+    {
+      "src_table": "M_Genre",
+      "src_col": "GID",
+      "dst_table": "Genre",
+      "dst_col": "GID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "GID matches Genre.GID"
+    },
+    {
+      "src_table": "M_Language",
+      "src_col": "LAID",
+      "dst_table": "Language",
+      "dst_col": "LAID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "LAID matches Language.LAID"
+    },
+    {
+      "src_table": "M_Location",
+      "src_col": "LID",
+      "dst_table": "Location",
+      "dst_col": "LID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "LID matches Location.LID; stored as real"
+    }
+  ],
+  "notes": "Bridge tables M_* link Movie to Person/Country/Genre/Language/Location. The 'index' and 'ID' columns are pandas row numbers and are not FKs (Movie has 3475 rows and so do several M_* tables, but index/ID are not meant for joining). Person.Name also has leading spaces. Genre.Name is a comma-joined genre string, so Genre is effectively a genre-combination lookup."
+}

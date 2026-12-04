@@ -1,0 +1,137 @@
+{
+  "db": "northwind",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "customercustomerdemo",
+      "src_col": "customerid",
+      "dst_table": "customers",
+      "dst_col": "customerid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge table (empty); Northwind FK"
+    },
+    {
+      "src_table": "customercustomerdemo",
+      "src_col": "customertypeid",
+      "dst_table": "customerdemographics",
+      "dst_col": "customertypeid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge table (empty); Northwind FK"
+    },
+    {
+      "src_table": "employees",
+      "src_col": "reportsto",
+      "dst_table": "employees",
+      "dst_col": "employeeid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "self-reference to manager (2, 5)"
+    },
+    {
+      "src_table": "employeeterritories",
+      "src_col": "employeeid",
+      "dst_table": "employees",
+      "dst_col": "employeeid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: employee"
+    },
+    {
+      "src_table": "employeeterritories",
+      "src_col": "territoryid",
+      "dst_table": "territories",
+      "dst_col": "territoryid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: territory ('06897' zip-like codes)"
+    },
+    {
+      "src_table": "order_details",
+      "src_col": "orderid",
+      "dst_table": "orders",
+      "dst_col": "orderid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "order lines"
+    },
+    {
+      "src_table": "order_details",
+      "src_col": "productid",
+      "dst_table": "products",
+      "dst_col": "productid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "ordered product"
+    },
+    {
+      "src_table": "orders",
+      "src_col": "customerid",
+      "dst_table": "customers",
+      "dst_col": "customerid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "5-letter customer codes ('VINET')"
+    },
+    {
+      "src_table": "orders",
+      "src_col": "employeeid",
+      "dst_table": "employees",
+      "dst_col": "employeeid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "salesperson"
+    },
+    {
+      "src_table": "orders",
+      "src_col": "shipvia",
+      "dst_table": "shippers",
+      "dst_col": "shipperid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "shipper id 1-3"
+    },
+    {
+      "src_table": "products",
+      "src_col": "supplierid",
+      "dst_table": "suppliers",
+      "dst_col": "supplierid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "supplier"
+    },
+    {
+      "src_table": "products",
+      "src_col": "categoryid",
+      "dst_table": "categories",
+      "dst_col": "categoryid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "category"
+    },
+    {
+      "src_table": "territories",
+      "src_col": "regionid",
+      "dst_table": "region",
+      "dst_col": "regionid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "region 1-4"
+    }
+  ],
+  "notes": "Standard Northwind. customergroupthreshold is a range lookup (joined on order totals between rangebottom and rangetop), not a key relationship. usstates has no FK (customers.region / employees.region hold state abbreviations, but also non-US regions like 'BC', 'SP'; not listed)."
+}

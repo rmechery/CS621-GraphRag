@@ -1,0 +1,218 @@
+{
+  "db": "WWE",
+  "construction": "llm",
+  "stats": {
+    "nodes": 9,
+    "edges": 8,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "Belts",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Cards",
+      "kind": "table",
+      "columns": [
+        "id",
+        "table_id",
+        "location_id",
+        "promotion_id",
+        "event_date",
+        "event_id",
+        "url",
+        "info_html",
+        "match_html"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Events",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Locations",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Match_Types",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Matches",
+      "kind": "table",
+      "columns": [
+        "id",
+        "card_id",
+        "winner_id",
+        "win_type",
+        "loser_id",
+        "match_type_id",
+        "duration",
+        "title_id",
+        "title_change"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Promotions",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Tables",
+      "kind": "table",
+      "columns": [
+        "id",
+        "html",
+        "url"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Wrestlers",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "Belts",
+      "target": "Matches",
+      "on": [
+        "Matches.title_id = Belts.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Cards",
+      "target": "Events",
+      "on": [
+        "Cards.event_id = Events.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Cards",
+      "target": "Locations",
+      "on": [
+        "Cards.location_id = Locations.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Cards",
+      "target": "Matches",
+      "on": [
+        "Matches.card_id = Cards.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Cards",
+      "target": "Promotions",
+      "on": [
+        "Cards.promotion_id = Promotions.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Cards",
+      "target": "Tables",
+      "on": [
+        "Cards.table_id = Tables.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Match_Types",
+      "target": "Matches",
+      "on": [
+        "Matches.match_type_id = Match_Types.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Matches",
+      "target": "Wrestlers",
+      "on": [
+        "Matches.winner_id = Wrestlers.id",
+        "Matches.loser_id = Wrestlers.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "profightdb scrape. Matches id columns are TEXT while the referenced ids are INTEGER, so joins need a cast. winner_id/loser_id may also hold tag-team ids not present in Wrestlers. Tables/Events/Locations/Promotions/Belts/Match_Types/Wrestlers are only targets."
+}

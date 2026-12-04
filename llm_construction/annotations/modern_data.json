@@ -1,0 +1,157 @@
+{
+  "db": "modern_data",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "companies_dates",
+      "src_col": "company_id",
+      "dst_table": "companies_funding",
+      "dst_col": "company_id",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "high",
+      "reason": "vertical split of a unicorn-companies table: 1085 rows each, no companies table"
+    },
+    {
+      "src_table": "companies_dates",
+      "src_col": "company_id",
+      "dst_table": "companies_industries",
+      "dst_col": "company_id",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "high",
+      "reason": "same split; 1085 rows each"
+    },
+    {
+      "src_table": "companies_funding",
+      "src_col": "company_id",
+      "dst_table": "companies_industries",
+      "dst_col": "company_id",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "high",
+      "reason": "same split; 1085 rows each"
+    },
+    {
+      "src_table": "pizza_customer_orders",
+      "src_col": "pizza_id",
+      "dst_table": "pizza_names",
+      "dst_col": "pizza_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Pizza Runner: pizza 1/2"
+    },
+    {
+      "src_table": "pizza_clean_customer_orders",
+      "src_col": "pizza_id",
+      "dst_table": "pizza_names",
+      "dst_col": "pizza_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "cleaned copy of customer orders"
+    },
+    {
+      "src_table": "pizza_recipes",
+      "src_col": "pizza_id",
+      "dst_table": "pizza_names",
+      "dst_col": "pizza_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "one recipe per pizza (1:1)"
+    },
+    {
+      "src_table": "pizza_runner_orders",
+      "src_col": "runner_id",
+      "dst_table": "pizza_runners",
+      "dst_col": "runner_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "runner ids 1-4"
+    },
+    {
+      "src_table": "pizza_clean_runner_orders",
+      "src_col": "runner_id",
+      "dst_table": "pizza_runners",
+      "dst_col": "runner_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "cleaned copy of runner orders"
+    },
+    {
+      "src_table": "pizza_customer_orders",
+      "src_col": "order_id",
+      "dst_table": "pizza_runner_orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "runner_orders has one row per order (10 orders); customer_orders has one row per pizza"
+    },
+    {
+      "src_table": "pizza_clean_customer_orders",
+      "src_col": "order_id",
+      "dst_table": "pizza_clean_runner_orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "cleaned pair of the same relationship"
+    },
+    {
+      "src_table": "pizza_get_exclusions",
+      "src_col": "exclusions",
+      "dst_table": "pizza_toppings",
+      "dst_col": "topping_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "exploded exclusion topping ids (2,4,6)"
+    },
+    {
+      "src_table": "pizza_get_extras",
+      "src_col": "extras",
+      "dst_table": "pizza_toppings",
+      "dst_col": "topping_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "exploded extra topping ids (1,4,5)"
+    },
+    {
+      "src_table": "pizza_get_exclusions",
+      "src_col": "order_id",
+      "dst_table": "pizza_clean_runner_orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "order ids; derived from the (clean) customer orders, owner of order_id taken as runner_orders"
+    },
+    {
+      "src_table": "pizza_get_extras",
+      "src_col": "order_id",
+      "dst_table": "pizza_clean_runner_orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "as for get_exclusions"
+    },
+    {
+      "src_table": "trees",
+      "src_col": "zipcode",
+      "dst_table": "income_trees",
+      "dst_col": "zipcode",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "NYC zip codes; income_trees has one row per zipcode (220 rows), trees many"
+    }
+  ],
+  "notes": "Several unrelated datasets: unicorn companies (companies_*), Pizza Runner (pizza_*), NYC trees + income by zip, COVID statistics, and a word list. statistics and word_list have no relationships. exclusions/extras text columns in the customer-order tables are comma lists of topping ids (not listed). pizza_recipes.toppings is also a list. customer_id in pizza orders has no customers table. trees.tree_id/idx are own keys."
+}

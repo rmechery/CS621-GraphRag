@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import graphs from "../data/graphs.json";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const total = (k) => graphs.reduce((s, g) => s + g.stats[k], 0);
+---
+<Base title="Schema graphs: old vs LLM construction">
+  <h1>Old vs LLM graph construction</h1>
+  <p>
+    Each Spider 2.0-lite local database as a graph: tables are nodes, foreign keys are edges.{" "}
+    <b>Old</b> = declared foreign keys plus the name rules (<code>sgraph/construct.py</code>).{" "}
+    <b>LLM</b> = foreign keys written by Claude from each schema (<code>llm_construction/</code>).{" "}
+    Click a database to see the two side by side.
+  </p>
+  <p>
+    <span><span class="swatch shared"></span>in both</span> &nbsp;
+    <span><span class="swatch old"></span>old only</span> &nbsp;
+    <span><span class="swatch llm"></span>LLM only</span>
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Database</th><th class="num">Tables</th><th class="num">Questions</th><th>Declared FKs</th>
+        <th class="num">Old edges</th><th class="num">LLM edges</th><th class="num">In both</th>
+        <th class="num">Old only</th><th class="num">LLM only</th>
+      </tr>
+    </thead>
+    <tbody>
+      {graphs.map((g) => (
+        <tr>
+          <td><a href={`${base}/db/${g.id}/`}>{g.id}</a></td>
+          <td class="num">{g.stats.tables}</td>
+          <td class="num">{g.questions}</td>
+          <td>{g.declared_fks ? "yes" : ""}</td>
+          <td class="num">{g.stats.old_edges}</td>
+          <td class="num">{g.stats.llm_edges}</td>
+          <td class="num">{g.stats.shared}</td>
+          <td class="num">{g.stats.old_only}</td>
+          <td class="num">{g.stats.llm_only}</td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th>All</th><th class="num">{total("tables")}</th><th class="num">{graphs.reduce((s, g) => s + g.questions, 0)}</th><th></th>
+        <th class="num">{total("old_edges")}</th><th class="num">{total("llm_edges")}</th><th class="num">{total("shared")}</th>
+        <th class="num">{total("old_only")}</th><th class="num">{total("llm_only")}</th>
+      </tr>
+    </tfoot>
+  </table>
+</Base>

@@ -1,0 +1,364 @@
+{
+  "db": "bank_sales_trading",
+  "construction": "llm",
+  "stats": {
+    "nodes": 19,
+    "edges": 10,
+    "isolated": 4
+  },
+  "nodes": [
+    {
+      "id": "bitcoin_members",
+      "kind": "table",
+      "columns": [
+        "member_id",
+        "first_name",
+        "region"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "bitcoin_prices",
+      "kind": "table",
+      "columns": [
+        "ticker",
+        "market_date",
+        "price",
+        "open",
+        "high",
+        "low",
+        "volume",
+        "change"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "bitcoin_transactions",
+      "kind": "table",
+      "columns": [
+        "txn_id",
+        "member_id",
+        "ticker",
+        "txn_date",
+        "txn_type",
+        "quantity",
+        "percentage_fee",
+        "txn_time"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "cleaned_weekly_sales",
+      "kind": "table",
+      "columns": [
+        "week_date_formatted",
+        "week_date",
+        "region",
+        "platform",
+        "segment",
+        "customer_type",
+        "transactions",
+        "sales",
+        "week_number",
+        "month_number",
+        "calendar_year",
+        "age_band",
+        "demographic",
+        "avg_transaction"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "customer_nodes",
+      "kind": "table",
+      "columns": [
+        "customer_id",
+        "region_id",
+        "node_id",
+        "start_date",
+        "end_date"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "customer_regions",
+      "kind": "table",
+      "columns": [
+        "region_id",
+        "region_name"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "customer_transactions",
+      "kind": "table",
+      "columns": [
+        "customer_id",
+        "txn_date",
+        "txn_type",
+        "txn_amount"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "interest_map",
+      "kind": "table",
+      "columns": [
+        "id",
+        "interest_name",
+        "interest_summary",
+        "created_at",
+        "last_modified"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "interest_metrics",
+      "kind": "table",
+      "columns": [
+        "_month",
+        "_year",
+        "month_year",
+        "interest_id",
+        "composition",
+        "index_value",
+        "ranking",
+        "percentile_ranking"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "shopping_cart_campaign_identifier",
+      "kind": "table",
+      "columns": [
+        "campaign_id",
+        "products",
+        "campaign_name",
+        "start_date",
+        "end_date"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "shopping_cart_event_identifier",
+      "kind": "table",
+      "columns": [
+        "event_type",
+        "event_name"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "shopping_cart_events",
+      "kind": "table",
+      "columns": [
+        "visit_id",
+        "cookie_id",
+        "page_id",
+        "event_type",
+        "sequence_number",
+        "event_time"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "shopping_cart_page_hierarchy",
+      "kind": "table",
+      "columns": [
+        "page_id",
+        "page_name",
+        "product_category",
+        "product_id"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "shopping_cart_users",
+      "kind": "table",
+      "columns": [
+        "user_id",
+        "cookie_id",
+        "start_date"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "veg_cat",
+      "kind": "table",
+      "columns": [
+        "index",
+        "item_code",
+        "item_name",
+        "category_code",
+        "category_name"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "veg_loss_rate_df",
+      "kind": "table",
+      "columns": [
+        "index",
+        "item_code",
+        "item_name",
+        "loss_rate_%"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "veg_txn_df",
+      "kind": "table",
+      "columns": [
+        "index",
+        "txn_date",
+        "txn_time",
+        "item_code",
+        "qty_sold(kg)",
+        "unit_selling_px_rmb/kg",
+        "sale/return",
+        "discount(%)",
+        "day_of_week"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "veg_whsle_df",
+      "kind": "table",
+      "columns": [
+        "index",
+        "whsle_date",
+        "item_code",
+        "whsle_px_rmb-kg"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "weekly_sales",
+      "kind": "table",
+      "columns": [
+        "week_date",
+        "region",
+        "platform",
+        "segment",
+        "customer_type",
+        "transactions",
+        "sales"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "bitcoin_members",
+      "target": "bitcoin_transactions",
+      "on": [
+        "bitcoin_transactions.member_id = bitcoin_members.member_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customer_nodes",
+      "target": "customer_regions",
+      "on": [
+        "customer_nodes.region_id = customer_regions.region_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customer_nodes",
+      "target": "customer_transactions",
+      "on": [
+        "customer_transactions.customer_id = customer_nodes.customer_id"
+      ],
+      "kinds": [
+        "shared_key"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "interest_map",
+      "target": "interest_metrics",
+      "on": [
+        "interest_metrics.interest_id = interest_map.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "shopping_cart_event_identifier",
+      "target": "shopping_cart_events",
+      "on": [
+        "shopping_cart_events.event_type = shopping_cart_event_identifier.event_type"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "shopping_cart_events",
+      "target": "shopping_cart_page_hierarchy",
+      "on": [
+        "shopping_cart_events.page_id = shopping_cart_page_hierarchy.page_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "shopping_cart_events",
+      "target": "shopping_cart_users",
+      "on": [
+        "shopping_cart_events.cookie_id = shopping_cart_users.cookie_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "veg_cat",
+      "target": "veg_loss_rate_df",
+      "on": [
+        "veg_loss_rate_df.item_code = veg_cat.item_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "veg_cat",
+      "target": "veg_txn_df",
+      "on": [
+        "veg_txn_df.item_code = veg_cat.item_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "veg_cat",
+      "target": "veg_whsle_df",
+      "on": [
+        "veg_whsle_df.item_code = veg_cat.item_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "A bundle of unrelated 'Data with Danny' case studies plus a vegetable-sales dataset; there are no edges between the groups. bitcoin_members.member_id and shopping_cart_users.cookie_id share the same md5-prefix format ('c4ca42') by coincidence; not linked. weekly_sales and cleaned_weekly_sales have no key columns (cleaned is derived from weekly_sales). shopping_cart_page_hierarchy.product_id and shopping_cart_campaign_identifier.products ('1-3' ranges) have no owning product table. bitcoin_prices.ticker / bitcoin_transactions.ticker share BTC/ETH but no table owns tickers and prices are keyed by (ticker, market_date); not listed. veg_* 'index' columns are pandas row numbers."
+}

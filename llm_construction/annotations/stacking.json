@@ -1,0 +1,227 @@
+{
+  "db": "stacking",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "eda",
+      "src_col": "name",
+      "dst_table": "problem",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "problem name ('iris','concrete'); problem.name is the PK"
+    },
+    {
+      "src_table": "feature_importance",
+      "src_col": "name",
+      "dst_table": "problem",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "problem name ('iris','concrete'); problem.name is the PK"
+    },
+    {
+      "src_table": "model",
+      "src_col": "name",
+      "dst_table": "problem",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "problem name ('iris','concrete'); problem.name is the PK"
+    },
+    {
+      "src_table": "model_importance",
+      "src_col": "name",
+      "dst_table": "problem",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "problem name ('iris','concrete'); problem.name is the PK"
+    },
+    {
+      "src_table": "model_score",
+      "src_col": "name",
+      "dst_table": "problem",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "problem name ('iris','concrete'); problem.name is the PK"
+    },
+    {
+      "src_table": "solution",
+      "src_col": "name",
+      "dst_table": "problem",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "problem name ('iris','concrete'); problem.name is the PK"
+    },
+    {
+      "src_table": "model",
+      "src_col": "name",
+      "dst_table": "solution",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": "model_solution",
+      "confidence": "medium",
+      "reason": "a model step belongs to a solution version; (name, version) should be unique in solution (101 rows, as many as solution_ext groups)"
+    },
+    {
+      "src_table": "model",
+      "src_col": "version",
+      "dst_table": "solution",
+      "dst_col": "version",
+      "kind": "fk",
+      "group": "model_solution",
+      "confidence": "medium",
+      "reason": "a model step belongs to a solution version; (name, version) should be unique in solution (101 rows, as many as solution_ext groups)"
+    },
+    {
+      "src_table": "eda",
+      "src_col": "name",
+      "dst_table": "solution",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": "eda_solution",
+      "confidence": "low",
+      "reason": "feature analysis per solution version; uniqueness of (name, version) in solution not verified"
+    },
+    {
+      "src_table": "eda",
+      "src_col": "version",
+      "dst_table": "solution",
+      "dst_col": "version",
+      "kind": "fk",
+      "group": "eda_solution",
+      "confidence": "low",
+      "reason": "feature analysis per solution version; uniqueness of (name, version) in solution not verified"
+    },
+    {
+      "src_table": "model_score",
+      "src_col": "name",
+      "dst_table": "model",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": "ms_model",
+      "confidence": "low",
+      "reason": "scores per (name, version, step); model appears to have one row per step (303 rows) but uniqueness not verified"
+    },
+    {
+      "src_table": "model_score",
+      "src_col": "version",
+      "dst_table": "model",
+      "dst_col": "version",
+      "kind": "fk",
+      "group": "ms_model",
+      "confidence": "low",
+      "reason": "scores per (name, version, step); model appears to have one row per step (303 rows) but uniqueness not verified"
+    },
+    {
+      "src_table": "model_score",
+      "src_col": "step",
+      "dst_table": "model",
+      "dst_col": "step",
+      "kind": "fk",
+      "group": "ms_model",
+      "confidence": "low",
+      "reason": "scores per (name, version, step); model appears to have one row per step (303 rows) but uniqueness not verified"
+    },
+    {
+      "src_table": "model_importance",
+      "src_col": "name",
+      "dst_table": "model",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": "mi_model",
+      "confidence": "low",
+      "reason": "as for model_score"
+    },
+    {
+      "src_table": "model_importance",
+      "src_col": "version",
+      "dst_table": "model",
+      "dst_col": "version",
+      "kind": "fk",
+      "group": "mi_model",
+      "confidence": "low",
+      "reason": "as for model_score"
+    },
+    {
+      "src_table": "model_importance",
+      "src_col": "step",
+      "dst_table": "model",
+      "dst_col": "step",
+      "kind": "fk",
+      "group": "mi_model",
+      "confidence": "low",
+      "reason": "as for model_score"
+    },
+    {
+      "src_table": "feature_importance",
+      "src_col": "name",
+      "dst_table": "model",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": "fi_model",
+      "confidence": "low",
+      "reason": "as for model_score"
+    },
+    {
+      "src_table": "feature_importance",
+      "src_col": "version",
+      "dst_table": "model",
+      "dst_col": "version",
+      "kind": "fk",
+      "group": "fi_model",
+      "confidence": "low",
+      "reason": "as for model_score"
+    },
+    {
+      "src_table": "feature_importance",
+      "src_col": "step",
+      "dst_table": "model",
+      "dst_col": "step",
+      "kind": "fk",
+      "group": "fi_model",
+      "confidence": "low",
+      "reason": "as for model_score"
+    },
+    {
+      "src_table": "solution_ext",
+      "src_col": "name",
+      "dst_table": "problem",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes model.name through"
+    },
+    {
+      "src_table": "stack_ok",
+      "src_col": "name",
+      "dst_table": "problem",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes model_score.name through"
+    },
+    {
+      "src_table": "stack_ok_score",
+      "src_col": "name",
+      "dst_table": "problem",
+      "dst_col": "name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "view passes model_score.name through"
+    }
+  ],
+  "notes": "ML experiment log keyed by problem name, version and step. Only problem has a declared key; the composite edges to solution and model are inferred from the naming and row counts and are medium/low. model_score.model and model_importance.model are estimator codes ('DTCG', 'Stack') with no owning table. eda.feature / feature_importance.feature have no owner either. View version/step columns are not listed separately."
+}

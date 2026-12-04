@@ -1,0 +1,97 @@
+{
+  "db": "Airlines",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "boarding_passes",
+      "src_col": "ticket_no",
+      "dst_table": "ticket_flights",
+      "dst_col": "ticket_no",
+      "kind": "fk",
+      "group": "bp_tf",
+      "confidence": "high",
+      "reason": "a boarding pass is issued for one ticket segment; (ticket_no, flight_id) is the key of ticket_flights"
+    },
+    {
+      "src_table": "boarding_passes",
+      "src_col": "flight_id",
+      "dst_table": "ticket_flights",
+      "dst_col": "flight_id",
+      "kind": "fk",
+      "group": "bp_tf",
+      "confidence": "high",
+      "reason": "a boarding pass is issued for one ticket segment; (ticket_no, flight_id) is the key of ticket_flights"
+    },
+    {
+      "src_table": "flights",
+      "src_col": "departure_airport",
+      "dst_table": "airports_data",
+      "dst_col": "airport_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "3-letter airport codes (DME, VKO, SVO)"
+    },
+    {
+      "src_table": "flights",
+      "src_col": "arrival_airport",
+      "dst_table": "airports_data",
+      "dst_col": "airport_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "3-letter airport codes"
+    },
+    {
+      "src_table": "flights",
+      "src_col": "aircraft_code",
+      "dst_table": "aircrafts_data",
+      "dst_col": "aircraft_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "aircraft codes ('319','CR2','763') match aircrafts_data"
+    },
+    {
+      "src_table": "seats",
+      "src_col": "aircraft_code",
+      "dst_table": "aircrafts_data",
+      "dst_col": "aircraft_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "seat map per aircraft model"
+    },
+    {
+      "src_table": "ticket_flights",
+      "src_col": "ticket_no",
+      "dst_table": "tickets",
+      "dst_col": "ticket_no",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "13-digit ticket numbers"
+    },
+    {
+      "src_table": "ticket_flights",
+      "src_col": "flight_id",
+      "dst_table": "flights",
+      "dst_col": "flight_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "flight_id is the id of flights"
+    },
+    {
+      "src_table": "tickets",
+      "src_col": "book_ref",
+      "dst_table": "bookings",
+      "dst_col": "book_ref",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "6-char booking reference"
+    }
+  ],
+  "notes": "Postgres 'demo' airline schema. boarding_passes.ticket_no/flight_id point at ticket_flights (the composite owner), not separately at tickets and flights. boarding_passes.seat_no is not given an edge to seats: seats is keyed by (aircraft_code, seat_no) and boarding_passes has no aircraft_code. tickets.passenger_id has no owning table."
+}

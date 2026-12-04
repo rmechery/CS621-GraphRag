@@ -20,9 +20,14 @@ scripts/download_data.sh   # skip if data/spider2 is already there
 | `sgraph/construct.py` | graph construction: declared / name / value edges, `build_graph`, `VARIANTS` |
 | `sgraph/connect.py` | `steiner_connect`, `khop`, `ranked_khop` |
 | `sgraph/metrics.py` | recall, precision, P/R/F1, components, `steiner_extra`, path length |
+| `sgraph/annotations.py` | load the LLM construction: FK annotations and graphs (`load_llm_graph`) |
+| `scripts/e1_edges.py` | E1 / RQ1a: edge precision/recall of each construction vs declared FKs and vs the LLM construction |
+| `llm_construction/` | LLM-built foreign keys (`annotations/`) and graphs (`graphs/`) for all 30 DBs, the E1 reference |
+| `notebooks/` | experiment results with figures (`e1_edges.ipynb`), read from `results/` |
+| `viewer/` | static site (Astro) comparing the old and LLM graph of each database, for GitHub Pages |
 | `tests/` | unit tests on in-memory fixtures + checks on the real data |
 
-Not built yet (blueprint §4): `embed.py`, `render.py`, `sql_eval.py`, and the `scripts/e1`–`e5` experiments.
+Not built yet (blueprint §4): `embed.py`, `render.py`, `sql_eval.py`, and the `scripts/e2`–`e5` experiments.
 `value_discover` in `construct.py` is a TODO stub.
 
 ## Data

@@ -1,0 +1,187 @@
+{
+  "db": "school_scheduling",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "Categories",
+      "src_col": "DepartmentID",
+      "dst_table": "Departments",
+      "dst_col": "DepartmentID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "category belongs to a department (1-5)"
+    },
+    {
+      "src_table": "Class_Rooms",
+      "src_col": "BuildingCode",
+      "dst_table": "Buildings",
+      "dst_col": "BuildingCode",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "building codes ('LB','AS','TB')"
+    },
+    {
+      "src_table": "Classes",
+      "src_col": "SubjectID",
+      "dst_table": "Subjects",
+      "dst_col": "SubjectID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "class is a section of a subject"
+    },
+    {
+      "src_table": "Classes",
+      "src_col": "ClassRoomID",
+      "dst_table": "Class_Rooms",
+      "dst_col": "ClassRoomID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "room ids (1231, 1619)"
+    },
+    {
+      "src_table": "Departments",
+      "src_col": "DeptChair",
+      "dst_table": "Staff",
+      "dst_col": "StaffID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "chair is a staff member (980xx); could also point to Faculty"
+    },
+    {
+      "src_table": "Faculty",
+      "src_col": "StaffID",
+      "dst_table": "Staff",
+      "dst_col": "StaffID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Faculty is a subtype of Staff (24 of 27 staff), shared PK"
+    },
+    {
+      "src_table": "Faculty_Categories",
+      "src_col": "StaffID",
+      "dst_table": "Faculty",
+      "dst_col": "StaffID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: faculty member"
+    },
+    {
+      "src_table": "Faculty_Categories",
+      "src_col": "CategoryID",
+      "dst_table": "Categories",
+      "dst_col": "CategoryID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: category code ('ART')"
+    },
+    {
+      "src_table": "Faculty_Classes",
+      "src_col": "ClassID",
+      "dst_table": "Classes",
+      "dst_col": "ClassID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: class"
+    },
+    {
+      "src_table": "Faculty_Classes",
+      "src_col": "StaffID",
+      "dst_table": "Faculty",
+      "dst_col": "StaffID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: teaching faculty"
+    },
+    {
+      "src_table": "Faculty_Subjects",
+      "src_col": "StaffID",
+      "dst_table": "Faculty",
+      "dst_col": "StaffID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: faculty"
+    },
+    {
+      "src_table": "Faculty_Subjects",
+      "src_col": "SubjectID",
+      "dst_table": "Subjects",
+      "dst_col": "SubjectID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge: subject"
+    },
+    {
+      "src_table": "Student_Schedules",
+      "src_col": "StudentID",
+      "dst_table": "Students",
+      "dst_col": "StudentID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "student (1001+)"
+    },
+    {
+      "src_table": "Student_Schedules",
+      "src_col": "ClassID",
+      "dst_table": "Classes",
+      "dst_col": "ClassID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "class (1000+)"
+    },
+    {
+      "src_table": "Student_Schedules",
+      "src_col": "ClassStatus",
+      "dst_table": "Student_Class_Status",
+      "dst_col": "ClassStatus",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "status lookup 1-3"
+    },
+    {
+      "src_table": "Students",
+      "src_col": "StudMajor",
+      "dst_table": "Majors",
+      "dst_col": "MajorID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "major ids 1-7"
+    },
+    {
+      "src_table": "Subjects",
+      "src_col": "CategoryID",
+      "dst_table": "Categories",
+      "dst_col": "CategoryID",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "category codes ('ACC','BUS')"
+    },
+    {
+      "src_table": "Subjects",
+      "src_col": "SubjectPreReq",
+      "dst_table": "Subjects",
+      "dst_col": "SubjectCode",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "self-reference: prerequisite given as a subject code ('ACC 210'); SubjectCode is unique in Subjects"
+    }
+  ],
+  "notes": "SQL Queries for Mere Mortals school-scheduling schema. Faculty_* bridge tables point at Faculty (the subtype) rather than Staff; the reviewer may prefer Staff. StudentID (1001+) and ClassID (1000+) ranges overlap but are unrelated."
+}

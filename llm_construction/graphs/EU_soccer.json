@@ -1,0 +1,428 @@
+{
+  "db": "EU_soccer",
+  "construction": "llm",
+  "stats": {
+    "nodes": 8,
+    "edges": 8,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "Country",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "League",
+      "kind": "table",
+      "columns": [
+        "id",
+        "country_id",
+        "name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Match",
+      "kind": "table",
+      "columns": [
+        "id",
+        "country_id",
+        "league_id",
+        "season",
+        "stage",
+        "date",
+        "match_api_id",
+        "home_team_api_id",
+        "away_team_api_id",
+        "home_team_goal",
+        "away_team_goal",
+        "home_player_X1",
+        "home_player_X2",
+        "home_player_X3",
+        "home_player_X4",
+        "home_player_X5",
+        "home_player_X6",
+        "home_player_X7",
+        "home_player_X8",
+        "home_player_X9",
+        "home_player_X10",
+        "home_player_X11",
+        "away_player_X1",
+        "away_player_X2",
+        "away_player_X3",
+        "away_player_X4",
+        "away_player_X5",
+        "away_player_X6",
+        "away_player_X7",
+        "away_player_X8",
+        "away_player_X9",
+        "away_player_X10",
+        "away_player_X11",
+        "home_player_Y1",
+        "home_player_Y2",
+        "home_player_Y3",
+        "home_player_Y4",
+        "home_player_Y5",
+        "home_player_Y6",
+        "home_player_Y7",
+        "home_player_Y8",
+        "home_player_Y9",
+        "home_player_Y10",
+        "home_player_Y11",
+        "away_player_Y1",
+        "away_player_Y2",
+        "away_player_Y3",
+        "away_player_Y4",
+        "away_player_Y5",
+        "away_player_Y6",
+        "away_player_Y7",
+        "away_player_Y8",
+        "away_player_Y9",
+        "away_player_Y10",
+        "away_player_Y11",
+        "home_player_1",
+        "home_player_2",
+        "home_player_3",
+        "home_player_4",
+        "home_player_5",
+        "home_player_6",
+        "home_player_7",
+        "home_player_8",
+        "home_player_9",
+        "home_player_10",
+        "home_player_11",
+        "away_player_1",
+        "away_player_2",
+        "away_player_3",
+        "away_player_4",
+        "away_player_5",
+        "away_player_6",
+        "away_player_7",
+        "away_player_8",
+        "away_player_9",
+        "away_player_10",
+        "away_player_11",
+        "goal",
+        "shoton",
+        "shotoff",
+        "foulcommit",
+        "card",
+        "cross",
+        "corner",
+        "possession",
+        "B365H",
+        "B365D",
+        "B365A",
+        "BWH",
+        "BWD",
+        "BWA",
+        "IWH",
+        "IWD",
+        "IWA",
+        "LBH",
+        "LBD",
+        "LBA",
+        "PSH",
+        "PSD",
+        "PSA",
+        "WHH",
+        "WHD",
+        "WHA",
+        "SJH",
+        "SJD",
+        "SJA",
+        "VCH",
+        "VCD",
+        "VCA",
+        "GBH",
+        "GBD",
+        "GBA",
+        "BSH",
+        "BSD",
+        "BSA"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Player",
+      "kind": "table",
+      "columns": [
+        "id",
+        "player_api_id",
+        "player_name",
+        "player_fifa_api_id",
+        "birthday",
+        "height",
+        "weight"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Player_Attributes",
+      "kind": "table",
+      "columns": [
+        "id",
+        "player_fifa_api_id",
+        "player_api_id",
+        "date",
+        "overall_rating",
+        "potential",
+        "preferred_foot",
+        "attacking_work_rate",
+        "defensive_work_rate",
+        "crossing",
+        "finishing",
+        "heading_accuracy",
+        "short_passing",
+        "volleys",
+        "dribbling",
+        "curve",
+        "free_kick_accuracy",
+        "long_passing",
+        "ball_control",
+        "acceleration",
+        "sprint_speed",
+        "agility",
+        "reactions",
+        "balance",
+        "shot_power",
+        "jumping",
+        "stamina",
+        "strength",
+        "long_shots",
+        "aggression",
+        "interceptions",
+        "positioning",
+        "vision",
+        "penalties",
+        "marking",
+        "standing_tackle",
+        "sliding_tackle",
+        "gk_diving",
+        "gk_handling",
+        "gk_kicking",
+        "gk_positioning",
+        "gk_reflexes"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Team",
+      "kind": "table",
+      "columns": [
+        "id",
+        "team_api_id",
+        "team_fifa_api_id",
+        "team_long_name",
+        "team_short_name"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "Team_Attributes",
+      "kind": "table",
+      "columns": [
+        "id",
+        "team_fifa_api_id",
+        "team_api_id",
+        "date",
+        "buildUpPlaySpeed",
+        "buildUpPlaySpeedClass",
+        "buildUpPlayDribbling",
+        "buildUpPlayDribblingClass",
+        "buildUpPlayPassing",
+        "buildUpPlayPassingClass",
+        "buildUpPlayPositioningClass",
+        "chanceCreationPassing",
+        "chanceCreationPassingClass",
+        "chanceCreationCrossing",
+        "chanceCreationCrossingClass",
+        "chanceCreationShooting",
+        "chanceCreationShootingClass",
+        "chanceCreationPositioningClass",
+        "defencePressure",
+        "defencePressureClass",
+        "defenceAggression",
+        "defenceAggressionClass",
+        "defenceTeamWidth",
+        "defenceTeamWidthClass",
+        "defenceDefenderLineClass"
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "id": "match_view",
+      "kind": "view",
+      "columns": [
+        "id",
+        "league",
+        "season",
+        "match_api_id",
+        "home_team",
+        "away_team",
+        "home_team_goal",
+        "away_team_goal",
+        "home_gk",
+        "home_center_back_1",
+        "home_center_back_2",
+        "home_right_back",
+        "home_left_back",
+        "home_midfield_1",
+        "home_midfield_2",
+        "home_midfield_3",
+        "home_midfield_4",
+        "home_second_forward",
+        "home_center_forward",
+        "away_gk",
+        "away_center_back_1",
+        "away_center_back_2",
+        "away_right_back",
+        "away_left_back",
+        "away_midfield_1",
+        "away_midfield_2",
+        "away_midfield_3",
+        "away_midfield_4",
+        "away_second_forward",
+        "away_center_forward",
+        "goal",
+        "card"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "Country",
+      "target": "League",
+      "on": [
+        "League.country_id = Country.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Country",
+      "target": "Match",
+      "on": [
+        "Match.country_id = Country.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "League",
+      "target": "Match",
+      "on": [
+        "Match.league_id = League.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Match",
+      "target": "Player",
+      "on": [
+        "Match.home_player_1 = Player.player_api_id",
+        "Match.home_player_2 = Player.player_api_id",
+        "Match.home_player_3 = Player.player_api_id",
+        "Match.home_player_4 = Player.player_api_id",
+        "Match.home_player_5 = Player.player_api_id",
+        "Match.home_player_6 = Player.player_api_id",
+        "Match.home_player_7 = Player.player_api_id",
+        "Match.home_player_8 = Player.player_api_id",
+        "Match.home_player_9 = Player.player_api_id",
+        "Match.home_player_10 = Player.player_api_id",
+        "Match.home_player_11 = Player.player_api_id",
+        "Match.away_player_1 = Player.player_api_id",
+        "Match.away_player_2 = Player.player_api_id",
+        "Match.away_player_3 = Player.player_api_id",
+        "Match.away_player_4 = Player.player_api_id",
+        "Match.away_player_5 = Player.player_api_id",
+        "Match.away_player_6 = Player.player_api_id",
+        "Match.away_player_7 = Player.player_api_id",
+        "Match.away_player_8 = Player.player_api_id",
+        "Match.away_player_9 = Player.player_api_id",
+        "Match.away_player_10 = Player.player_api_id",
+        "Match.away_player_11 = Player.player_api_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Match",
+      "target": "Team",
+      "on": [
+        "Match.home_team_api_id = Team.team_api_id",
+        "Match.away_team_api_id = Team.team_api_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Match",
+      "target": "match_view",
+      "on": [
+        "match_view.id = Match.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "Player",
+      "target": "Player_Attributes",
+      "on": [
+        "Player_Attributes.player_api_id = Player.player_api_id",
+        "Player_Attributes.player_fifa_api_id = Player.player_fifa_api_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Team",
+      "target": "Team_Attributes",
+      "on": [
+        "Team_Attributes.team_api_id = Team.team_api_id",
+        "Team_Attributes.team_fifa_api_id = Team.team_fifa_api_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "Kaggle European Soccer database. Match.home/away_player_X1..Y11 are pitch coordinates (not FKs); home/away_player_1..11 are player_api_ids, as the match_view definition shows. match_view.match_api_id is also Match.match_api_id passed through; only id was listed. The other view columns are names, not keys. Match.goal/card/etc. are XML blobs."
+}

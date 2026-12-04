@@ -1,0 +1,117 @@
+{
+  "db": "E_commerce",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "orders",
+      "src_col": "customer_id",
+      "dst_table": "customers",
+      "dst_col": "customer_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "one customer_id per order; Olist hashed ids"
+    },
+    {
+      "src_table": "order_items",
+      "src_col": "order_id",
+      "dst_table": "orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "order lines to orders"
+    },
+    {
+      "src_table": "order_items",
+      "src_col": "product_id",
+      "dst_table": "products",
+      "dst_col": "product_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "hashed product ids"
+    },
+    {
+      "src_table": "order_items",
+      "src_col": "seller_id",
+      "dst_table": "sellers",
+      "dst_col": "seller_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "hashed seller ids"
+    },
+    {
+      "src_table": "order_payments",
+      "src_col": "order_id",
+      "dst_table": "orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "payments per order"
+    },
+    {
+      "src_table": "order_reviews",
+      "src_col": "order_id",
+      "dst_table": "orders",
+      "dst_col": "order_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "reviews per order"
+    },
+    {
+      "src_table": "products",
+      "src_col": "product_category_name",
+      "dst_table": "product_category_name_translation",
+      "dst_col": "product_category_name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Portuguese category names match the translation key; a few categories may be missing from the 71 rows"
+    },
+    {
+      "src_table": "leads_closed",
+      "src_col": "mql_id",
+      "dst_table": "leads_qualified",
+      "dst_col": "mql_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Olist marketing funnel: a closed deal is a qualified lead (842 of 8000)"
+    },
+    {
+      "src_table": "leads_closed",
+      "src_col": "seller_id",
+      "dst_table": "sellers",
+      "dst_col": "seller_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "closed lead becomes a seller; in the Olist funnel dataset only part of these seller_ids appear in sellers"
+    },
+    {
+      "src_table": "customers",
+      "src_col": "customer_zip_code_prefix",
+      "dst_table": "geolocation",
+      "dst_col": "geolocation_zip_code_prefix",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "low",
+      "reason": "zip prefixes join to geolocation, which has many rows per prefix; no owning table"
+    },
+    {
+      "src_table": "sellers",
+      "src_col": "seller_zip_code_prefix",
+      "dst_table": "geolocation",
+      "dst_col": "geolocation_zip_code_prefix",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "low",
+      "reason": "same as customers; many-to-many"
+    }
+  ],
+  "notes": "Olist e-commerce plus the Olist marketing-funnel tables (leads_qualified, leads_closed). sdr_id, sr_id (sales reps) and landing_page_id have no owning tables. customer_unique_id has no owner. review_id is not referenced."
+}

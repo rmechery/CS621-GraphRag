@@ -1,0 +1,238 @@
+{
+  "db": "electronic_sales",
+  "construction": "llm",
+  "stats": {
+    "nodes": 9,
+    "edges": 9,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "customers",
+      "kind": "table",
+      "columns": [
+        "index",
+        "customer_id",
+        "customer_unique_id",
+        "customer_zip_code_prefix",
+        "customer_city",
+        "customer_state"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "geolocation",
+      "kind": "table",
+      "columns": [
+        "index",
+        "geolocation_zip_code_prefix",
+        "geolocation_lat",
+        "geolocation_lng",
+        "geolocation_city",
+        "geolocation_state"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "order_items",
+      "kind": "table",
+      "columns": [
+        "index",
+        "order_id",
+        "order_item_id",
+        "product_id",
+        "seller_id",
+        "shipping_limit_date",
+        "price",
+        "freight_value"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "order_payments",
+      "kind": "table",
+      "columns": [
+        "index",
+        "order_id",
+        "payment_sequential",
+        "payment_type",
+        "payment_installments",
+        "payment_value"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "order_reviews",
+      "kind": "table",
+      "columns": [
+        "index",
+        "review_id",
+        "order_id",
+        "review_score",
+        "review_comment_title",
+        "review_comment_message",
+        "review_creation_date",
+        "review_answer_timestamp"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "orders",
+      "kind": "table",
+      "columns": [
+        "index",
+        "order_id",
+        "customer_id",
+        "order_status",
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "product_category_name_translation",
+      "kind": "table",
+      "columns": [
+        "index",
+        "product_category_name",
+        "product_category_name_english"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "products",
+      "kind": "table",
+      "columns": [
+        "index",
+        "product_id",
+        "product_category_name",
+        "product_name_lenght",
+        "product_description_lenght",
+        "product_photos_qty",
+        "product_weight_g",
+        "product_length_cm",
+        "product_height_cm",
+        "product_width_cm"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "sellers",
+      "kind": "table",
+      "columns": [
+        "index",
+        "seller_id",
+        "seller_zip_code_prefix",
+        "seller_city",
+        "seller_state"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "customers",
+      "target": "geolocation",
+      "on": [
+        "customers.customer_zip_code_prefix = geolocation.geolocation_zip_code_prefix"
+      ],
+      "kinds": [
+        "shared_key"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "customers",
+      "target": "orders",
+      "on": [
+        "orders.customer_id = customers.customer_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "geolocation",
+      "target": "sellers",
+      "on": [
+        "sellers.seller_zip_code_prefix = geolocation.geolocation_zip_code_prefix"
+      ],
+      "kinds": [
+        "shared_key"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "order_items",
+      "target": "orders",
+      "on": [
+        "order_items.order_id = orders.order_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "order_items",
+      "target": "products",
+      "on": [
+        "order_items.product_id = products.product_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "order_items",
+      "target": "sellers",
+      "on": [
+        "order_items.seller_id = sellers.seller_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "order_payments",
+      "target": "orders",
+      "on": [
+        "order_payments.order_id = orders.order_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "order_reviews",
+      "target": "orders",
+      "on": [
+        "order_reviews.order_id = orders.order_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "product_category_name_translation",
+      "target": "products",
+      "on": [
+        "products.product_category_name = product_category_name_translation.product_category_name"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "self_references": [],
+  "notes": "Olist again, with pandas 'index' columns on every table (row numbers, not FKs). Same edges as E_commerce / Brazilian_E_Commerce."
+}

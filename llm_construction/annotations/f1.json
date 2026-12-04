@@ -1,0 +1,527 @@
+{
+  "db": "f1",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "constructor_results",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "constructor_results",
+      "src_col": "constructor_id",
+      "dst_table": "constructors",
+      "dst_col": "constructor_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast constructor id"
+    },
+    {
+      "src_table": "constructor_standings",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "constructor_standings",
+      "src_col": "constructor_id",
+      "dst_table": "constructors",
+      "dst_col": "constructor_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast constructor id"
+    },
+    {
+      "src_table": "driver_standings",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "driver_standings",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "driver_standings_ext",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "driver_standings_ext",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "lap_positions",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "lap_positions",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "lap_time_stats",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "lap_time_stats",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "lap_times",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "lap_times",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "lap_times_ext",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "lap_times_ext",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "pit_stops",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "pit_stops",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "qualifying",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "qualifying",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "qualifying",
+      "src_col": "constructor_id",
+      "dst_table": "constructors",
+      "dst_col": "constructor_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast constructor id"
+    },
+    {
+      "src_table": "races",
+      "src_col": "circuit_id",
+      "dst_table": "circuits",
+      "dst_col": "circuit_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "race venue"
+    },
+    {
+      "src_table": "races",
+      "src_col": "year",
+      "dst_table": "seasons",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "season year; seasons.year is the PK"
+    },
+    {
+      "src_table": "races_ext",
+      "src_col": "circuit_id",
+      "dst_table": "circuits",
+      "dst_col": "circuit_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "extended copy of races"
+    },
+    {
+      "src_table": "races_ext",
+      "src_col": "year",
+      "dst_table": "seasons",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "season year; seasons.year is the PK"
+    },
+    {
+      "src_table": "results",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "results",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "results",
+      "src_col": "constructor_id",
+      "dst_table": "constructors",
+      "dst_col": "constructor_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast constructor id"
+    },
+    {
+      "src_table": "results",
+      "src_col": "status_id",
+      "dst_table": "status",
+      "dst_col": "status_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "finishing status lookup"
+    },
+    {
+      "src_table": "sprint_results",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "sprint_results",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "sprint_results",
+      "src_col": "constructor_id",
+      "dst_table": "constructors",
+      "dst_col": "constructor_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Ergast constructor id"
+    },
+    {
+      "src_table": "sprint_results",
+      "src_col": "status_id",
+      "dst_table": "status",
+      "dst_col": "status_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "finishing status lookup"
+    },
+    {
+      "src_table": "retirements",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast race id"
+    },
+    {
+      "src_table": "retirements",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "retirements",
+      "src_col": "status_id",
+      "dst_table": "status",
+      "dst_col": "status_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "finishing status lookup"
+    },
+    {
+      "src_table": "drives",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "drives",
+      "src_col": "constructor_id",
+      "dst_table": "constructors",
+      "dst_col": "constructor_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast constructor id"
+    },
+    {
+      "src_table": "drives",
+      "src_col": "year",
+      "dst_table": "seasons",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "season year; seasons.year is the PK"
+    },
+    {
+      "src_table": "team_driver_ranks",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast driver id"
+    },
+    {
+      "src_table": "team_driver_ranks",
+      "src_col": "constructor_id",
+      "dst_table": "constructors",
+      "dst_col": "constructor_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Ergast constructor id"
+    },
+    {
+      "src_table": "team_driver_ranks",
+      "src_col": "year",
+      "dst_table": "seasons",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "season year; seasons.year is the PK"
+    },
+    {
+      "src_table": "liveries",
+      "src_col": "constructor_ref",
+      "dst_table": "constructors",
+      "dst_col": "constructor_ref",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "constructor_ref ('alfa','alpine') is unique in constructors; liveries keyed by it"
+    },
+    {
+      "src_table": "short_constructor_names",
+      "src_col": "constructor_ref",
+      "dst_table": "constructors",
+      "dst_col": "constructor_ref",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "lookup of short names by constructor_ref"
+    },
+    {
+      "src_table": "tdr_overrides",
+      "src_col": "constructor_ref",
+      "dst_table": "constructors",
+      "dst_col": "constructor_ref",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "constructor ref ('toyota','mclaren')"
+    },
+    {
+      "src_table": "tdr_overrides",
+      "src_col": "driver_ref",
+      "dst_table": "drivers",
+      "dst_col": "driver_ref",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "driver ref ('trulli'); driver_ref unique in drivers"
+    },
+    {
+      "src_table": "tdr_overrides",
+      "src_col": "year",
+      "dst_table": "seasons",
+      "dst_col": "year",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "season year; seasons.year is the PK"
+    },
+    {
+      "src_table": "races",
+      "src_col": "name",
+      "dst_table": "short_grand_prix_names",
+      "dst_col": "full_name",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "race names ('Australian Grand Prix') match the PK of short_grand_prix_names; a name lookup rather than an id"
+    },
+    {
+      "src_table": "circuits_ext",
+      "src_col": "circuit_id",
+      "dst_table": "circuits",
+      "dst_col": "circuit_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "one-to-one extended copy of circuits"
+    },
+    {
+      "src_table": "constructors_ext",
+      "src_col": "constructor_id",
+      "dst_table": "constructors",
+      "dst_col": "constructor_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "one-to-one extended copy of constructors"
+    },
+    {
+      "src_table": "drivers_ext",
+      "src_col": "driver_id",
+      "dst_table": "drivers",
+      "dst_col": "driver_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "one-to-one extended copy of drivers"
+    },
+    {
+      "src_table": "races_ext",
+      "src_col": "race_id",
+      "dst_table": "races",
+      "dst_col": "race_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "low",
+      "reason": "one-to-one extended copy of races"
+    }
+  ],
+  "notes": "Ergast F1 database plus Spider-added derived tables (*_ext, drives, lap_positions, lap_time_stats, retirements, team_driver_ranks, liveries, short_* names, tdr_overrides). Derived-table edges are medium; the *_ext -> base one-to-one edges are low (they are copies, not references); drop them if copies should not count. team_driver_ranks.constructor_ref/driver_ref duplicate the id columns and were not listed separately. Note drivers.dob/nationality/url samples are shifted by one column (data quality). drives.drive_id is a sequence within a driver-season, not a key. lap_times/pit_stops could also join results on (race_id, driver_id) but results is not guaranteed unique on that pair; not listed."
+}

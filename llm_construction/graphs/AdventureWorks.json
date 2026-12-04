@@ -1,0 +1,381 @@
+{
+  "db": "AdventureWorks",
+  "construction": "llm",
+  "stats": {
+    "nodes": 13,
+    "edges": 14,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "SalesPersonQuotaHistory",
+      "kind": "table",
+      "columns": [
+        "BusinessEntityID",
+        "QuotaDate",
+        "SalesQuota",
+        "rowguid",
+        "ModifiedDate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "countryregioncurrency",
+      "kind": "table",
+      "columns": [
+        "countryregioncode",
+        "currencycode",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "currencyrate",
+      "kind": "table",
+      "columns": [
+        "currencyrateid",
+        "currencyratedate",
+        "fromcurrencycode",
+        "tocurrencycode",
+        "averagerate",
+        "endofdayrate",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "product",
+      "kind": "table",
+      "columns": [
+        "productid",
+        "NAME",
+        "productnumber",
+        "makeflag",
+        "finishedgoodsflag",
+        "color",
+        "safetystocklevel",
+        "reorderpoint",
+        "standardcost",
+        "listprice",
+        "size",
+        "sizeunitmeasurecode",
+        "weightunitmeasurecode",
+        "weight",
+        "daystomanufacture",
+        "productline",
+        "class",
+        "style",
+        "productsubcategoryid",
+        "productmodelid",
+        "sellstartdate",
+        "sellenddate",
+        "discontinueddate",
+        "rowguid",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "productcategory",
+      "kind": "table",
+      "columns": [
+        "productcategoryid",
+        "name",
+        "rowguid",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "productdescription",
+      "kind": "table",
+      "columns": [
+        "productdescriptionid",
+        "description",
+        "rowguid",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "productmodelproductdescriptionculture",
+      "kind": "table",
+      "columns": [
+        "productmodelid",
+        "productdescriptionid",
+        "cultureid",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "productreview",
+      "kind": "table",
+      "columns": [
+        "productreviewid",
+        "productid",
+        "reviewername",
+        "reviewdate",
+        "emailaddress",
+        "rating",
+        "comments",
+        "modifeddate",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "productsubcategory",
+      "kind": "table",
+      "columns": [
+        "productsubcategoryid",
+        "productcategoryid",
+        "name",
+        "rowguid",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "salesorderdetail",
+      "kind": "table",
+      "columns": [
+        "salesorderid",
+        "salesorderdetailid",
+        "carriertrackingnumber",
+        "orderqty",
+        "productid",
+        "specialofferid",
+        "unitprice",
+        "unitpricediscount",
+        "rowguid",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "salesorderheader",
+      "kind": "table",
+      "columns": [
+        "salesorderid",
+        "revisionnumber",
+        "orderdate",
+        "duedate",
+        "shipdate",
+        "STATUS",
+        "onlineorderflag",
+        "purchaseordernumber",
+        "accountnumber",
+        "customerid",
+        "salespersonid",
+        "territoryid",
+        "billtoaddressid",
+        "shiptoaddressid",
+        "shipmethodid",
+        "creditcardid",
+        "creditcardapprovalcode",
+        "currencyrateid",
+        "subtotal",
+        "taxamt",
+        "freight",
+        "totaldue",
+        "comment",
+        "rowguid",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "salesperson",
+      "kind": "table",
+      "columns": [
+        "businessentityid",
+        "territoryid",
+        "salesquota",
+        "bonus",
+        "commissionpct",
+        "salesytd",
+        "saleslastyear",
+        "rowguid",
+        "modifieddate"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "salesterritory",
+      "kind": "table",
+      "columns": [
+        "territoryid",
+        "name",
+        "countryregioncode",
+        "group",
+        "salesytd",
+        "saleslastyear",
+        "costytd",
+        "costlastyear",
+        "rowguid",
+        "modifieddate"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "SalesPersonQuotaHistory",
+      "target": "salesperson",
+      "on": [
+        "SalesPersonQuotaHistory.BusinessEntityID = salesperson.businessentityid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "countryregioncurrency",
+      "target": "currencyrate",
+      "on": [
+        "currencyrate.tocurrencycode = countryregioncurrency.currencycode",
+        "currencyrate.fromcurrencycode = countryregioncurrency.currencycode"
+      ],
+      "kinds": [
+        "shared_key"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "countryregioncurrency",
+      "target": "salesterritory",
+      "on": [
+        "salesterritory.countryregioncode = countryregioncurrency.countryregioncode"
+      ],
+      "kinds": [
+        "shared_key"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "currencyrate",
+      "target": "salesorderheader",
+      "on": [
+        "salesorderheader.currencyrateid = currencyrate.currencyrateid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "product",
+      "target": "productmodelproductdescriptionculture",
+      "on": [
+        "productmodelproductdescriptionculture.productmodelid = product.productmodelid"
+      ],
+      "kinds": [
+        "shared_key"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "product",
+      "target": "productreview",
+      "on": [
+        "productreview.productid = product.productid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "product",
+      "target": "productsubcategory",
+      "on": [
+        "product.productsubcategoryid = productsubcategory.productsubcategoryid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "product",
+      "target": "salesorderdetail",
+      "on": [
+        "salesorderdetail.productid = product.productid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "productcategory",
+      "target": "productsubcategory",
+      "on": [
+        "productsubcategory.productcategoryid = productcategory.productcategoryid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "productdescription",
+      "target": "productmodelproductdescriptionculture",
+      "on": [
+        "productmodelproductdescriptionculture.productdescriptionid = productdescription.productdescriptionid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "salesorderdetail",
+      "target": "salesorderheader",
+      "on": [
+        "salesorderdetail.salesorderid = salesorderheader.salesorderid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "salesorderheader",
+      "target": "salesperson",
+      "on": [
+        "salesorderheader.salespersonid = salesperson.businessentityid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "salesorderheader",
+      "target": "salesterritory",
+      "on": [
+        "salesorderheader.territoryid = salesterritory.territoryid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "salesperson",
+      "target": "salesterritory",
+      "on": [
+        "salesperson.territoryid = salesterritory.territoryid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "Subset of AdventureWorks: the owning tables for customerid, billtoaddressid/shiptoaddressid, shipmethodid, creditcardid (salesorderheader), specialofferid (salesorderdetail), productmodelid, cultureid, currency and countryregion are not in this database, so those columns have no edge. The four shared_key entries are low confidence because the owning lookup tables are missing; drop them if E1 should only count true FKs. product has no FK from salesorderheader; productcategory/productdescription are only targets. Note productreview has both 'modifeddate' (typo, empty) and 'modifieddate'."
+}

@@ -1,0 +1,376 @@
+{
+  "db": "modern_data",
+  "construction": "llm",
+  "stats": {
+    "nodes": 17,
+    "edges": 15,
+    "isolated": 2
+  },
+  "nodes": [
+    {
+      "id": "companies_dates",
+      "kind": "table",
+      "columns": [
+        "company_id",
+        "date_joined",
+        "year_founded"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "companies_funding",
+      "kind": "table",
+      "columns": [
+        "company_id",
+        "valuation",
+        "funding",
+        "select_investors"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "companies_industries",
+      "kind": "table",
+      "columns": [
+        "company_id",
+        "industry"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "income_trees",
+      "kind": "table",
+      "columns": [
+        "zipcode",
+        "Estimate_Total",
+        "Margin_of_Error_Total",
+        "Estimate_Median_income",
+        "Margin_of_Error_Median_income",
+        "Estimate_Mean_income",
+        "Margin_of_Error_Mean_income"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "pizza_clean_customer_orders",
+      "kind": "table",
+      "columns": [
+        "order_id",
+        "customer_id",
+        "pizza_id",
+        "exclusions",
+        "extras",
+        "order_time"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "pizza_clean_runner_orders",
+      "kind": "table",
+      "columns": [
+        "order_id",
+        "runner_id",
+        "pickup_time",
+        "distance",
+        "duration",
+        "cancellation"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "pizza_customer_orders",
+      "kind": "table",
+      "columns": [
+        "order_id",
+        "customer_id",
+        "pizza_id",
+        "exclusions",
+        "extras",
+        "order_time"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "pizza_get_exclusions",
+      "kind": "table",
+      "columns": [
+        "row_id",
+        "order_id",
+        "exclusions",
+        "total_exclusions"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "pizza_get_extras",
+      "kind": "table",
+      "columns": [
+        "row_id",
+        "order_id",
+        "extras",
+        "extras_count"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "pizza_names",
+      "kind": "table",
+      "columns": [
+        "pizza_id",
+        "pizza_name"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "pizza_recipes",
+      "kind": "table",
+      "columns": [
+        "pizza_id",
+        "toppings"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "pizza_runner_orders",
+      "kind": "table",
+      "columns": [
+        "order_id",
+        "runner_id",
+        "pickup_time",
+        "distance",
+        "duration",
+        "cancellation"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "pizza_runners",
+      "kind": "table",
+      "columns": [
+        "runner_id",
+        "registration_date"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "pizza_toppings",
+      "kind": "table",
+      "columns": [
+        "topping_id",
+        "topping_name"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "statistics",
+      "kind": "table",
+      "columns": [
+        "date",
+        "state",
+        "total_cases",
+        "total_deaths"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "trees",
+      "kind": "table",
+      "columns": [
+        "idx",
+        "tree_id",
+        "tree_dbh",
+        "stump_diam",
+        "status",
+        "health",
+        "spc_latin",
+        "spc_common",
+        "address",
+        "zipcode",
+        "borocode",
+        "boroname",
+        "nta_name",
+        "state",
+        "latitude",
+        "longitude"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "word_list",
+      "kind": "table",
+      "columns": [
+        "words"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "companies_dates",
+      "target": "companies_funding",
+      "on": [
+        "companies_dates.company_id = companies_funding.company_id"
+      ],
+      "kinds": [
+        "shared_key"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "companies_dates",
+      "target": "companies_industries",
+      "on": [
+        "companies_dates.company_id = companies_industries.company_id"
+      ],
+      "kinds": [
+        "shared_key"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "companies_funding",
+      "target": "companies_industries",
+      "on": [
+        "companies_funding.company_id = companies_industries.company_id"
+      ],
+      "kinds": [
+        "shared_key"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "income_trees",
+      "target": "trees",
+      "on": [
+        "trees.zipcode = income_trees.zipcode"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "pizza_clean_customer_orders",
+      "target": "pizza_clean_runner_orders",
+      "on": [
+        "pizza_clean_customer_orders.order_id = pizza_clean_runner_orders.order_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "pizza_clean_customer_orders",
+      "target": "pizza_names",
+      "on": [
+        "pizza_clean_customer_orders.pizza_id = pizza_names.pizza_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "pizza_clean_runner_orders",
+      "target": "pizza_get_exclusions",
+      "on": [
+        "pizza_get_exclusions.order_id = pizza_clean_runner_orders.order_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "pizza_clean_runner_orders",
+      "target": "pizza_get_extras",
+      "on": [
+        "pizza_get_extras.order_id = pizza_clean_runner_orders.order_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "pizza_clean_runner_orders",
+      "target": "pizza_runners",
+      "on": [
+        "pizza_clean_runner_orders.runner_id = pizza_runners.runner_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "pizza_customer_orders",
+      "target": "pizza_names",
+      "on": [
+        "pizza_customer_orders.pizza_id = pizza_names.pizza_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "pizza_customer_orders",
+      "target": "pizza_runner_orders",
+      "on": [
+        "pizza_customer_orders.order_id = pizza_runner_orders.order_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "pizza_get_exclusions",
+      "target": "pizza_toppings",
+      "on": [
+        "pizza_get_exclusions.exclusions = pizza_toppings.topping_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "pizza_get_extras",
+      "target": "pizza_toppings",
+      "on": [
+        "pizza_get_extras.extras = pizza_toppings.topping_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "pizza_names",
+      "target": "pizza_recipes",
+      "on": [
+        "pizza_recipes.pizza_id = pizza_names.pizza_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "pizza_runner_orders",
+      "target": "pizza_runners",
+      "on": [
+        "pizza_runner_orders.runner_id = pizza_runners.runner_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "Several unrelated datasets: unicorn companies (companies_*), Pizza Runner (pizza_*), NYC trees + income by zip, COVID statistics, and a word list. statistics and word_list have no relationships. exclusions/extras text columns in the customer-order tables are comma lists of topping ids (not listed). pizza_recipes.toppings is also a list. customer_id in pizza orders has no customers table. trees.tree_id/idx are own keys."
+}

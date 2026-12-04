@@ -1,0 +1,384 @@
+{
+  "db": "education_business",
+  "construction": "llm",
+  "stats": {
+    "nodes": 18,
+    "edges": 13,
+    "isolated": 2
+  },
+  "nodes": [
+    {
+      "id": "SalaryDataset",
+      "kind": "table",
+      "columns": [
+        "index",
+        "CompanyName",
+        "JobTitle",
+        "SalariesReported",
+        "Location",
+        "Salary"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "StaffHours",
+      "kind": "table",
+      "columns": [
+        "StaffMember",
+        "EventDate",
+        "EventTime",
+        "EventType"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "hardware_dim_customer",
+      "kind": "table",
+      "columns": [
+        "customer_code",
+        "customer",
+        "platform",
+        "channel",
+        "market",
+        "sub_zone",
+        "region"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "hardware_dim_product",
+      "kind": "table",
+      "columns": [
+        "product_code",
+        "division",
+        "segment",
+        "category",
+        "product",
+        "variant"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "hardware_fact_gross_price",
+      "kind": "table",
+      "columns": [
+        "product_code",
+        "fiscal_year",
+        "gross_price"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "hardware_fact_manufacturing_cost",
+      "kind": "table",
+      "columns": [
+        "product_code",
+        "cost_year",
+        "manufacturing_cost"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "hardware_fact_pre_invoice_deductions",
+      "kind": "table",
+      "columns": [
+        "customer_code",
+        "fiscal_year",
+        "pre_invoice_discount_pct"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "hardware_fact_sales_monthly",
+      "kind": "table",
+      "columns": [
+        "date",
+        "product_code",
+        "customer_code",
+        "sold_quantity",
+        "fiscal_year"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "university_course",
+      "kind": "table",
+      "columns": [
+        "CourseNo",
+        "CrsDesc",
+        "CrsUnits"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "university_enrollment",
+      "kind": "table",
+      "columns": [
+        "OfferNo",
+        "StdNo",
+        "EnrGrade"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "university_faculty",
+      "kind": "table",
+      "columns": [
+        "FacNo",
+        "FacFirstName",
+        "FacLastName",
+        "FacCity",
+        "FacState",
+        "FacDept",
+        "FacRank",
+        "FacSalary",
+        "FacSupervisor",
+        "FacHireDate",
+        "FacZipCode"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "university_offering",
+      "kind": "table",
+      "columns": [
+        "OfferNo",
+        "CourseNo",
+        "OffTerm",
+        "OffYear",
+        "OffLocation",
+        "OffTime",
+        "FacNo",
+        "OffDays"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "university_student",
+      "kind": "table",
+      "columns": [
+        "StdNo",
+        "StdFirstName",
+        "StdLastName",
+        "StdCity",
+        "StdState",
+        "StdZip",
+        "StdMajor",
+        "StdClass",
+        "StdGPA"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "web_accounts",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name",
+        "website",
+        "lat",
+        "long",
+        "primary_poc",
+        "sales_rep_id"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "web_events",
+      "kind": "table",
+      "columns": [
+        "id",
+        "account_id",
+        "occurred_at",
+        "channel"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "web_orders",
+      "kind": "table",
+      "columns": [
+        "id",
+        "account_id",
+        "occurred_at",
+        "standard_qty",
+        "gloss_qty",
+        "poster_qty",
+        "total",
+        "standard_amt_usd",
+        "gloss_amt_usd",
+        "poster_amt_usd",
+        "total_amt_usd"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "web_region",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "web_sales_reps",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name",
+        "region_id"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "hardware_dim_customer",
+      "target": "hardware_fact_pre_invoice_deductions",
+      "on": [
+        "hardware_fact_pre_invoice_deductions.customer_code = hardware_dim_customer.customer_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "hardware_dim_customer",
+      "target": "hardware_fact_sales_monthly",
+      "on": [
+        "hardware_fact_sales_monthly.customer_code = hardware_dim_customer.customer_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "hardware_dim_product",
+      "target": "hardware_fact_gross_price",
+      "on": [
+        "hardware_fact_gross_price.product_code = hardware_dim_product.product_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "hardware_dim_product",
+      "target": "hardware_fact_manufacturing_cost",
+      "on": [
+        "hardware_fact_manufacturing_cost.product_code = hardware_dim_product.product_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "hardware_dim_product",
+      "target": "hardware_fact_sales_monthly",
+      "on": [
+        "hardware_fact_sales_monthly.product_code = hardware_dim_product.product_code"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "university_course",
+      "target": "university_offering",
+      "on": [
+        "university_offering.CourseNo = university_course.CourseNo"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "university_enrollment",
+      "target": "university_offering",
+      "on": [
+        "university_enrollment.OfferNo = university_offering.OfferNo"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "university_enrollment",
+      "target": "university_student",
+      "on": [
+        "university_enrollment.StdNo = university_student.StdNo"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "university_faculty",
+      "target": "university_offering",
+      "on": [
+        "university_offering.FacNo = university_faculty.FacNo"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "web_accounts",
+      "target": "web_events",
+      "on": [
+        "web_events.account_id = web_accounts.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "web_accounts",
+      "target": "web_orders",
+      "on": [
+        "web_orders.account_id = web_accounts.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "web_accounts",
+      "target": "web_sales_reps",
+      "on": [
+        "web_accounts.sales_rep_id = web_sales_reps.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "web_region",
+      "target": "web_sales_reps",
+      "on": [
+        "web_sales_reps.region_id = web_region.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [
+    "university_faculty.FacSupervisor = university_faculty.FacNo"
+  ],
+  "notes": "Several unrelated datasets: AtliQ hardware (hardware_*), a university schema (university_*), Parch & Posey (web_*), plus SalaryDataset and StaffHours, which have no relationships. Fact-to-fact joins in the hardware set (e.g. sales_monthly to gross_price on product_code + fiscal_year, or to pre_invoice_deductions on customer_code + fiscal_year) are common analyst joins but are not FKs to an owning entity; not listed. university_course has only 7 rows while offerings reference IS* courses, so university_offering.CourseNo may have orphans."
+}

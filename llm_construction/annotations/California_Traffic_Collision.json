@@ -1,0 +1,57 @@
+{
+  "db": "California_Traffic_Collision",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "case_ids",
+      "src_col": "case_id",
+      "dst_table": "collisions",
+      "dst_col": "case_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "same row count (94243) and same id format; case_ids adds db_year. Could also be read as collisions -> case_ids; collisions chosen as owner since it is the main entity"
+    },
+    {
+      "src_table": "parties",
+      "src_col": "case_id",
+      "dst_table": "collisions",
+      "dst_col": "case_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "parties involved in a collision; case_id format matches (real)"
+    },
+    {
+      "src_table": "victims",
+      "src_col": "case_id",
+      "dst_table": "collisions",
+      "dst_col": "case_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "victims of a collision"
+    },
+    {
+      "src_table": "victims",
+      "src_col": "case_id",
+      "dst_table": "parties",
+      "dst_col": "case_id",
+      "kind": "fk",
+      "group": "victim_party",
+      "confidence": "medium",
+      "reason": "a victim belongs to a party (vehicle) of the case; (case_id, party_number) should be unique in parties"
+    },
+    {
+      "src_table": "victims",
+      "src_col": "party_number",
+      "dst_table": "parties",
+      "dst_col": "party_number",
+      "kind": "fk",
+      "group": "victim_party",
+      "confidence": "medium",
+      "reason": "a victim belongs to a party (vehicle) of the case; (case_id, party_number) should be unique in parties"
+    }
+  ],
+  "notes": "SWITRS collisions sample. parties.id and victims.id are surrogate row ids with no relationship to each other. officer_id, jurisdiction, reporting_district, county_city_location etc. have no owning tables. The victims.case_id -> collisions edge is implied by the composite to parties; both are listed. The case_ids/collisions direction is a judgement call (1:1)."
+}

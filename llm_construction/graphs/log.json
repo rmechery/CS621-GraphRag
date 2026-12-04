@@ -1,0 +1,313 @@
+{
+  "db": "log",
+  "construction": "llm",
+  "stats": {
+    "nodes": 19,
+    "edges": 7,
+    "isolated": 11
+  },
+  "nodes": [
+    {
+      "id": "access_log",
+      "kind": "table",
+      "columns": [
+        "session",
+        "user_id",
+        "action",
+        "stamp"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "action_log",
+      "kind": "table",
+      "columns": [
+        "session",
+        "user_id",
+        "action",
+        "category",
+        "products",
+        "amount",
+        "stamp"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "action_log_with_ip",
+      "kind": "table",
+      "columns": [
+        "session",
+        "user_id",
+        "action",
+        "ip",
+        "stamp"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "action_log_with_noise",
+      "kind": "table",
+      "columns": [
+        "stamp",
+        "session",
+        "action",
+        "products",
+        "url",
+        "ip",
+        "user_agent"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "activity_log",
+      "kind": "table",
+      "columns": [
+        "stamp",
+        "session",
+        "action",
+        "option",
+        "path",
+        "search_type"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "app1_mst_users",
+      "kind": "table",
+      "columns": [
+        "user_id",
+        "name",
+        "email"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "app2_mst_users",
+      "kind": "table",
+      "columns": [
+        "user_id",
+        "name",
+        "phone"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "dup_action_log",
+      "kind": "table",
+      "columns": [
+        "stamp",
+        "session",
+        "user_id",
+        "action",
+        "products"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "form_error_log",
+      "kind": "table",
+      "columns": [
+        "stamp",
+        "session",
+        "form",
+        "field",
+        "error_type",
+        "value"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "form_log",
+      "kind": "table",
+      "columns": [
+        "stamp",
+        "session",
+        "action",
+        "path",
+        "status"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "invalid_action_log",
+      "kind": "table",
+      "columns": [
+        "stamp",
+        "session",
+        "user_id",
+        "action",
+        "category",
+        "products",
+        "amount"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "mst_categories",
+      "kind": "table",
+      "columns": [
+        "id",
+        "name",
+        "stamp"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "mst_products_20161201",
+      "kind": "table",
+      "columns": [
+        "product_id",
+        "name",
+        "price",
+        "updated_at"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "mst_products_20170101",
+      "kind": "table",
+      "columns": [
+        "product_id",
+        "name",
+        "price",
+        "updated_at"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "mst_users",
+      "kind": "table",
+      "columns": [
+        "user_id",
+        "sex",
+        "birth_date",
+        "register_date",
+        "register_device",
+        "withdraw_date"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "mst_users_with_card_number",
+      "kind": "table",
+      "columns": [
+        "user_id",
+        "card_number"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "product_sales",
+      "kind": "table",
+      "columns": [
+        "category_name",
+        "product_id",
+        "sales"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "purchase_log",
+      "kind": "table",
+      "columns": [
+        "purchase_id",
+        "user_id",
+        "amount",
+        "stamp"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "read_log",
+      "kind": "table",
+      "columns": [
+        "stamp",
+        "session",
+        "action",
+        "url"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "access_log",
+      "target": "mst_users",
+      "on": [
+        "access_log.user_id = mst_users.user_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "action_log",
+      "target": "mst_users",
+      "on": [
+        "action_log.user_id = mst_users.user_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "action_log_with_ip",
+      "target": "mst_users",
+      "on": [
+        "action_log_with_ip.user_id = mst_users.user_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "dup_action_log",
+      "target": "mst_users",
+      "on": [
+        "dup_action_log.user_id = mst_users.user_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "invalid_action_log",
+      "target": "mst_users",
+      "on": [
+        "invalid_action_log.user_id = mst_users.user_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "mst_users",
+      "target": "mst_users_with_card_number",
+      "on": [
+        "mst_users_with_card_number.user_id = mst_users.user_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "mst_users",
+      "target": "purchase_log",
+      "on": [
+        "purchase_log.user_id = mst_users.user_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    }
+  ],
+  "self_references": [],
+  "notes": "Example tables from a SQL-for-log-analysis book; most tables are independent toy datasets that reuse ids like 'U001' and session hashes. Only action_log -> mst_users is a clearly intended join; the rest are low. app1_mst_users and app2_mst_users are two different apps' user masters (different people with the same ids), not linked to mst_users. Session columns overlap across action_log, activity_log, dup_action_log etc. but there is no sessions table and the overlap looks incidental; not listed. products columns are comma lists ('D001,D002') and do not match mst_products_* ids (A001..); action_log.category does not match mst_categories.name. mst_products_20161201/20170101 are snapshots of the same master. form_log, form_error_log, read_log, activity_log, product_sales, mst_categories have no edges."
+}

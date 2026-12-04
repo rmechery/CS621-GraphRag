@@ -1,0 +1,97 @@
+{
+  "db": "WWE",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "Cards",
+      "src_col": "table_id",
+      "dst_table": "Tables",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "table_id values (1, 11, 21) match Tables.id"
+    },
+    {
+      "src_table": "Cards",
+      "src_col": "location_id",
+      "dst_table": "Locations",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "location_id values (1, 24, 36) match Locations.id"
+    },
+    {
+      "src_table": "Cards",
+      "src_col": "promotion_id",
+      "dst_table": "Promotions",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "promotion_id matches Promotions.id"
+    },
+    {
+      "src_table": "Cards",
+      "src_col": "event_id",
+      "dst_table": "Events",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "event_id matches Events.id"
+    },
+    {
+      "src_table": "Matches",
+      "src_col": "card_id",
+      "dst_table": "Cards",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "match belongs to a card (event)"
+    },
+    {
+      "src_table": "Matches",
+      "src_col": "winner_id",
+      "dst_table": "Wrestlers",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "winner wrestler id; stored as text ('1') vs integer id"
+    },
+    {
+      "src_table": "Matches",
+      "src_col": "loser_id",
+      "dst_table": "Wrestlers",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "loser wrestler id; stored as text"
+    },
+    {
+      "src_table": "Matches",
+      "src_col": "match_type_id",
+      "dst_table": "Match_Types",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "values '1','8','9' match Match_Types.id; stored as text"
+    },
+    {
+      "src_table": "Matches",
+      "src_col": "title_id",
+      "dst_table": "Belts",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "values '1','9','10' match Belts.id; stored as text"
+    }
+  ],
+  "notes": "profightdb scrape. Matches id columns are TEXT while the referenced ids are INTEGER, so joins need a cast. winner_id/loser_id may also hold tag-team ids not present in Wrestlers. Tables/Events/Locations/Promotions/Belts/Match_Types/Wrestlers are only targets."
+}

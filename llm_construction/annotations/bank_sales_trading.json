@@ -1,0 +1,107 @@
+{
+  "db": "bank_sales_trading",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "bitcoin_transactions",
+      "src_col": "member_id",
+      "dst_table": "bitcoin_members",
+      "dst_col": "member_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "6-char member ids ('c81e72') match bitcoin_members"
+    },
+    {
+      "src_table": "customer_nodes",
+      "src_col": "region_id",
+      "dst_table": "customer_regions",
+      "dst_col": "region_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "region ids 1-5"
+    },
+    {
+      "src_table": "customer_transactions",
+      "src_col": "customer_id",
+      "dst_table": "customer_nodes",
+      "dst_col": "customer_id",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "medium",
+      "reason": "Data Bank case study: no customers table; customer_nodes has several rows per customer (node history)"
+    },
+    {
+      "src_table": "interest_metrics",
+      "src_col": "interest_id",
+      "dst_table": "interest_map",
+      "dst_col": "id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Fresh Segments case study: interest_id (stored as real) refers to interest_map.id"
+    },
+    {
+      "src_table": "shopping_cart_events",
+      "src_col": "event_type",
+      "dst_table": "shopping_cart_event_identifier",
+      "dst_col": "event_type",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "event type 1-5 lookup"
+    },
+    {
+      "src_table": "shopping_cart_events",
+      "src_col": "page_id",
+      "dst_table": "shopping_cart_page_hierarchy",
+      "dst_col": "page_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "page ids 1-13"
+    },
+    {
+      "src_table": "shopping_cart_events",
+      "src_col": "cookie_id",
+      "dst_table": "shopping_cart_users",
+      "dst_col": "cookie_id",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "Clique Bait case study: each cookie belongs to one user; cookie_id unique in shopping_cart_users"
+    },
+    {
+      "src_table": "veg_txn_df",
+      "src_col": "item_code",
+      "dst_table": "veg_cat",
+      "dst_col": "item_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "15-digit item codes; veg_cat is the item master (251 items)"
+    },
+    {
+      "src_table": "veg_whsle_df",
+      "src_col": "item_code",
+      "dst_table": "veg_cat",
+      "dst_col": "item_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "wholesale prices per item"
+    },
+    {
+      "src_table": "veg_loss_rate_df",
+      "src_col": "item_code",
+      "dst_table": "veg_cat",
+      "dst_col": "item_code",
+      "kind": "fk",
+      "group": null,
+      "confidence": "medium",
+      "reason": "one-to-one with veg_cat (251 rows each)"
+    }
+  ],
+  "notes": "A bundle of unrelated 'Data with Danny' case studies plus a vegetable-sales dataset; there are no edges between the groups. bitcoin_members.member_id and shopping_cart_users.cookie_id share the same md5-prefix format ('c4ca42') by coincidence; not linked. weekly_sales and cleaned_weekly_sales have no key columns (cleaned is derived from weekly_sales). shopping_cart_page_hierarchy.product_id and shopping_cart_campaign_identifier.products ('1-3' ranges) have no owning product table. bitcoin_prices.ticker / bitcoin_transactions.ticker share BTC/ETH but no table owns tickers and prices are keyed by (ticker, market_date); not listed. veg_* 'index' columns are pandas row numbers."
+}

@@ -106,3 +106,14 @@ def test_metrics(shop):
 
 def test_foreign_key_pair():
     assert ForeignKey("a", "x", "b", "y").pair == ForeignKey("b", "y", "a", "x").pair
+
+
+def test_edge_quality_helpers():
+    from sgraph.metrics import column_pairs, near_precision, table_pairs
+    fks = [ForeignKey("Orders", "Customer_ID", "customers", "customer_id"),
+           ForeignKey("customers", "customer_id", "orders", "customer_id"),  # same pair, other direction
+           ForeignKey("emp", "boss_id", "emp", "id")]                          # self-reference: dropped
+    assert table_pairs(fks) == {frozenset({"orders", "customers"})}
+    assert len(column_pairs(fks)) == 1
+    gold = {frozenset({"sales", "products"}), frozenset({"costs", "products"})}
+    assert near_precision({frozenset({"sales", "costs"}), frozenset({"sales", "x"})}, gold) == 0.5

@@ -1,0 +1,310 @@
+{
+  "db": "Db-IMDB",
+  "construction": "llm",
+  "stats": {
+    "nodes": 13,
+    "edges": 14,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "Country",
+      "kind": "table",
+      "columns": [
+        "index",
+        "Name",
+        "CID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "Genre",
+      "kind": "table",
+      "columns": [
+        "index",
+        "Name",
+        "GID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "Language",
+      "kind": "table",
+      "columns": [
+        "index",
+        "Name",
+        "LAID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "Location",
+      "kind": "table",
+      "columns": [
+        "index",
+        "Name",
+        "LID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "M_Cast",
+      "kind": "table",
+      "columns": [
+        "index",
+        "MID",
+        "PID",
+        "ID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "M_Country",
+      "kind": "table",
+      "columns": [
+        "index",
+        "MID",
+        "CID",
+        "ID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "M_Director",
+      "kind": "table",
+      "columns": [
+        "index",
+        "MID",
+        "PID",
+        "ID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "M_Genre",
+      "kind": "table",
+      "columns": [
+        "index",
+        "MID",
+        "GID",
+        "ID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "M_Language",
+      "kind": "table",
+      "columns": [
+        "index",
+        "MID",
+        "LAID",
+        "ID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "M_Location",
+      "kind": "table",
+      "columns": [
+        "index",
+        "MID",
+        "LID",
+        "ID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "M_Producer",
+      "kind": "table",
+      "columns": [
+        "index",
+        "MID",
+        "PID",
+        "ID"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "Movie",
+      "kind": "table",
+      "columns": [
+        "index",
+        "MID",
+        "title",
+        "year",
+        "rating",
+        "num_votes"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "Person",
+      "kind": "table",
+      "columns": [
+        "index",
+        "PID",
+        "Name",
+        "Gender"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "Country",
+      "target": "M_Country",
+      "on": [
+        "M_Country.CID = Country.CID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Genre",
+      "target": "M_Genre",
+      "on": [
+        "M_Genre.GID = Genre.GID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Language",
+      "target": "M_Language",
+      "on": [
+        "M_Language.LAID = Language.LAID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "Location",
+      "target": "M_Location",
+      "on": [
+        "M_Location.LID = Location.LID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "M_Cast",
+      "target": "Movie",
+      "on": [
+        "M_Cast.MID = Movie.MID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "M_Cast",
+      "target": "Person",
+      "on": [
+        "M_Cast.PID = Person.PID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "M_Country",
+      "target": "Movie",
+      "on": [
+        "M_Country.MID = Movie.MID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "M_Director",
+      "target": "Movie",
+      "on": [
+        "M_Director.MID = Movie.MID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "M_Director",
+      "target": "Person",
+      "on": [
+        "M_Director.PID = Person.PID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "M_Genre",
+      "target": "Movie",
+      "on": [
+        "M_Genre.MID = Movie.MID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "M_Language",
+      "target": "Movie",
+      "on": [
+        "M_Language.MID = Movie.MID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "M_Location",
+      "target": "Movie",
+      "on": [
+        "M_Location.MID = Movie.MID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "M_Producer",
+      "target": "Movie",
+      "on": [
+        "M_Producer.MID = Movie.MID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "M_Producer",
+      "target": "Person",
+      "on": [
+        "M_Producer.PID = Person.PID"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "self_references": [],
+  "notes": "Bridge tables M_* link Movie to Person/Country/Genre/Language/Location. The 'index' and 'ID' columns are pandas row numbers and are not FKs (Movie has 3475 rows and so do several M_* tables, but index/ID are not meant for joining). Person.Name also has leading spaces. Genre.Name is a comma-joined genre string, so Genre is effectively a genre-combination lookup."
+}

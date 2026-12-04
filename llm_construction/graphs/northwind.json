@@ -1,0 +1,349 @@
+{
+  "db": "northwind",
+  "construction": "llm",
+  "stats": {
+    "nodes": 15,
+    "edges": 12,
+    "isolated": 2
+  },
+  "nodes": [
+    {
+      "id": "categories",
+      "kind": "table",
+      "columns": [
+        "categoryid",
+        "categoryname",
+        "description",
+        "picture"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "customercustomerdemo",
+      "kind": "table",
+      "columns": [
+        "customerid",
+        "customertypeid"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "customerdemographics",
+      "kind": "table",
+      "columns": [
+        "customertypeid",
+        "customerdesc"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "customergroupthreshold",
+      "kind": "table",
+      "columns": [
+        "groupname",
+        "rangebottom",
+        "rangetop"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "customers",
+      "kind": "table",
+      "columns": [
+        "customerid",
+        "companyname",
+        "contactname",
+        "contacttitle",
+        "address",
+        "city",
+        "region",
+        "postalcode",
+        "country",
+        "phone",
+        "fax"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "employees",
+      "kind": "table",
+      "columns": [
+        "employeeid",
+        "lastname",
+        "firstname",
+        "title",
+        "titleofcourtesy",
+        "birthdate",
+        "hiredate",
+        "address",
+        "city",
+        "region",
+        "postalcode",
+        "country",
+        "homephone",
+        "extension",
+        "photo",
+        "notes",
+        "reportsto",
+        "photopath"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "employeeterritories",
+      "kind": "table",
+      "columns": [
+        "employeeid",
+        "territoryid"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "order_details",
+      "kind": "table",
+      "columns": [
+        "orderid",
+        "productid",
+        "unitprice",
+        "quantity",
+        "discount"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "orders",
+      "kind": "table",
+      "columns": [
+        "orderid",
+        "customerid",
+        "employeeid",
+        "orderdate",
+        "requireddate",
+        "shippeddate",
+        "shipvia",
+        "freight",
+        "shipname",
+        "shipaddress",
+        "shipcity",
+        "shipregion",
+        "shippostalcode",
+        "shipcountry"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "products",
+      "kind": "table",
+      "columns": [
+        "productid",
+        "productname",
+        "supplierid",
+        "categoryid",
+        "quantityperunit",
+        "unitprice",
+        "unitsinstock",
+        "unitsonorder",
+        "reorderlevel",
+        "discontinued"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "region",
+      "kind": "table",
+      "columns": [
+        "regionid",
+        "regiondescription"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "shippers",
+      "kind": "table",
+      "columns": [
+        "shipperid",
+        "companyname",
+        "phone"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "suppliers",
+      "kind": "table",
+      "columns": [
+        "supplierid",
+        "companyname",
+        "contactname",
+        "contacttitle",
+        "address",
+        "city",
+        "region",
+        "postalcode",
+        "country",
+        "phone",
+        "fax",
+        "homepage"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "territories",
+      "kind": "table",
+      "columns": [
+        "territoryid",
+        "territorydescription",
+        "regionid"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "usstates",
+      "kind": "table",
+      "columns": [
+        "stateid",
+        "statename",
+        "stateabbr",
+        "stateregion"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "categories",
+      "target": "products",
+      "on": [
+        "products.categoryid = categories.categoryid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customercustomerdemo",
+      "target": "customerdemographics",
+      "on": [
+        "customercustomerdemo.customertypeid = customerdemographics.customertypeid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customercustomerdemo",
+      "target": "customers",
+      "on": [
+        "customercustomerdemo.customerid = customers.customerid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "customers",
+      "target": "orders",
+      "on": [
+        "orders.customerid = customers.customerid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "employees",
+      "target": "employeeterritories",
+      "on": [
+        "employeeterritories.employeeid = employees.employeeid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "employees",
+      "target": "orders",
+      "on": [
+        "orders.employeeid = employees.employeeid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "employeeterritories",
+      "target": "territories",
+      "on": [
+        "employeeterritories.territoryid = territories.territoryid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "order_details",
+      "target": "orders",
+      "on": [
+        "order_details.orderid = orders.orderid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "order_details",
+      "target": "products",
+      "on": [
+        "order_details.productid = products.productid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "orders",
+      "target": "shippers",
+      "on": [
+        "orders.shipvia = shippers.shipperid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "products",
+      "target": "suppliers",
+      "on": [
+        "products.supplierid = suppliers.supplierid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "region",
+      "target": "territories",
+      "on": [
+        "territories.regionid = region.regionid"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [
+    "employees.reportsto = employees.employeeid"
+  ],
+  "notes": "Standard Northwind. customergroupthreshold is a range lookup (joined on order totals between rangebottom and rangetop), not a key relationship. usstates has no FK (customers.region / employees.region hold state abbreviations, but also non-US regions like 'BC', 'SP'; not listed)."
+}

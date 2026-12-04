@@ -1,0 +1,157 @@
+{
+  "db": "AdventureWorks",
+  "status": "reviewed",
+  "foreign_keys": [
+    {
+      "src_table": "SalesPersonQuotaHistory",
+      "src_col": "BusinessEntityID",
+      "dst_table": "salesperson",
+      "dst_col": "businessentityid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "quota history per salesperson; samples 274-276 match salesperson.businessentityid"
+    },
+    {
+      "src_table": "product",
+      "src_col": "productsubcategoryid",
+      "dst_table": "productsubcategory",
+      "dst_col": "productsubcategoryid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "standard AdventureWorks link; productsubcategoryid is the id of productsubcategory (samples shown are blank for non-sellable parts)"
+    },
+    {
+      "src_table": "productmodelproductdescriptionculture",
+      "src_col": "productdescriptionid",
+      "dst_table": "productdescription",
+      "dst_col": "productdescriptionid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "bridge table; productdescriptionid is the id of productdescription"
+    },
+    {
+      "src_table": "productreview",
+      "src_col": "productid",
+      "dst_table": "product",
+      "dst_col": "productid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "review of a product; samples 709/937/798 within product id range"
+    },
+    {
+      "src_table": "productsubcategory",
+      "src_col": "productcategoryid",
+      "dst_table": "productcategory",
+      "dst_col": "productcategoryid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "subcategory belongs to one of the 4 categories; samples 1-3 match"
+    },
+    {
+      "src_table": "salesorderdetail",
+      "src_col": "salesorderid",
+      "dst_table": "salesorderheader",
+      "dst_col": "salesorderid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "order lines to order header; samples 43659.. match"
+    },
+    {
+      "src_table": "salesorderdetail",
+      "src_col": "productid",
+      "dst_table": "product",
+      "dst_col": "productid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "ordered product; samples 776-778 in product id range"
+    },
+    {
+      "src_table": "salesorderheader",
+      "src_col": "salespersonid",
+      "dst_table": "salesperson",
+      "dst_col": "businessentityid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "salesperson key is businessentityid; samples 276-282 match salesperson ids"
+    },
+    {
+      "src_table": "salesorderheader",
+      "src_col": "territoryid",
+      "dst_table": "salesterritory",
+      "dst_col": "territoryid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "territory of the order; 10 territories, samples 4-6"
+    },
+    {
+      "src_table": "salesorderheader",
+      "src_col": "currencyrateid",
+      "dst_table": "currencyrate",
+      "dst_col": "currencyrateid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "rate used for the order; nullable"
+    },
+    {
+      "src_table": "salesperson",
+      "src_col": "territoryid",
+      "dst_table": "salesterritory",
+      "dst_col": "territoryid",
+      "kind": "fk",
+      "group": null,
+      "confidence": "high",
+      "reason": "salesperson's territory; nullable"
+    },
+    {
+      "src_table": "productmodelproductdescriptionculture",
+      "src_col": "productmodelid",
+      "dst_table": "product",
+      "dst_col": "productmodelid",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "low",
+      "reason": "no productmodel table exists; both columns identify a product model. Neither side is unique, so this is a many-to-many shared key"
+    },
+    {
+      "src_table": "salesterritory",
+      "src_col": "countryregioncode",
+      "dst_table": "countryregioncurrency",
+      "dst_col": "countryregioncode",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "low",
+      "reason": "no countryregion table; both hold ISO country codes ('US','CA','FR' / 'AE','AR'). countryregioncurrency.countryregioncode is not unique on its own"
+    },
+    {
+      "src_table": "currencyrate",
+      "src_col": "tocurrencycode",
+      "dst_table": "countryregioncurrency",
+      "dst_col": "currencycode",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "low",
+      "reason": "no currency table; both hold ISO currency codes. Neither side unique"
+    },
+    {
+      "src_table": "currencyrate",
+      "src_col": "fromcurrencycode",
+      "dst_table": "countryregioncurrency",
+      "dst_col": "currencycode",
+      "kind": "shared_key",
+      "group": null,
+      "confidence": "low",
+      "reason": "no currency table; fromcurrencycode is always 'USD' in samples"
+    }
+  ],
+  "notes": "Subset of AdventureWorks: the owning tables for customerid, billtoaddressid/shiptoaddressid, shipmethodid, creditcardid (salesorderheader), specialofferid (salesorderdetail), productmodelid, cultureid, currency and countryregion are not in this database, so those columns have no edge. The four shared_key entries are low confidence because the owning lookup tables are missing; drop them if E1 should only count true FKs. product has no FK from salesorderheader; productcategory/productdescription are only targets. Note productreview has both 'modifeddate' (typo, empty) and 'modifieddate'."
+}

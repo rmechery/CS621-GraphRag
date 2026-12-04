@@ -1,0 +1,374 @@
+{
+  "db": "city_legislation",
+  "construction": "llm",
+  "stats": {
+    "nodes": 15,
+    "edges": 11,
+    "isolated": 0
+  },
+  "nodes": [
+    {
+      "id": "alien_data",
+      "kind": "table",
+      "columns": [
+        "id",
+        "first_name",
+        "last_name",
+        "email",
+        "gender",
+        "type",
+        "birth_year",
+        "age",
+        "favorite_food",
+        "feeding_frequency",
+        "aggressive",
+        "occupation",
+        "current_location",
+        "state",
+        "us_region",
+        "country"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "aliens",
+      "kind": "table",
+      "columns": [
+        "id",
+        "first_name",
+        "last_name",
+        "email",
+        "gender",
+        "type",
+        "birth_year"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "aliens_details",
+      "kind": "table",
+      "columns": [
+        "detail_id",
+        "favorite_food",
+        "feeding_frequency",
+        "aggressive"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "aliens_location",
+      "kind": "table",
+      "columns": [
+        "loc_id",
+        "current_location",
+        "state",
+        "country",
+        "occupation"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "cities",
+      "kind": "table",
+      "columns": [
+        "city_id",
+        "city_name",
+        "latitude",
+        "longitude",
+        "country_code_2",
+        "capital",
+        "population",
+        "insert_date"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "cities_countries",
+      "kind": "table",
+      "columns": [
+        "country_id",
+        "country_name",
+        "country_code_2",
+        "country_code_3",
+        "region",
+        "sub_region",
+        "intermediate_region",
+        "created_on"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "cities_currencies",
+      "kind": "table",
+      "columns": [
+        "currency_id",
+        "country_code_2",
+        "currency_name",
+        "currency_code"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "cities_languages",
+      "kind": "table",
+      "columns": [
+        "language_id",
+        "language",
+        "country_code_2"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "job_company",
+      "kind": "table",
+      "columns": [
+        "company_id",
+        "name",
+        "link",
+        "link_google",
+        "thumbnail"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "job_postings_fact",
+      "kind": "table",
+      "columns": [
+        "job_id",
+        "company_id",
+        "job_title_short",
+        "job_title",
+        "job_location",
+        "job_via",
+        "job_schedule_type",
+        "job_work_from_home",
+        "search_location",
+        "job_posted_date",
+        "job_no_degree_mention",
+        "job_health_insurance",
+        "job_country",
+        "salary_rate",
+        "salary_year_avg",
+        "salary_hour_avg"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "legislation_date_dim",
+      "kind": "table",
+      "columns": [
+        "date",
+        "month_name",
+        "day_of_month"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "legislators",
+      "kind": "table",
+      "columns": [
+        "full_name",
+        "first_name",
+        "last_name",
+        "middle_name",
+        "nickname",
+        "suffix",
+        "other_names_end",
+        "other_names_middle",
+        "other_names_last",
+        "birthday",
+        "gender",
+        "id_bioguide",
+        "id_bioguide_previous_0",
+        "id_govtrack",
+        "id_icpsr",
+        "id_wikipedia",
+        "id_wikidata",
+        "id_google_entity_id",
+        "id_house_history",
+        "id_house_history_alternate",
+        "id_thomas",
+        "id_cspan",
+        "id_votesmart",
+        "id_lis",
+        "id_ballotpedia",
+        "id_opensecrets",
+        "id_fec_0",
+        "id_fec_1",
+        "id_fec_2"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "legislators_terms",
+      "kind": "table",
+      "columns": [
+        "id_bioguide",
+        "term_number",
+        "term_id",
+        "term_type",
+        "term_start",
+        "term_end",
+        "state",
+        "district",
+        "class",
+        "party",
+        "how",
+        "url",
+        "address",
+        "phone",
+        "fax",
+        "contact_form",
+        "office",
+        "state_rank",
+        "rss_url",
+        "caucus"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "skills_dim",
+      "kind": "table",
+      "columns": [
+        "skill_id",
+        "skills",
+        "type"
+      ],
+      "primary_key": []
+    },
+    {
+      "id": "skills_job_dim",
+      "kind": "table",
+      "columns": [
+        "job_id",
+        "skill_id"
+      ],
+      "primary_key": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "alien_data",
+      "target": "aliens",
+      "on": [
+        "alien_data.id = aliens.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "aliens",
+      "target": "aliens_details",
+      "on": [
+        "aliens_details.detail_id = aliens.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "aliens",
+      "target": "aliens_location",
+      "on": [
+        "aliens_location.loc_id = aliens.id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "cities",
+      "target": "cities_countries",
+      "on": [
+        "cities.country_code_2 = cities_countries.country_code_2"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "cities_countries",
+      "target": "cities_currencies",
+      "on": [
+        "cities_currencies.country_code_2 = cities_countries.country_code_2"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "cities_countries",
+      "target": "cities_languages",
+      "on": [
+        "cities_languages.country_code_2 = cities_countries.country_code_2"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "job_company",
+      "target": "job_postings_fact",
+      "on": [
+        "job_postings_fact.company_id = job_company.company_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "job_postings_fact",
+      "target": "skills_job_dim",
+      "on": [
+        "skills_job_dim.job_id = job_postings_fact.job_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "legislation_date_dim",
+      "target": "legislators_terms",
+      "on": [
+        "legislators_terms.term_start = legislation_date_dim.date"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "legislators",
+      "target": "legislators_terms",
+      "on": [
+        "legislators_terms.id_bioguide = legislators.id_bioguide"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "skills_dim",
+      "target": "skills_job_dim",
+      "on": [
+        "skills_job_dim.skill_id = skills_dim.skill_id"
+      ],
+      "kinds": [
+        "fk"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "self_references": [],
+  "notes": "Several unrelated datasets in one file: aliens (4 tables), world cities (cities_*), data-job postings (job_*, skills_*), and US legislators. The alien tables are vertical splits that align on row id; the direction (to aliens) is a judgement call. cities_currencies.country_code_2 and cities_languages.country_code_2 are not linked to each other (both reference cities_countries). legislators' other id_* columns are external ids with no owners. legislators_terms.term_id is its own key. legislators_terms.term_end could also join legislation_date_dim; only term_start was listed (low)."
+}
