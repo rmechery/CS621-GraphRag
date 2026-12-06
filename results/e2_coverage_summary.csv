@@ -1,0 +1,13 @@
+variant,by,group,n,pct_connected,median_steiner_extra,mean_steiner_extra,mean_n_components,median_path_len
+llm,all,all,99,0.9798,0.0,0.1237,1.0202,1.3333
+llm,bucket,4+,47,1.0,0.0,0.1489,1.0,1.6667
+llm,db_type,no_fks,66,0.9697,0.0,0.125,1.0303,1.3333
+declared,all,all,99,0.2828,0.0,0.1429,2.6869,1.6667
+declared,bucket,4+,47,0.3191,0.0,0.2,3.3191,1.8667
+declared,db_type,no_fks,66,0.0,,,3.4545,
+llm,bucket,3,20,0.9,0.0,0.1667,1.1,1.3333
+declared,bucket,3,20,0.05,0.0,0.0,2.9,1.3333
+llm,bucket,2,32,1.0,0.0,0.0625,1.0,1.0
+declared,bucket,2,32,0.375,0.0,0.0833,1.625,1.0
+llm,db_type,declared_fks,33,1.0,0.0,0.1212,1.0,1.6667
+declared,db_type,declared_fks,33,0.8485,0.0,0.1429,1.1515,1.6667

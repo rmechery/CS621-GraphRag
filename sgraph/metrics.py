@@ -51,6 +51,31 @@ def mean_path_len(g: nx.Graph, tables: Iterable[str]) -> float | None:
     return mean(lens) if lens else None
 
 
+# ---- gold-table coverage (E2) -------------------------------------------------------------------
+def gold_bucket(n_gold: int) -> str:
+    """E2 split by number of gold tables: "2", "3" or "4+"."""
+    return "4+" if n_gold >= 4 else str(n_gold)
+
+
+def coverage(g: nx.Graph, gold: Iterable[str]) -> dict:
+    """E2 coverage of a question's gold tables in one graph.
+
+    connected      all gold tables in one component
+    n_components   components the gold tables fall into
+    steiner_extra  connector tables needed to join them (0 = already directly joined); None if not connected
+    mean_path_len  mean pairwise shortest-path length over the connected pairs; None if no pair is connected
+    A gold table missing from the graph is an error, not a silent drop.
+    """
+    gold = list(dict.fromkeys(gold))
+    missing = [t for t in gold if t not in g]
+    if missing:
+        raise KeyError(f"gold tables not in graph {g.graph.get('db_id')}: {missing}")
+    ncomp = n_components(g, gold)
+    return {"n_gold": len(gold), "connected": ncomp == 1, "n_components": ncomp,
+            "steiner_extra": steiner_extra(g, gold) if ncomp == 1 else None,
+            "mean_path_len": mean_path_len(g, gold)}
+
+
 # ---- edge quality (E1) -------------------------------------------------------------------------
 def table_pairs(fks) -> set[frozenset[str]]:
     """Undirected table pairs, lower-cased. Self-references are dropped: the table graph has no self-loops."""

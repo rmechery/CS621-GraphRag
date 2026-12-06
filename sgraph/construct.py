@@ -18,7 +18,11 @@ WEIGHTS = {"declared": 1.0, "value": 1.5, "name": 2.0}
 DEFAULT_TAU = 0.8
 VALUE_SAMPLE = 10_000
 
-# The construction variants compared in every experiment.
+# The primary construction from E2 on: the LLM-built graph in llm_construction/ (E1 showed the name rules are
+# not accurate enough). The rule-based VARIANTS below are kept as baselines.
+PRIMARY = "llm"
+
+# The rule-based construction variants (baselines).
 VARIANTS: dict[str, set[str]] = {
     "declared": {"declared"},
     "name": {"name"},
@@ -199,6 +203,17 @@ def build_graph(schema: Schema, edges: Iterable[str] = ("declared", "name"),
 
 def build_variant(schema: Schema, variant: str, tau: float = DEFAULT_TAU) -> nx.Graph:
     return build_graph(schema, VARIANTS[variant], tau)
+
+
+def load_variant(schema: Schema, variant: str = PRIMARY, tau: float = DEFAULT_TAU) -> nx.Graph:
+    """The graph of one construction: "llm" (the LLM construction) or one of the rule-based VARIANTS."""
+    if variant == "llm":
+        from .annotations import load_llm_graph
+        g = load_llm_graph(schema.db_id)
+        if g is None:
+            raise FileNotFoundError(f"no LLM construction for {schema.db_id}")
+        return g
+    return build_variant(schema, variant, tau)
 
 
 def graph_edges(g: nx.Graph) -> set[frozenset[str]]:
