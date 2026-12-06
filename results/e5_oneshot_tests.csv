@@ -1,0 +1,9 @@
+model,a,b,questions,acc_a,acc_b,a_only,b_only,p_mcnemar
+deepseek/deepseek-v4-pro,rag+graph,rag,2,0,0,0,0,1.0
+deepseek/deepseek-v4-pro,rag+graph,full,2,0,0,0,0,1.0
+deepseek/deepseek-v4-pro,rag,full,2,0,0,0,0,1.0
+deepseek/deepseek-v4-pro,oracle,full,2,0,0,0,0,1.0
+qwen/qwen3-coder-next,rag+graph,rag,135,0.1926,0.2074,6,8,0.7905
+qwen/qwen3-coder-next,rag+graph,full,135,0.1926,0.163,7,3,0.3438
+qwen/qwen3-coder-next,rag,full,135,0.2074,0.163,9,3,0.146
+qwen/qwen3-coder-next,oracle,full,135,0.2296,0.163,14,5,0.0636

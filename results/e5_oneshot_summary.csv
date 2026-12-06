@@ -1,0 +1,9 @@
+model,context,questions,accuracy,correct,sql_error,no_sql,truncated,all_gold,acc_all_gold,acc_missing_gold,tables,context_tokens,prompt_tokens_mean,prompt_tokens_median,output_tokens,cost_usd
+deepseek/deepseek-v4-pro,full,2,0,0,0,0,0.5,1,0,,11,773,1633.5,1633.5,1422,0.0072
+deepseek/deepseek-v4-pro,rag,2,0,0,0,0,0,0.5,0,0,5,391,1219.5,1219.5,769,0.0026
+deepseek/deepseek-v4-pro,rag+graph,2,0,0,0,0,0,0.5,0,0,7.5,565,1405,1405.0,812,0.0037
+deepseek/deepseek-v4-pro,oracle,2,0,0,0,0,0,1,0,,3.5,240,1051.5,1051.5,751.5,0.0031
+qwen/qwen3-coder-next,full,135,0.163,22,0.237,0,0,1,0.163,,16.8296,1283.6,1467.9852,1201,330.5704,0.0556
+qwen/qwen3-coder-next,rag,135,0.2074,28,0.1778,0,0,0.6,0.2346,0.1667,4.9778,438.8,623.0444,483,308.4741,0.0431
+qwen/qwen3-coder-next,rag+graph,135,0.1926,26,0.2222,0,0.0074,0.7704,0.2212,0.0968,6.4222,580.2963,764.6815,638,349.3333,0.0496
+qwen/qwen3-coder-next,oracle,135,0.2296,31,0.1926,0,0.0074,1,0.2296,,2.9481,325.2593,509.3556,354,347.3185,0.0455

@@ -1,0 +1,3 @@
+model,arm,questions,accuracy,correct,sql_error,submitted,hit_limit,tool_calls_mean,tool_calls_median,calls_search_tables,calls_describe_table,calls_run_sql,calls_neighbours,calls_join_path,used_graph_tools,first_search_recall,sql_all_gold,recovered_any,tokens_mean,cost_per_question,cost_usd
+qwen/qwen3-coder-next,base,135,0.3481,47,0.037,1,0.4593,12.0963,14,1.237,3.3259,7.5333,0.0,0.0,0,0.92,0.6519,0.1185,30988.5926,0.0041,0.5575
+qwen/qwen3-coder-next,graph,135,0.3778,51,0.037,1,0.4444,12.1852,13,1.2444,3.5556,7.1037,0.1037,0.1778,0.2296,0.9332,0.7037,0.1037,33513.3185,0.0044,0.5913

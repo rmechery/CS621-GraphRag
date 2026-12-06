@@ -1,0 +1,2 @@
+model,questions,acc_graph,acc_base,graph_only,base_only,p_mcnemar
+qwen/qwen3-coder-next,135,0.3778,0.3481,14,10,0.5413
