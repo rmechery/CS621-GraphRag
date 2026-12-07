@@ -1,52 +1,96 @@
 ---
+import fs from "node:fs";
 import Base from "../layouts/Base.astro";
+import LlmGraph from "../components/LlmGraph.astro";
 import graphs from "../data/graphs.json";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const SHOWCASE = { db: "Brazilian_E_Commerce", question: "local034" };
+const db = graphs.find((g) => g.id === SHOWCASE.db) ?? graphs[0];
 const total = (k) => graphs.reduce((s, g) => s + g.stats[k], 0);
+const nQuestions = graphs.reduce((s, g) => s + g.n_questions, 0);
+
+// Headline accuracy of the last experiment (E5), from the exported results, if any.
+const LABEL = { full: "Full schema", rag: "RAG top-5", "rag+graph": "RAG + graph", oracle: "Gold tables", "agent:base": "Agent", "agent:graph": "Agent + graph tools" };
+const OURS = new Set(["rag+graph", "agent:graph"]);
+let headline = null;
+try {
+  const idx = JSON.parse(fs.readFileSync(new URL("../../public/results/index.json", import.meta.url), "utf8"));
+  const model = idx.models[0];
+  headline = { model, methods: idx.methods.map((m) => {
+    const rs = idx.rows.filter((r) => r.model === model && r.method === m);
+    return { m, acc: rs.filter((r) => r.status === "correct").length / rs.length, n: rs.length };
+  }) };
+} catch { /* no results exported */ }
 ---
-<Base title="Schema graphs: old vs LLM construction">
-  <h1>Old vs LLM graph construction</h1>
-  <p>
-    Each Spider 2.0-lite local database as a graph: tables are nodes, foreign keys are edges.{" "}
-    <b>Old</b> = declared foreign keys plus the name rules (<code>sgraph/construct.py</code>).{" "}
-    <b>LLM</b> = foreign keys written by Claude from each schema (<code>llm_construction/</code>).{" "}
-    Click a database to see the two side by side.
+<Base title="Schema graphs for text-to-SQL">
+  <section class="hero">
+    <h1>Schema graphs for text-to-SQL</h1>
+    <p class="lead">
+      To answer a question in SQL, a model has to find the right tables <i>and</i> know how to join them.
+      We turn each database into a <b>join graph</b>: every table is a node, and an edge means two tables can be
+      joined, labelled with the join condition. An LLM builds the edges by reading the schema, so the graph exists
+      even when the database declares no foreign keys.
+    </p>
+  </section>
+
+  <div class="explain">
+    <div><b>Node</b> a table; bigger means more columns.</div>
+    <div><b>Edge</b> a join, e.g. <code>orders.customer_id = customers.customer_id</code>.</div>
+    <div><b>Path</b> the tables a query has to go through to combine the ones it needs.</div>
+  </div>
+
+  <h2>Example: <code>{db.id}</code> <span class="muted">({db.stats.tables} tables, {db.stats.llm_edges} joins)</span></h2>
+  <p class="muted">
+    Pick a question to see the tables its SQL needs. When they don't join directly, the graph finds the tables in
+    between: this is what retrieval alone misses. Click tables and edges for details.
   </p>
-  <p>
-    <span><span class="swatch shared"></span>in both</span> &nbsp;
-    <span><span class="swatch old"></span>old only</span> &nbsp;
-    <span><span class="swatch llm"></span>LLM only</span>
-  </p>
-  <table>
-    <thead>
-      <tr>
-        <th>Database</th><th class="num">Tables</th><th class="num">Questions</th><th>Declared FKs</th>
-        <th class="num">Old edges</th><th class="num">LLM edges</th><th class="num">In both</th>
-        <th class="num">Old only</th><th class="num">LLM only</th>
-      </tr>
-    </thead>
-    <tbody>
-      {graphs.map((g) => (
-        <tr>
-          <td><a href={`${base}/db/${g.id}/`}>{g.id}</a></td>
-          <td class="num">{g.stats.tables}</td>
-          <td class="num">{g.questions}</td>
-          <td>{g.declared_fks ? "yes" : ""}</td>
-          <td class="num">{g.stats.old_edges}</td>
-          <td class="num">{g.stats.llm_edges}</td>
-          <td class="num">{g.stats.shared}</td>
-          <td class="num">{g.stats.old_only}</td>
-          <td class="num">{g.stats.llm_only}</td>
-        </tr>
-      ))}
-    </tbody>
-    <tfoot>
-      <tr>
-        <th>All</th><th class="num">{total("tables")}</th><th class="num">{graphs.reduce((s, g) => s + g.questions, 0)}</th><th></th>
-        <th class="num">{total("old_edges")}</th><th class="num">{total("llm_edges")}</th><th class="num">{total("shared")}</th>
-        <th class="num">{total("old_only")}</th><th class="num">{total("llm_only")}</th>
-      </tr>
-    </tfoot>
-  </table>
+  <LlmGraph db={db} question={SHOWCASE.question} height="60vh" />
+  <p><a href={`${base}/db/${db.id}/`}>Open this database</a> · <a href={`${base}/db/`}>see all {graphs.length} databases</a></p>
+
+  {headline && (
+    <>
+      <h2>Does it help answer questions?</h2>
+      <p class="muted">
+        Execution accuracy on {headline.methods[0].n} Spider 2.0-lite questions with <code>{headline.model}</code>. One-shot: the model
+        sees one schema context and writes SQL once. Agent: the model searches tables, inspects them and tests SQL
+        before submitting; the graph arm also gets <code>neighbours</code> and <code>join_path</code> tools.
+      </p>
+      <div class="tiles">
+        {headline.methods.map((x) => (
+          <a class={`tile ${OURS.has(x.m) ? "ours" : ""}`} href={`${base}/results/`}>
+            <span class="kind">{x.m.startsWith("agent") ? "agent" : "one-shot"}</span>
+            <span class="val">{(x.acc * 100).toFixed(1)}%</span>
+            <span class="lab">{LABEL[x.m] ?? x.m}</span>
+          </a>
+        ))}
+      </div>
+      <p><a href={`${base}/results/`}>Browse every question and answer →</a></p>
+    </>
+  )}
+
+  <h2>Explore</h2>
+  <div class="cards">
+    <a class="card" href={`${base}/db/`}><b>Databases</b><span>The join graph of all {graphs.length} databases ({total("tables")} tables, {total("llm_edges")} joins, {nQuestions} questions).</span></a>
+    <a class="card" href={`${base}/results/`}><b>Results</b><span>What the model answered for each question: its SQL, the rows it returned vs the gold answer, and the agent's tool calls.</span></a>
+    <a class="card" href={`${base}/db/${db.id}/compare/`}><b>How the graph is built</b><span>The LLM graph next to the old construction (declared foreign keys + column-name rules).</span></a>
+  </div>
 </Base>
+
+<style>
+  .hero h1 { font-size: 28px; margin: 12px 0 6px; }
+  .lead { font-size: 16px; max-width: 820px; margin: 0 0 14px; }
+  .explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 8px; }
+  .explain > div { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+  h2 { font-size: 18px; margin: 26px 0 4px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .tile { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--text); text-decoration: none; }
+  .tile .kind { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .tile .val { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tile.ours { border-color: var(--llm); box-shadow: inset 0 0 0 1px var(--llm); }
+  .tile.ours .lab { color: var(--llm); font-weight: 700; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .card { display: flex; flex-direction: column; gap: 4px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--text); text-decoration: none; }
+  .card:hover, .tile:hover { border-color: var(--llm); }
+  .card span { color: var(--muted); }
+</style>

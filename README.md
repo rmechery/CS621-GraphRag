@@ -34,7 +34,7 @@ scripts/download_data.sh   # skip if data/spider2 is already there
 | `scripts/e1_edges.py` | E1 / RQ1a: edge precision/recall of each construction vs declared FKs and vs the LLM construction |
 | `llm_construction/` | LLM-built foreign keys (`annotations/`) and graphs (`graphs/`) for all 30 DBs, the E1 reference |
 | `notebooks/` | experiment results with figures (`e1_edges.ipynb`, `e2_coverage.ipynb`, `e3_expansion.ipynb`, `e4_retrieval.ipynb`, `e5_sql.ipynb`), read from `results/` |
-| `viewer/` | static site (Astro) comparing the old and LLM graph of each database, for GitHub Pages |
+| `viewer/` | static site (Astro) for GitHub Pages: the LLM join graph of each database (home page explains it with an example), an E5 results browser (every answer, its rows vs gold, agent traces), and the old-vs-LLM comparison; data from `scripts/export_viewer_data.py` |
 | `tests/` | unit tests on in-memory fixtures + checks on the real data |
 
 E5 needs `OPENROUTER_API_KEY` in `.env` (see `.env.example`). E4 needs the embedding cache and tokenizer in `data/cache/` (copied from `CS621-GraphRAG-Test/data/cache/`: `emb/openrouter_qwen_qwen3-embedding-8b/*.npz` to `emb/qwen3-embedding-8b/`, and `qwen3-tokenizer.json`). From E2 on, the LLM construction (`construct.load_variant(schema, "llm")`) is the graph; the rule-based variants are baselines only.

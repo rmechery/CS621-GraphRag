@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import graphs from "../../data/graphs.json";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const sum = (f) => graphs.reduce((s, g) => s + f(g), 0);
+const isolated = (g) => {
+  const linked = new Set(g.edges.filter((e) => e.llm).flatMap((e) => [e.source, e.target]));
+  return g.nodes.filter((n) => !linked.has(n.id)).length;
+};
+---
+<Base title="Databases">
+  <h1>Databases</h1>
+  <p>
+    The {graphs.length} local SQLite databases of Spider 2.0-lite, each as an LLM-inferred join graph. Click one to
+    see its graph and highlight the tables each question needs.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Database</th><th class="num">Tables</th><th class="num">Joins</th><th class="num">Tables with no join</th>
+        <th class="num">Questions</th><th>Declares FKs</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {graphs.map((g) => (
+        <tr>
+          <td><a href={`${base}/db/${g.id}/`}>{g.id}</a></td>
+          <td class="num">{g.stats.tables}</td>
+          <td class="num">{g.stats.llm_edges}</td>
+          <td class="num">{isolated(g) || ""}</td>
+          <td class="num">{g.n_questions}</td>
+          <td>{g.declared_fks ? "yes" : ""}</td>
+          <td><a class="muted" href={`${base}/db/${g.id}/compare/`}>compare</a></td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th>All</th><th class="num">{sum((g) => g.stats.tables)}</th><th class="num">{sum((g) => g.stats.llm_edges)}</th>
+        <th class="num">{sum(isolated)}</th><th class="num">{sum((g) => g.n_questions)}</th>
+        <th>{graphs.filter((g) => g.declared_fks).length} of {graphs.length}</th><th></th>
+      </tr>
+    </tfoot>
+  </table>
+</Base>

@@ -1,0 +1,31 @@
+---
+import Base from "../../../layouts/Base.astro";
+import LlmGraph from "../../../components/LlmGraph.astro";
+import graphs from "../../../data/graphs.json";
+
+export function getStaticPaths() {
+  return graphs.map((g) => ({ params: { id: g.id }, props: { db: g } }));
+}
+const { db } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title={`${db.id}: join graph`} wide>
+  <Fragment slot="header">
+    <select id="db-select" data-base={base}>
+      {graphs.map((g) => <option value={g.id} selected={g.id === db.id}>{g.id}</option>)}
+    </select>
+    <span class="muted">
+      {db.stats.tables} tables · {db.stats.llm_edges} joins · {db.n_questions} questions · {db.declared_fks ? "declares FKs" : "no declared FKs"}
+    </span>
+    <a href={`${base}/db/${db.id}/compare/`}>compare with the old construction</a>
+    <a href={`${base}/results/?db=${encodeURIComponent(db.id)}`}>results for this database</a>
+  </Fragment>
+  <LlmGraph db={db} height="68vh" />
+</Base>
+
+<script>
+  const select = document.getElementById("db-select") as HTMLSelectElement;
+  select.addEventListener("change", () => {
+    window.location.href = `${select.dataset.base}/db/${select.value}/`;
+  });
+</script>

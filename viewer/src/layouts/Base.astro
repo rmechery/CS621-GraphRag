@@ -1,6 +1,9 @@
 ---
-const { title } = Astro.props;
+const { title, wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const path = Astro.url.pathname.replace(base, "");
+const nav = [["/", "Home"], ["/db/", "Databases"], ["/results/", "Results"]];
+const active = (href) => (href === "/" ? path === "/" || path === "" : path.startsWith(href));
 ---
 <!doctype html>
 <html lang="en">
@@ -12,28 +15,38 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <body>
     <header>
       <a class="home" href={`${base}/`}>Schema graphs</a>
+      <nav>{nav.map(([href, label]) => <a href={`${base}${href}`} class={active(href) ? "on" : ""}>{label}</a>)}</nav>
       <slot name="header" />
     </header>
-    <main><slot /></main>
+    <main class={wide ? "wide" : ""}><slot /></main>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --bg: #f7f7f5; --panel: #fff; --text: #1f2328; --muted: #6a737d; --border: #e3e3e0;
+    --bg: #f7f7f5; --panel: #fff; --text: #1f2328; --muted: #6a737d; --border: #e3e3e0; --code-bg: #f3f4f6;
     --shared: #8b949e; --old: #d97706; --llm: #2563eb; --node: #475569;
+    --good: #1a7f37; --good-soft: #e6f4ea; --bad: #d1453b; --bad-soft: #fde8e6; --warn: #9a6700; --warn-soft: #fff4d6;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
   header { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border); }
-  .home { font-weight: 600; color: var(--text); text-decoration: none; }
-  main { padding: 16px; }
+  .home { font-weight: 700; color: var(--text); text-decoration: none; }
+  nav { display: flex; gap: 14px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a.on, nav a:hover { color: var(--text); }
+  nav a.on { font-weight: 600; }
+  main { padding: 16px; max-width: 1200px; margin: 0 auto; }
+  main.wide { max-width: none; }
   a { color: var(--llm); }
   .muted { color: var(--muted); }
+  code { background: var(--code-bg); padding: 0 3px; border-radius: 3px; }
   table { border-collapse: collapse; background: var(--panel); }
   th, td { border: 1px solid var(--border); padding: 4px 10px; text-align: left; }
   th { background: #f3f4f6; font-weight: 600; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  select, input[type=search], button { font: inherit; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text); }
+  button { cursor: pointer; }
   .swatch { display: inline-block; width: 22px; border-top: 3px solid; vertical-align: middle; margin-right: 4px; }
   .swatch.shared { border-color: var(--shared); }
   .swatch.old { border-color: var(--old); border-top-style: dashed; }

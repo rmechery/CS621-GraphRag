@@ -1,0 +1,135 @@
+---
+// One database's LLM-inferred join graph. Tables are nodes (size = number of columns), edges are joins (with
+// their conditions). Picking a question highlights the tables it needs and the tables that connect them.
+const { db, question = "", height = "64vh" } = Astro.props;
+const data = { nodes: db.nodes, edges: db.edges.filter((e) => e.llm).map((e) => ({ source: e.source, target: e.target, on: e.llm.on })),
+               questions: db.questions };
+---
+<div class="lg">
+  <div class="bar">
+    <label class="q">Question
+      <select class="qsel">
+        <option value="">(none: show the whole graph)</option>
+        {db.questions.map((q) => <option value={q.id} selected={q.id === question}>{q.id}: {q.question.slice(0, 90)}{q.question.length > 90 ? "…" : ""}</option>)}
+      </select>
+    </label>
+    <button class="fit">Reset view</button>
+  </div>
+  <div class="qtext"></div>
+  <div class="legend">
+    <span><i class="dot gold"></i>needed by the question</span>
+    <span><i class="dot conn"></i>added by the graph to connect them</span>
+    <span><i class="dot other"></i>other table</span>
+    <span><i class="line"></i>join (click for the condition)</span>
+  </div>
+  <div class="cy" style={`height:${height}`}></div>
+  <div class="info"></div>
+  <script type="application/json" class="graph-data" set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+  import cytoscape from "cytoscape";
+
+  const esc = (s: string) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
+
+  document.querySelectorAll<HTMLElement>(".lg").forEach((root) => {
+    const db = JSON.parse(root.querySelector(".graph-data")!.textContent!);
+    const info = root.querySelector<HTMLElement>(".info")!;
+    const qtext = root.querySelector<HTMLElement>(".qtext")!;
+    const select = root.querySelector<HTMLSelectElement>(".qsel")!;
+    const columns = new Map(db.nodes.map((n) => [n.id, n.columns]));
+    const questions = new Map(db.questions.map((q) => [q.id, q]));
+
+    const cy = cytoscape({
+      container: root.querySelector<HTMLElement>(".cy"),
+      elements: [
+        ...db.nodes.map((n) => ({ data: { id: n.id, label: n.id, size: 24 + Math.min(n.columns.length, 40) * 1.2 }, classes: n.kind })),
+        ...db.edges.map((e) => ({ data: { id: `${e.source}|${e.target}`, source: e.source, target: e.target } })),
+      ],
+      style: [
+        { selector: "node", style: {
+          "background-color": "#64748b", width: "data(size)", height: "data(size)", label: "data(label)",
+          "font-size": 12, color: "#1f2328", "text-valign": "bottom", "text-margin-y": 4,
+          "text-background-color": "#fff", "text-background-opacity": 0.85, "text-background-padding": 2 } },
+        { selector: "node.view", style: { shape: "round-rectangle" } },
+        { selector: "node[[degree = 0]]", style: { "background-color": "#cbd5e1" } },
+        { selector: "edge", style: { width: 2.5, "curve-style": "bezier", "line-color": "#93c5fd" } },
+        { selector: ".dim", style: { opacity: 0.18 } },
+        { selector: "node.gold", style: { "background-color": "#2563eb", "font-weight": 700 } },
+        { selector: "node.conn", style: { "background-color": "#f59e0b", "font-weight": 700 } },
+        { selector: "edge.path", style: { width: 5, "line-color": "#2563eb" } },
+        { selector: ".picked", style: { "border-width": 3, "border-color": "#111", width: 6 } },
+        { selector: "node.picked", style: { width: "data(size)" } },
+      ],
+      layout: { name: "preset" },
+      wheelSensitivity: 0.3, minZoom: 0.1, maxZoom: 4,
+    });
+    // Fit the graph, but don't blow small graphs up past a readable size.
+    const fit = () => { cy.fit(undefined, 30); if (cy.zoom() > 1.2) { cy.zoom(1.2); cy.center(); } };
+    cy.layout({ name: "cose", animate: false, randomize: false, nodeDimensionsIncludeLabels: true,
+      nodeRepulsion: () => 90000, idealEdgeLength: () => 110, nodeOverlap: 40, gravity: 0.5, componentSpacing: 80,
+      numIter: 3000, fit: false, stop: fit } as any).run();
+
+    function highlight(qid: string) {
+      cy.elements().removeClass("gold conn path dim");
+      const q = questions.get(qid) as any;
+      qtext.innerHTML = q
+        ? `<b>${esc(q.id)}</b> ${esc(q.question)}<div class="muted">Needs ${q.gold.length} table${q.gold.length === 1 ? "" : "s"}${q.connectors.length
+            ? `; the graph adds <b>${q.connectors.map(esc).join(", ")}</b> to join them` : q.gold.length > 1 ? "; they join directly" : ""}.</div>`
+        : "";
+      if (!q) return;
+      const keep = new Set([...q.gold, ...q.connectors]);
+      cy.nodes().forEach((n) => n.addClass(q.gold.includes(n.id()) ? "gold" : keep.has(n.id()) ? "conn" : "dim"));
+      cy.edges().forEach((e) => e.addClass(keep.has(e.source().id()) && keep.has(e.target().id()) ? "path" : "dim"));
+    }
+
+    function pick(el) {
+      cy.elements().removeClass("picked");
+      el.addClass("picked");
+    }
+
+    function showNode(id: string) {
+      pick(cy.$id(id));
+      const nb = db.edges.filter((e) => e.source === id || e.target === id);
+      const rows = (columns.get(id) as any[]).map((c) =>
+        `<tr><td>${esc(c.name)}${c.pk ? " 🔑" : ""}</td><td class="muted">${esc(c.type || "")}</td></tr>`).join("");
+      const joins = nb.map((e) => `<li><b>${esc(e.source === id ? e.target : e.source)}</b>: ${e.on.map((o) => `<code>${esc(o)}</code>`).join("; ")}</li>`).join("");
+      info.innerHTML = `<h3>${esc(id)} <span class="muted">${(columns.get(id) as any[]).length} columns</span></h3>
+        <div class="cols"><table><tr><th>column</th><th>type</th></tr>${rows}</table>
+        <div><b>Joins</b>${joins ? `<ul>${joins}</ul>` : `<p class="muted">No joins found for this table.</p>`}</div></div>`;
+    }
+
+    function showEdge(id: string) {
+      const [a, b] = id.split("|");
+      const e = db.edges.find((x) => x.source === a && x.target === b);
+      pick(cy.$id(id));
+      info.innerHTML = `<h3>${esc(a)} ↔ ${esc(b)}</h3>${e.on.map((o) => `<code>${esc(o)}</code>`).join("<br>")}`;
+    }
+
+    cy.on("tap", "node", (ev) => showNode(ev.target.id()));
+    cy.on("tap", "edge", (ev) => showEdge(ev.target.id()));
+    select.addEventListener("change", () => highlight(select.value));
+    root.querySelector(".fit")!.addEventListener("click", fit);
+    highlight(select.value);
+  });
+</script>
+
+<style>
+  .lg { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .q { display: flex; gap: 8px; align-items: center; flex: 1; min-width: 0; font-weight: 600; }
+  .qsel { flex: 1; min-width: 0; max-width: 100%; font: inherit; font-weight: 400; padding: 4px 6px; }
+  .qtext { margin: 8px 0 0; }
+  .qtext:empty { display: none; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .dot.gold { background: #2563eb; } .dot.conn { background: #f59e0b; } .dot.other { background: #64748b; }
+  .line { display: inline-block; width: 20px; border-top: 3px solid #93c5fd; margin-right: 4px; vertical-align: middle; }
+  .cy { min-height: 380px; border-top: 1px solid var(--border); }
+  .info { border-top: 1px solid var(--border); padding-top: 8px; min-height: 40px; }
+  .info:empty::before { content: "Click a table to see its columns and joins, or an edge to see its join condition."; color: var(--muted); }
+  .info :global(h3) { margin: 0 0 6px; font-size: 15px; }
+  .info :global(.cols) { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .info :global(ul) { margin: 4px 0; padding-left: 18px; }
+  .info :global(code) { font-size: 12px; }
+</style>

@@ -1,0 +1,255 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Results: E5 SQL answers" wide>
+  <Fragment slot="header">
+    <span class="muted">E5: answering questions in SQL</span>
+    <label class="muted" id="model-wrap" hidden>Model <select id="model"></select></label>
+  </Fragment>
+  <div class="page">
+    <p class="intro">
+      Every answer from the last experiment. <b>One-shot</b>: the model sees one schema context (the full schema,
+      the top 5 retrieved tables, those plus the tables the graph adds, or exactly the gold tables) and writes SQL
+      once. <b>Agent</b>: the model starts with no schema, searches tables, inspects them and runs test queries,
+      then submits; the graph arm also has <code>neighbours</code> and <code>join_path</code>. An answer is correct
+      when its result matches the gold result (Spider 2.0 rules). Our methods are in <b class="ours">blue</b>.
+    </p>
+    <div id="summary"><p class="muted">Loading…</p></div>
+    <h2>Questions</h2>
+    <div class="filters">
+      <input type="search" id="search" placeholder="Search question, id or database" />
+      <select id="db"><option value="">All databases</option></select>
+      <select id="filter">
+        <option value="">All questions</option>
+        <option value="any">Solved by any method</option>
+        <option value="none">Solved by no method</option>
+        <option value="agent">Agent vs agent + graph disagree</option>
+        <option value="oneshot">RAG vs RAG + graph disagree</option>
+        <option value="error">Has an SQL error</option>
+      </select>
+      <span class="muted" id="count"></span>
+    </div>
+    <div class="legend">
+      <span><i class="sq correct"></i>correct</span><span><i class="sq wrong_result"></i>wrong result</span>
+      <span><i class="sq sql_error"></i>SQL error</span><span><i class="sq truncated"></i>cut off</span>
+      <span><i class="sq no_sql"></i>no SQL</span>
+    </div>
+    <div id="qhead" class="qrow head"></div>
+    <div id="qs"></div>
+  </div>
+</Base>
+
+<script>
+  const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const LABEL = { full: "Full schema", rag: "RAG top-5", "rag+graph": "RAG + graph", oracle: "Gold tables",
+                  "agent:base": "Agent", "agent:graph": "Agent + graph tools" };
+  const SHORT = { full: "Full", rag: "RAG", "rag+graph": "RAG+G", oracle: "Gold", "agent:base": "Agent", "agent:graph": "Agent+G" };
+  const OURS = new Set(["rag+graph", "agent:graph"]);
+  const STATUS = { correct: "correct", wrong_result: "wrong result", sql_error: "SQL error", truncated: "cut off", no_sql: "no SQL" };
+
+  const $ = (s: string) => document.querySelector(s) as HTMLElement;
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const pct = (v: number) => (v * 100).toFixed(1) + "%";
+  const lab = (m: string) => `<span class="${OURS.has(m) ? "ours" : ""}">${esc(LABEL[m] ?? m)}</span>`;
+
+  let idx, model: string, cache = new Map();
+
+  async function init() {
+    const r = await fetch(`${BASE}/results/index.json`);
+    if (!r.ok) { $("#summary").innerHTML = `<p class="muted">No results exported. Run <code>scripts/export_viewer_data.py</code>.</p>`; return; }
+    idx = await r.json();
+    model = idx.models[0];
+    if (idx.models.length > 1) {
+      $("#model-wrap").hidden = false;
+      ($("#model") as HTMLSelectElement).innerHTML = idx.models.map((m) => `<option>${esc(m)}</option>`).join("");
+      $("#model").onchange = (e) => { model = (e.target as HTMLSelectElement).value; render(); };
+    }
+    const dbs = [...new Set(idx.questions.map((q) => q.db))].sort();
+    ($("#db") as HTMLSelectElement).innerHTML += dbs.map((d) => `<option>${esc(d)}</option>`).join("");
+    const params = new URLSearchParams(location.search);
+    if (params.get("db")) ($("#db") as HTMLSelectElement).value = params.get("db")!;
+    if (params.get("q")) ($("#search") as HTMLInputElement).value = params.get("q")!;
+    ["#search", "#db", "#filter"].forEach((s) => ($(s).oninput = renderQuestions));
+    render();
+  }
+
+  const rowsFor = () => idx.rows.filter((r) => r.model === model);
+
+  function render() {
+    const rows = rowsFor();
+    const by = (m) => rows.filter((r) => r.method === m);
+    const head = `<tr><th>Method</th><th></th><th class="num">Correct</th><th class="num">Accuracy</th><th class="num">SQL errors</th>
+      <th class="num">All gold tables used</th><th class="num">Prompt tokens / question</th><th class="num">Cost</th></tr>`;
+    const body = idx.methods.map((m) => {
+      const rs = by(m), n = rs.length || 1, ok = rs.filter((r) => r.status === "correct").length;
+      const avg = rs.reduce((s, r) => s + r.prompt_tokens, 0) / n, cost = rs.reduce((s, r) => s + r.cost_usd, 0);
+      return `<tr class="${OURS.has(m) ? "ours-row" : ""}"><td>${lab(m)}</td><td class="muted">${m.startsWith("agent") ? "agent" : "one-shot"}</td>
+        <td class="num">${ok} / ${rs.length}</td><td class="num"><b>${pct(ok / n)}</b></td>
+        <td class="num">${pct(rs.filter((r) => r.status === "sql_error").length / n)}</td>
+        <td class="num">${pct(rs.filter((r) => r.all_gold).length / n)}</td>
+        <td class="num">${Math.round(avg).toLocaleString()}</td><td class="num">$${cost.toFixed(2)}</td></tr>`;
+    }).join("");
+    $("#summary").innerHTML = `<p class="muted">Model <code>${esc(model)}</code> · ${idx.questions.length} questions.
+      "All gold tables used": for one-shot, in the context; for the agent, named in its final SQL.</p>
+      <div class="wrap"><table>${head}${body}</table></div>`;
+    $("#qhead").innerHTML = `<span></span><span></span><span class="muted">question</span><span class="sqs">${idx.methods
+      .map((m) => `<span class="mh ${OURS.has(m) ? "ours" : ""}" title="${esc(LABEL[m])}">${esc(SHORT[m] ?? m)}</span>`).join("")}</span>`;
+    renderQuestions();
+  }
+
+  function renderQuestions() {
+    const term = ($("#search") as HTMLInputElement).value.toLowerCase();
+    const db = ($("#db") as HTMLSelectElement).value, f = ($("#filter") as HTMLSelectElement).value;
+    const byQ = new Map();
+    for (const r of rowsFor()) (byQ.get(r.id) || byQ.set(r.id, {}).get(r.id))[r.method] = r;
+    const ok = (rs, m) => rs[m]?.status === "correct";
+    const list = idx.questions.filter((q) => {
+      const rs = byQ.get(q.id) || {};
+      if (db && q.db !== db) return false;
+      if (term && !`${q.id} ${q.db} ${q.question}`.toLowerCase().includes(term)) return false;
+      const any = idx.methods.some((m) => ok(rs, m));
+      if (f === "any") return any;
+      if (f === "none") return !any;
+      if (f === "agent") return ok(rs, "agent:base") !== ok(rs, "agent:graph");
+      if (f === "oneshot") return ok(rs, "rag") !== ok(rs, "rag+graph");
+      if (f === "error") return Object.values(rs).some((r: any) => r.status === "sql_error");
+      return true;
+    });
+    $("#count").textContent = `${list.length} questions`;
+    $("#qs").innerHTML = list.map((q) => {
+      const rs = byQ.get(q.id) || {};
+      return `<details class="q" data-id="${esc(q.id)}"><summary class="qrow">
+        <b>${esc(q.id)}</b><span class="muted">${esc(q.db)}</span><span class="qtext">${esc(q.question)}</span>
+        <span class="sqs">${idx.methods.map((m) => `<span class="mh"><i class="sq ${rs[m]?.status ?? "none"}" title="${esc(LABEL[m])}: ${esc(STATUS[rs[m]?.status] ?? "not run")}"></i></span>`).join("")}</span>
+      </summary><div class="body"></div></details>`;
+    }).join("") || `<p class="muted">No questions match.</p>`;
+    document.querySelectorAll<HTMLDetailsElement>("details.q").forEach((d) => d.addEventListener("toggle", async () => {
+      const body = d.querySelector(".body")!;
+      if (!d.open || body.innerHTML) return;
+      body.innerHTML = `<p class="muted">Loading…</p>`;
+      const id = d.dataset.id!;
+      if (!cache.has(id)) cache.set(id, await fetch(`${BASE}/results/q/${encodeURIComponent(id)}.json`).then((r) => r.json()));
+      body.innerHTML = detail(cache.get(id));
+    }));
+  }
+
+  function grid(columns, rows, more = false, total = null) {
+    if (!rows || !rows.length) return `<div class="muted small">(no rows)</div>`;
+    const h = columns?.length ? `<tr>${columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>` : "";
+    const foot = more ? `<div class="muted small">first ${rows.length} rows shown</div>`
+      : total != null && total > rows.length ? `<div class="muted small">first ${rows.length} of ${total} rows</div>` : "";
+    return `<div class="wrap"><table class="mini">${h}${rows.map((r) => `<tr>${r.map((v) => `<td title="${esc(v)}">${esc(v ?? "NULL")}</td>`).join("")}</tr>`).join("")}</table></div>${foot}`;
+  }
+
+  function tables(list, gold) {
+    const g = new Set(gold);
+    const missing = gold.filter((t) => !list.includes(t));
+    return list.map((t) => `<span class="${g.has(t) ? "gt" : ""}">${esc(t)}</span>`).join(", ")
+      + (missing.length ? ` <span class="miss">missing gold: ${missing.map(esc).join(", ")}</span>` : "");
+  }
+
+  function steps(ss) {
+    return `<ol class="steps">${ss.map((s) => {
+      if (s.kind === "say") return `<li class="say">${esc(s.text)}</li>`;
+      if (s.kind === "nudge") return `<li class="nudge">harness: ${esc(s.text)}</li>`;
+      const graph = s.tool === "neighbours" || s.tool === "join_path";
+      const args = typeof s.args === "object" && s.args ? Object.values(s.args).map((v) => typeof v === "string" ? v : JSON.stringify(v)).join(", ") : String(s.args);
+      return `<li><span class="tool ${graph ? "g" : ""}">${esc(s.tool)}</span>${s.tool === "run_sql" || s.tool === "submit_sql"
+        ? `<pre>${esc(args)}</pre>` : ` <code>${esc(args)}</code>`}${s.tool === "submit_sql" ? "" : `<pre class="res">${esc(s.result)}</pre>`}</li>`;
+    }).join("")}</ol>`;
+  }
+
+  function card(r, gold) {
+    const agent = r.kind === "agent";
+    const stats = [
+      agent ? `${r.tool_calls} tool calls${r.hit_limit ? " (hit the limit)" : ""}` : `${r.tables.length} tables in context`,
+      agent && r.used_graph_tools ? `<b class="ours">used graph tools</b>` : "",
+      `${r.prompt_tokens.toLocaleString()} prompt / ${r.output_tokens.toLocaleString()} output tokens`,
+      `${r.seconds.toFixed(1)} s`, `$${r.cost_usd.toFixed(4)}`,
+      agent && !r.submitted ? "never called submit_sql" : "",
+      !agent && r.finish_reason === "length" ? "reply cut off at the token limit" : "",
+    ].filter(Boolean).join(" · ");
+    const rows = r.preview ? grid(r.preview.columns, r.preview.rows, r.preview.more) : r.error ? "" : `<div class="muted small">(${r.pred_rows} rows)</div>`;
+    return `<div class="run ${OURS.has(r.method) ? "ours-card" : ""}">
+      <div class="top">${lab(r.method)}<span class="pill ${r.status}">${esc(STATUS[r.status] ?? r.status)}</span></div>
+      <div class="small muted">${stats}</div>
+      <div class="small">${agent ? "Tables in SQL" : "Context"}: ${tables(r.tables, gold)}</div>
+      ${r.sql ? `<pre>${esc(r.sql)}</pre>` : `<div class="muted small">(no SQL)</div>`}
+      ${r.error ? `<pre class="err">${esc(r.error)}</pre>` : ""}
+      ${r.sql && !r.error ? `<details class="sub" open><summary>Returned rows</summary>${rows}</details>` : ""}
+      ${agent ? `<details class="sub"><summary>Trace (${r.steps.length} steps)</summary>${steps(r.steps)}</details>`
+              : `<details class="sub"><summary>Full reply</summary><pre>${esc(r.reply)}</pre></details>`}
+    </div>`;
+  }
+
+  function detail(d) {
+    const runs = d.runs.filter((r) => r.model === model);
+    const gold = d.gold.map((g) => `<div class="small muted">${esc(g.file)} · ${g.total} rows</div>${grid(g.columns, g.rows, false, g.total)}`).join("");
+    return `<p class="full">${esc(d.question)}</p>
+      <div class="small">Gold tables: ${d.gold_tables.map((t) => `<span class="gt">${esc(t)}</span>`).join(", ")}
+        · <a href="${BASE}/db/${encodeURIComponent(d.db)}/">graph of ${esc(d.db)}</a></div>
+      <div class="gold"><b>Gold result</b>${d.gold.length > 1 ? ` <span class="muted small">(any one of these counts as correct)</span>` : ""}${gold}</div>
+      <div class="runs">${runs.map((r) => card(r, d.gold_tables)).join("")}</div>`;
+  }
+
+  init();
+</script>
+
+<style>
+  .page { max-width: 1500px; margin: 0 auto; }
+  .intro { max-width: 900px; }
+  h2 { font-size: 16px; margin: 22px 0 8px; }
+  .wrap { overflow-x: auto; }
+  :global(.ours) { color: var(--llm); font-weight: 700; }
+  :global(tr.ours-row) td { background: #eff6ff; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+  #search { min-width: 280px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  :global(.sq) { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+  :global(.sq.correct) { background: var(--good); }
+  :global(.sq.wrong_result) { background: #d4a72c; }
+  :global(.sq.sql_error) { background: var(--bad); }
+  :global(.sq.truncated) { background: #8250df; }
+  :global(.sq.no_sql) { background: #afb8c1; }
+  :global(.sq.none) { background: transparent; border: 1px dashed var(--muted); }
+  :global(.qrow) { display: grid; grid-template-columns: 72px 190px 1fr auto; gap: 10px; align-items: center; padding: 6px 12px; }
+  .head { font-size: 12px; padding-top: 0; padding-bottom: 2px; }
+  :global(.sqs) { display: flex; }
+  :global(.mh) { width: 56px; text-align: center; font-size: 11px; }
+  :global(.mh .sq) { margin: 0; }
+  :global(details.q) { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; }
+  :global(details.q > summary) { cursor: pointer; list-style: none; }
+  :global(details.q > summary::-webkit-details-marker) { display: none; }
+  :global(details.q[open] > summary) { border-bottom: 1px solid var(--border); }
+  :global(.qrow > .muted) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :global(.qtext) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  :global(.body) { padding: 10px 12px 12px; }
+  :global(.full) { margin: 0 0 6px; }
+  :global(.small) { font-size: 12px; }
+  :global(.gt) { font-weight: 700; color: var(--good); }
+  :global(.miss) { color: var(--bad); }
+  :global(.gold) { margin: 8px 0; }
+  :global(.runs) { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 10px; }
+  :global(.run) { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+  :global(.run.ours-card) { border-color: #93c5fd; }
+  :global(.run .top) { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 2px; }
+  :global(.pill) { font-size: 11px; padding: 1px 8px; border-radius: 10px; font-weight: 600; }
+  :global(.pill.correct) { background: var(--good-soft); color: var(--good); }
+  :global(.pill.wrong_result) { background: var(--warn-soft); color: var(--warn); }
+  :global(.pill.sql_error) { background: var(--bad-soft); color: var(--bad); }
+  :global(.pill.truncated) { background: #fbefff; color: #8250df; }
+  :global(.pill.no_sql) { background: var(--code-bg); color: var(--muted); }
+  :global(.run pre), :global(.steps pre) { background: var(--code-bg); padding: 6px 8px; border-radius: 6px; overflow: auto; font-size: 12px; white-space: pre-wrap; margin: 4px 0; max-height: 240px; }
+  :global(.run pre.err) { background: var(--bad-soft); color: var(--bad); }
+  :global(table.mini) { font-size: 11px; margin: 4px 0; }
+  :global(table.mini td), :global(table.mini th) { padding: 2px 6px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :global(details.sub > summary) { cursor: pointer; font-size: 12px; color: var(--llm); margin-top: 4px; }
+  :global(.steps) { padding-left: 22px; font-size: 12px; margin: 4px 0; }
+  :global(.steps li) { margin-bottom: 6px; }
+  :global(.steps .say) { color: var(--muted); font-style: italic; white-space: pre-wrap; }
+  :global(.steps .nudge) { color: var(--warn); }
+  :global(.steps pre.res) { background: #fafafa; border: 1px solid var(--border); max-height: 160px; }
+  :global(.tool) { font-family: ui-monospace, monospace; font-weight: 600; }
+  :global(.tool.g) { color: var(--llm); }
+  @media (max-width: 800px) { :global(.qrow) { grid-template-columns: 1fr auto; } :global(.qrow .muted), :global(.qrow .qtext) { display: none; } }
+</style>

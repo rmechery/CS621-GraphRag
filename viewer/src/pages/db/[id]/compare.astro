@@ -1,7 +1,7 @@
 ---
-import Base from "../../layouts/Base.astro";
-import GraphCompare from "../../components/GraphCompare.astro";
-import graphs from "../../data/graphs.json";
+import Base from "../../../layouts/Base.astro";
+import GraphCompare from "../../../components/GraphCompare.astro";
+import graphs from "../../../data/graphs.json";
 
 export function getStaticPaths() {
   return graphs.map((g) => ({ params: { id: g.id }, props: { db: g } }));
@@ -9,13 +9,13 @@ export function getStaticPaths() {
 const { db } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
-<Base title={`${db.id}: old vs LLM graph`}>
+<Base title={`${db.id}: old vs LLM graph`} wide>
   <Fragment slot="header">
     <select id="db-select" data-base={base}>
       {graphs.map((g) => <option value={g.id} selected={g.id === db.id}>{g.id}</option>)}
     </select>
     <span class="muted">
-      {db.stats.tables} tables · {db.questions} questions · {db.declared_fks ? "declares FKs" : "no declared FKs"}
+      {db.stats.tables} tables · {db.n_questions} questions · {db.declared_fks ? "declares FKs" : "no declared FKs"}
     </span>
     <span>
       <span><span class="swatch shared"></span>in both ({db.stats.shared})</span> &nbsp;
@@ -23,12 +23,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <span><span class="swatch llm"></span>LLM only ({db.stats.llm_only})</span>
     </span>
   </Fragment>
+  <p>
+    <a href={`${base}/db/${db.id}/`}>← back to the graph</a>.
+    How the graph is built: <b>old</b> = declared foreign keys plus column-name rules; <b>LLM</b> = foreign keys
+    an LLM wrote from the schema (the graph used everywhere else on this site).
+  </p>
   <GraphCompare db={db} />
 </Base>
 
 <script>
   const select = document.getElementById("db-select") as HTMLSelectElement;
   select.addEventListener("change", () => {
-    window.location.href = `${select.dataset.base}/db/${select.value}/`;
+    window.location.href = `${select.dataset.base}/db/${select.value}/compare/`;
   });
 </script>
