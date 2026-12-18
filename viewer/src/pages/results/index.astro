@@ -24,6 +24,7 @@ import Base from "../../layouts/Base.astro";
         <option value="any">Solved by any method</option>
         <option value="none">Solved by no method</option>
         <option value="agent">Agent vs agent + graph disagree</option>
+        <option value="graphtools">Agent + graph tools used neighbours / join_path</option>
         <option value="oneshot">RAG vs RAG + graph disagree</option>
         <option value="error">Has an SQL error</option>
       </select>
@@ -69,6 +70,7 @@ import Base from "../../layouts/Base.astro";
     const params = new URLSearchParams(location.search);
     if (params.get("db")) ($("#db") as HTMLSelectElement).value = params.get("db")!;
     if (params.get("q")) ($("#search") as HTMLInputElement).value = params.get("q")!;
+    if (params.get("filter")) ($("#filter") as HTMLSelectElement).value = params.get("filter")!;
     ["#search", "#db", "#filter"].forEach((s) => ($(s).oninput = renderQuestions));
     render();
   }
@@ -111,6 +113,7 @@ import Base from "../../layouts/Base.astro";
       if (f === "any") return any;
       if (f === "none") return !any;
       if (f === "agent") return ok(rs, "agent:base") !== ok(rs, "agent:graph");
+      if (f === "graphtools") return !!rs["agent:graph"]?.used_graph_tools;
       if (f === "oneshot") return ok(rs, "rag") !== ok(rs, "rag+graph");
       if (f === "error") return Object.values(rs).some((r: any) => r.status === "sql_error");
       return true;
